@@ -1122,7 +1122,7 @@
       }
     }
 
-    return {renderSessions, renderNotes, bind, sortSessionsForDisplay};
+    return {renderSessions, renderNotes, bind, sortSessionsForDisplay, sessionSortKey};
   })();
 </script>
 
@@ -1175,6 +1175,17 @@
     const statusName={review:'需管理者審核',researcher_pending:'等研究者確認',needs_coordination:'待協調',reschedule_pending:'改期待確認',confirmed:'已錄取',completed:'已完成',no_show:'未到',rejected:'未錄取'};
     function metric(label,value,hint){return `<div class="metric"><small>${label}</small><strong>${value}</strong>${hint?`<span class="help">${hint}</span>`:''}</div>`}
     function renderDashboard(admin){
+      const now = Date.now();
+      const slotById = new Map((state.slots || []).map(slot => [String(slot.slotId || ''), slot]));
+      const upcoming = state.applications.filter(app => app.status === 'confirmed')
+        .map(app => {
+          const key = RecordsUI.sessionSortKey(app, slotById);
+          const startsAt = key ? Date.parse(`${key.replace(' ', 'T')}:00+08:00`) : NaN;
+          return {app, startsAt};
+        })
+        .filter(item => item.startsAt >= now)
+        .sort((a, b) => a.startsAt - b.startsAt)
+        .slice(0, 5);
       const pending=admin?state.applications.filter(a=>a.status==='review').length:state.applications.filter(a=>['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)).length;
       const relay=admin&&state.mailRelay;
       const mailAlert=relay&&(relay.pending||relay.needsAttention||(relay.enabled&&relay.primaryRemaining<=20))
@@ -1185,7 +1196,7 @@
       const formSyncAlert=admin&&state.formSync?.pending?`<div class="alert error">報名表同步尚未完成；目前表單選項可能尚未反映最新班表。${esc(state.formSync.error||'')} <button class="btn small" id="retryFormSync" type="button">立即重試同步</button></div>`:'';
       const progressAlert=admin&&state.summary.progressIssues?`<div class="alert error">有 ${state.summary.progressIssues} 筆案件的出席紀錄與狀態不一致；已完成數依出席紀錄計算，請檢查實驗紀錄。</div>`:'';
       const noticeHours=Number(state.scheduleDefaults?.minNoticeHours??5);
-      return `${formSyncAlert}${effectsAlert}${mailAlert}${progressAlert}<div class="metrics">${metric('已錄取',state.summary.admitted,'本實驗總計')}${metric('已完成實驗',state.summary.completed,'本實驗總計')}${metric('可報名時段',state.summary.available,'至少提前 '+noticeHours+' 小時')}${metric(admin?'需管理者審核':'等你確認',pending,'處理後會更新')}${metric('待協調',state.summary.coordination,'改期或請求支援')}</div><div class="grid"><section class="panel"><div class="panel-head"><h2>待處理</h2><button class="btn small" data-view="workflow">開啟審核流程 →</button></div>${state.applications.filter(a=>admin?['review','needs_coordination','reschedule_pending'].includes(a.status):['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)).slice(0,5).map(appCard).join('')||'<div class="empty">目前沒有待處理案件</div>'}</section><section class="panel"><div class="panel-head"><h2>接下來的實驗</h2><button class="btn small" data-view="appointments">查看行程 →</button></div>${state.applications.filter(a=>['confirmed','completed'].includes(a.status)).sort((a,b)=>a.slot.localeCompare(b.slot)).slice(0,5).map(a=>`<div class="slotline" style="--person:${a.researcherColor}"><strong>${esc(a.slot)}</strong><div>${esc(a.name)} · ${esc(a.researcherName)}</div></div>`).join('')||'<div class="empty">近期沒有已確認場次</div>'}</section></div>`;
+      return `${formSyncAlert}${effectsAlert}${mailAlert}${progressAlert}<div class="metrics">${metric('已錄取',state.summary.admitted,'本實驗總計')}${metric('已完成實驗',state.summary.completed,'本實驗總計')}${metric('可報名時段',state.summary.available,'至少提前 '+noticeHours+' 小時')}${metric(admin?'需管理者審核':'等你確認',pending,'處理後會更新')}${metric('待協調',state.summary.coordination,'改期或請求支援')}</div><div class="grid"><section class="panel"><div class="panel-head"><h2>待處理</h2><button class="btn small" data-view="workflow">開啟審核流程 →</button></div>${state.applications.filter(a=>admin?['review','needs_coordination','reschedule_pending'].includes(a.status):['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)).slice(0,5).map(appCard).join('')||'<div class="empty">目前沒有待處理案件</div>'}</section><section class="panel"><div class="panel-head"><h2>接下來的實驗</h2><button class="btn small" data-view="appointments">查看行程 →</button></div>${upcoming.map(({app:a})=>`<div class="slotline" style="--person:${a.researcherColor}"><strong>${esc(a.slot)}</strong><div>${esc(a.name)} · ${esc(a.researcherName)}</div></div>`).join('')||'<div class="empty">近期沒有已確認場次</div>'}</section></div>`;
     }
     function appCard(a){return `<article class="card"><div class="card-top"><div><h3>${esc(a.name)} <span class="tag ${a.status==='review'?'amber':a.status==='confirmed'?'green':'red'}">${esc(statusName[a.status]||a.status)}</span>${['confirmed','completed'].includes(a.status)?` <span class="tag ${a.acknowledgedAt?'green':'amber'}">${a.acknowledgedAt?'已確認收到':'等待收到確認'}</span>`:''}</h3><div class="meta">${esc(a.slot)} · ${esc(a.school||'未填學校')} · ${esc(a.age||'')} 歲${a.researcherName?' · '+esc(a.researcherName):''}${a.acknowledgedAt?' · 收到確認 '+esc(a.acknowledgedAt):''}</div></div></div>${a.flags?`<div class="flags">系統提醒：${esc(a.flags)}</div>`:''}${a.status==='reschedule_pending'?`<div class="notice">改期新時段：${esc(a.proposedSlot)} · ${esc(a.proposedResearcherName)}</div>`:''}</article>`}
     function calendarDate(year,monthIndex,day){return `${year}-${String(monthIndex+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`}
