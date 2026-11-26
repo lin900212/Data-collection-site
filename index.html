@@ -89,6 +89,8 @@
     @media(max-width:420px){.calendar-links{gap:8px}.calendar-links .link{font-size:11px}}
     .slot-capacity-summary{display:block;margin-top:3px;color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}.slot-capacity-action{margin-top:4px;padding:4px 7px;font-size:10px}.appointment-calendar-group{padding:0;overflow:hidden}.appointment-calendar-group>summary{display:grid;grid-template-columns:1fr;gap:2px;padding:7px;cursor:pointer;list-style:none}.appointment-calendar-group>summary::-webkit-details-marker{display:none}.appointment-calendar-group>summary::after{content:'＋';position:absolute;right:8px;top:7px;color:var(--muted);font-size:12px}.appointment-calendar-group[open]>summary::after{content:'−'}.appointment-calendar-group>summary{position:relative;padding-right:24px}.appointment-calendar-group>summary>span,.appointment-calendar-group>summary>small{display:block;overflow-wrap:anywhere}.appointment-calendar-group>summary>small{color:var(--muted);font-size:9px}.appointment-calendar-cases{display:grid;gap:4px;padding:5px 7px 7px;border-top:1px solid #dfe9e2}.appointment-calendar-case,.slot-capacity-case{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #e8eeea}.appointment-calendar-case:last-child,.slot-capacity-case:last-child{border-bottom:0}.appointment-calendar-case>span,.slot-capacity-case>span{min-width:0}.appointment-calendar-case strong,.slot-capacity-case strong{display:block;overflow-wrap:anywhere}.appointment-calendar-case small,.slot-capacity-case small{display:block;color:var(--muted);font-size:10px}.slot-capacity-editor{display:grid;gap:7px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8faf8}.slot-capacity-editor>label,.capacity-default-row>label{font-size:12px;font-weight:750;color:var(--muted)}.slot-capacity-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.slot-capacity-controls input,.capacity-default-row input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--ink);font:inherit}.slot-capacity-cases{margin-top:16px}.slot-capacity-cases h3{margin:0 0 6px;font-size:14px}.compact-empty{padding:14px;font-size:12px}.capacity-default-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(100px,180px) auto;align-items:center;gap:10px}
     @media(max-width:600px){.slot-capacity-action{min-height:36px}.appointment-calendar-case .btn,.slot-capacity-case .btn{min-height:36px;padding:6px 8px}.capacity-default-row{grid-template-columns:1fr minmax(80px,130px)}.capacity-default-row .btn{grid-column:1/-1}.slot-capacity-controls .btn{min-width:84px}}
+    .slot-reassignment{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f7faf7}.slot-reassignment h3{margin:0;font-size:15px}.slot-reassignment .grid{gap:10px}.slot-reassignment .checkrow{margin:0}.slot-reassignment .actions{margin:0}.route-focus{outline:3px solid #d49a37!important;outline-offset:3px;scroll-margin:100px;transition:outline-color .25s}.appointment-calendar-cases>[data-open-availability-slot]{justify-self:start;margin:2px 0 4px}
+    @media(max-width:600px){.slot-reassignment{padding:12px}.slot-reassignment .grid{grid-template-columns:1fr}}
 </style>
 
   <style>
@@ -263,8 +265,8 @@
     .availability-modal .availability-add-fields>.add-owner{grid-column:4}
     .availability-modal .availability-add-fields>.add-slot-enable{grid-column:1/-1;margin:0}
     .availability-modal .availability-add-fields.published-add-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(160px,1.1fr)}
-    .availability-modal .published-add-fields>.field:nth-child(1){grid-column:1}
-    .availability-modal .published-add-fields>.time-readout{grid-column:2}
+    .availability-modal .published-add-fields>.add-start{grid-column:1}
+    .availability-modal .published-add-fields>.add-end{grid-column:2}
     .availability-modal .published-add-fields>.add-owner{grid-column:3}
     .availability-modal .availability-add-fields .help{grid-column:1/-1;margin:0}
     .availability-modal .advanced-mode-toggle{margin:8px 0;color:var(--muted);font-size:12px}
@@ -329,8 +331,8 @@
     @media(max-width:600px){.availability-modal .schedule-editor-header{display:none}.availability-modal .schedule-editor-row.draft-slot-row{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px}.availability-modal .draft-slot-row>.schedule-editor-times{grid-column:1/-1}.availability-modal .draft-slot-row>.slot-assignee{grid-column:2;grid-row:1}.availability-modal .schedule-editor-row.published-slot-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 12px}.availability-modal .published-slot-row>.slot-assignee{grid-column:1/-1;grid-row:1}.availability-modal .published-slot-row>.time-pair,.availability-modal .published-slot-row>.slot-time-range{grid-column:1/-1;grid-row:2}.availability-modal .published-slot-row>.checkrow{grid-column:1/-1;grid-row:3;justify-self:end}.availability-modal .published-slot-row .time-pair>.field{grid-template-rows:42px}.availability-modal .published-slot-row .time-pair input[data-time-24h],.availability-modal .published-slot-row .time-pair .time-readout{height:42px;min-height:42px}.time-wheel-popover{right:-2px}}
 @media(max-width:600px){
       .availability-modal .availability-add-fields.published-add-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-      .availability-modal .published-add-fields>.field:nth-child(1){grid-column:1}
-      .availability-modal .published-add-fields>.time-readout{grid-column:2}
+      .availability-modal .published-add-fields>.add-start{grid-column:1}
+      .availability-modal .published-add-fields>.add-end{grid-column:2}
       .availability-modal .published-add-fields>.add-owner{grid-column:1/-1}
     }
     .availability-modal .published-presets-section{margin:12px 0;padding:10px 0;border-top:1px solid var(--line)}
@@ -350,6 +352,7 @@
     .availability-modal .custom-add-fields>.add-start{grid-column:1}
     .availability-modal .custom-add-fields>.add-end{grid-column:2}
     .availability-modal .custom-add-fields>.add-owner{grid-column:3}
+    .availability-modal .published-add-fields>.checkrow{grid-column:1/-1;margin:0}
     .availability-modal .custom-add-fields .field{
       display:grid;
       grid-template-rows:auto 38px;
@@ -361,14 +364,15 @@
       font-size:12px;
       font-weight:700;
     }
+    .availability-modal .custom-add-fields .add-end>div,
+    .availability-modal .custom-add-fields .add-end .time-wheel-control{width:100%;min-width:0}
+    .availability-modal .custom-add-fields .add-end .time-readout{height:38px;min-height:38px}
     .availability-modal .availability-editor-actions{position:sticky;bottom:0;z-index:1;background:#fff;padding-block:8px 4px}
     @media(max-width:600px){
       .availability-modal .availability-add-fields.custom-add-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
       .availability-modal .custom-add-fields>.add-owner{grid-column:1/-1}
     }
     </style>
-
-.published-add-fields .checkrow { grid-column: 1 / -1; }
 
   <style>
     .compact-action{width:min(460px,100%);margin:7vh auto;padding:20px}
@@ -461,7 +465,7 @@
     function renderAvailability(admin){
       if(availabilityLoading||availabilityLoadError){
         const status=availabilityLoading?`<div class="notice" role="status">正在載入 ${esc(calendarMonthTitle(availabilityMonth))} 班表…</div>`:`<div class="alert error" role="alert">${esc(availabilityLoadError)} <button class="btn small" id="retryAvailabilityMonth" type="button">重試</button></div>`;
-        return `<section class="panel calendar-panel"><div class="panel-head"><div><h2>研究者可收時間</h2><p class="help">每個時段僅指派一位研究者；月曆會顯示全隊排班。</p></div></div>${calendarToolbar(availabilityMonth,'availability')}${status}</section>`;
+        return `<section class="panel calendar-panel"><div class="panel-head"><div><h2>研究者班表</h2><p class="help">每個時段僅指派一位研究者；月曆會顯示全隊排班。</p></div></div>${calendarToolbar(availabilityMonth,'availability')}${status}</section>`;
       }
       const plan=availabilityPlan||{status:'collecting',slots:[],days:{},template:state.scheduleDefaults?.slots||defaultAvailabilitySlots,submittedBy:{}};
       const published=plan.status==='published';
@@ -483,26 +487,26 @@
         const capacity=s.capacitySummary;
         const capacityMeta=capacity?`<span class="slot-capacity-summary">${Number(capacity.occupiedCount)||0}/${Number(capacity.capacity)||1} 名額 · 剩 ${Number(capacity.remainingCount)||0}</span>`:'';
         const capacityAction=admin&&published&&canEditMonth&&capacity?`<button class="btn small slot-capacity-action" type="button" data-slot-capacity="${esc(s.slotId)}">設定名額</button>`:'';
-        return `<div class="calendar-event ${s.status==='booked'?'booked':''} ${s.supportRequest?'requested':''}" style="--person:${esc(s.color)}">${time}<${eventTag} class="calendar-event-main ${canEditMonth?'':'readonly'}"${eventAttrs}><span class="calendar-event-name">${esc(s.researcherName||'待認領')}</span><span class="tag ${s.status==='available'?'green':s.status==='booked'?'red':'amber'}">${esc(status)}</span></${eventTag}>${capacityMeta}${capacityAction}${pendingSupport&&canEditMonth?`<div class="support-actions"><button class="btn small" data-schedule-support="accept" data-date="${esc(s.date)}" data-slot="${esc(s.slotId)}">接受</button><button class="btn small danger" data-schedule-support="decline" data-date="${esc(s.date)}" data-slot="${esc(s.slotId)}">婉拒</button></div>`:''}</div>`;
+        return `<div class="calendar-event ${s.status==='booked'?'booked':''} ${s.supportRequest?'requested':''}" data-calendar-slot="${esc(s.slotId||'')}" style="--person:${esc(s.color)}">${time}<${eventTag} class="calendar-event-main ${canEditMonth?'':'readonly'}"${eventAttrs}><span class="calendar-event-name">${esc(s.researcherName||'待認領')}</span><span class="tag ${s.status==='available'?'green':s.status==='booked'?'red':'amber'}">${esc(status)}</span></${eventTag}>${capacityMeta}${capacityAction}${pendingSupport&&canEditMonth?`<div class="support-actions"><button class="btn small" data-schedule-support="accept" data-date="${esc(s.date)}" data-slot="${esc(s.slotId)}">接受</button><button class="btn small danger" data-schedule-support="decline" data-date="${esc(s.date)}" data-slot="${esc(s.slotId)}">婉拒</button></div>`:''}</div>`;
       };
       const renderItem=s=>renderSlot(s);
       const rosterMonthLabel=calendarMonthTitle(calendarMonthDate(plan.month||calendarMonthKey(availabilityMonth)))+'班表';
       const phaseLabel=plan.roster?.phase==='researcher_fill'?'開放填寫中':plan.roster?.phase==='manager_review'?'管理者檢查中':plan.roster?.phase==='publish_day'?'管理者發布日':plan.roster?.phase==='late_review'?'待管理者發布':'本月排班';
       const readOnlyReason=()=>{const roster=plan.roster||{},month=String(plan.month||'');if(roster.currentMonth&&month<roster.currentMonth)return '這是過去月份，排班僅供查看。';if(roster.nextMonth&&month>roster.nextMonth)return `目前只開放本月與下個月；${roster.nextMonth}之後的月份尚未開放。`;if(roster.nextMonth&&month===roster.nextMonth&&Number(roster.day)<20&&!published)return '下月排班將於每月 20 日開放填寫。';return '此月份目前僅供查看。'};
       const workflow=published
-        ?`<div class="roster-actions"><div><strong>已發布班表${canEditMonth?' · 可微調':' · 僅供查看'}</strong><div class="help">${canEditMonth?`${admin?'管理者可調整未鎖定時段':'研究者可調整或取消自己的未報名時段'}；已報名場次請用臨時異動。`:''}${canEditMonth&&plan.publishedAt?' ':''}${canEditMonth&&plan.publishedAt?`發布時間：${esc(plan.publishedAt)}`:readOnlyReason()}</div></div><div class="actions"><span class="tag green">已發布</span></div></div>`
+        ?`<div class="roster-actions"><div><strong>已發布班表${canEditMonth?' · 可微調':' · 僅供查看'}</strong><div class="help">${canEditMonth?`${admin?'管理者可調整時段、名額與研究者；受試者改期或取消請至「實驗行程」。':'研究者只能微調自己的未報名時段；受試者預約需要調整時，請至「實驗行程」提出異動。'}`:''}${canEditMonth&&plan.publishedAt?' ':''}${canEditMonth&&plan.publishedAt?`發布時間：${esc(plan.publishedAt)}`:readOnlyReason()}</div></div><div class="actions"><span class="tag green">已發布</span></div></div>`
         :!editable
         ?`<div class="roster-actions"><div><strong>此月份僅供查看</strong><div class="help">${esc(readOnlyReason())}</div></div><span class="tag">僅供查看</span></div>`
         :admin
         ?`<div class="roster-actions"><div><strong>${rosterMonthLabel} · ${phaseLabel}</strong><div class="help">已送出 ${submittedCount} 位研究者的班表；發布前仍可修改。管理者於 28 日一次發布整月班表。</div></div><div class="actions"><button class="btn" id="submitMyMonth">${submitted?'本人已送出':'標記本人班表完成'}</button>${plan.roster?.canPublishDraft?'<button class="btn primary" id="publishMonth">發布班表並同步報名表</button>':''}</div></div>`
         :`<div class="roster-actions"><div><strong>${rosterMonthLabel} · ${submitted?'已送出':'開放填寫'}</strong><div class="help">${submitted?'發布前仍可修改。':'本月可隨時調整；下月班表於每月 20 日開放，管理者 28 日發布。'}</div></div><div class="actions"><button class="btn primary" id="submitMonth">${submitted?'再次通知管理者':'送出班表進度'}</button></div></div>`;
       const help=plan.status==='published'
-        ?'已發布後，研究者可微調或取消自己尚未有人報名的時段；一般時段固定 1 小時，儲存後結束時間自動計算。管理者可調整所有未報名時段或新增時段。已報名場次請使用臨時異動流程。'
+        ?'已發布後，研究者可微調或取消自己尚未有人報名的時段；一般時段固定 1 小時，儲存後結束時間自動計算。管理者可調整時段、增加場次，或在已確認接手後更換研究者。受試者改期或取消請至「實驗行程」。'
         :admin
         ?'未發布前只有月曆草稿會更新。按「發布班表並同步報名表」後，系統才會更新可報名選項；每個時段只會有一位研究者。'
         :'月曆顯示整個團隊的班表。你只能勾選或移動自己的時段；若後續時段已由其他研究者填寫，系統會擋下會影響對方的調整。';
       const monthHelp=admin?'管理者可編排本月與任意未來月份；研究者每月 20 日起填寫下月。':'研究者每月 20 日起填寫下月班表。';
-      return `<section class="panel calendar-panel"><div class="panel-head"><div><h2>研究者可收時間</h2><p class="help">${monthHelp} 儲存後自動更新研究日曆。</p></div></div>${calendarToolbar(availabilityMonth,'availability')}${workflow}${renderCalendarSyncNotice(canEditMonth,admin)}${renderAdminCalendarSyncDetails(admin)}<div class="calendar-scroll"><div class="calendar-weekdays">${['星期日','星期一','星期二','星期三','星期四','星期五','星期六'].map(d=>`<div>${d}</div>`).join('')}</div><div class="calendar-grid">${renderMonthGrid(availabilityMonth,slots,renderItem,canEditMonth)}</div></div><div class="notice calendar-section-note">${!canEditMonth?readOnlyReason():help}${published?'':' 草稿不會進入報名表。'}</div></section>${admin&&pending.length&&canEditMonth?`<section class="panel"><h2>待認領時段</h2>${pending.map(s=>`<div class="slotline"><strong>${esc(s.date)}　${esc(s.start)}–${esc(s.end)}</strong><div class="meta">尚未認領，發布前請指派或調整。</div></div>`).join('')}</section>`:''}`;
+      return `<section class="panel calendar-panel"><div class="panel-head"><div><h2>研究者班表</h2><p class="help">${monthHelp} 儲存後自動更新研究日曆。</p></div></div>${calendarToolbar(availabilityMonth,'availability')}${workflow}${renderCalendarSyncNotice(canEditMonth,admin)}${renderAdminCalendarSyncDetails(admin)}<div class="calendar-scroll"><div class="calendar-weekdays">${['星期日','星期一','星期二','星期三','星期四','星期五','星期六'].map(d=>`<div>${d}</div>`).join('')}</div><div class="calendar-grid">${renderMonthGrid(availabilityMonth,slots,renderItem,canEditMonth)}</div></div><div class="notice calendar-section-note">${!canEditMonth?readOnlyReason():help}${published?'':' 草稿不會進入報名表。'}</div></section>${admin&&pending.length&&canEditMonth?`<section class="panel"><h2>待認領時段</h2>${pending.map(s=>`<div class="slotline"><strong>${esc(s.date)}　${esc(s.start)}–${esc(s.end)}</strong><div class="meta">尚未認領，發布前請指派或調整。</div></div>`).join('')}</section>`:''}`;
     }
     function normalizeStoredSlotTimes(slots){return (slots||[]).map(slot=>{const start=normalizeTimeEntry(slot.start),end=normalizeTimeEntry(slot.end);return Object.assign({},slot,{start:isValidTime24h(start)?start:String(slot.start||''),end:isValidTime24h(end)?end:String(slot.end||'')})})}
 
@@ -510,16 +514,28 @@
       if(state.user.role!=='admin')return;
       const slot=(availabilityPlan?.slots||[]).find(item=>String(item.slotId)===String(slotId));
       if(!slot||!slot.capacitySummary)return showError(new Error('找不到這個場次的名額資料，請重新整理。'));
-      const summary=slot.capacitySummary,apps=await api('getSlotCapacityCasesForAdmin',sessionToken,slotId);
+      const summary=slot.capacitySummary,features=state.capabilities||{};
+      const [apps,reassignment]=await Promise.all([api('getSlotCapacityCasesForAdmin',sessionToken,slotId),features.publishedSlotReassignment?api('getAdminSlotReassignment',sessionToken,slotId):Promise.resolve(null)]);
       const statusName={review:'待管理者審核',researcher_pending:'等研究者確認',needs_coordination:'待協調',confirmed:'已確認',completed:'已完成',no_show:'未到',reschedule_pending:'改期處理中'};
       const caseRows=apps.map(app=>{
         const target=Boolean(app.isProposedSlot);
         const status=target?'改期保留':app.status==='reschedule_pending'?'原場次 · 改期處理中':statusName[app.status]||app.status;
         const bookingStatus=app.bookingStatus==='held'?'暫留名額':'確認名額';
-        return `<div class="slot-capacity-case"><span><strong>${esc(app.name)}</strong><small>${esc(bookingStatus)} · ${esc(status)}${app.researcherName?' · '+esc(app.researcherName):''}</small></span>${!target&&app.bookingStatus==='confirmed'&&app.status==='confirmed'?`<button class="btn small danger" type="button" data-capacity-cancel="${esc(app.applicationId)}">取消此人</button>`:''}</div>`;
+        const link=!target&&app.bookingStatus==='confirmed'&&app.status==='confirmed'
+          ?`<button class="btn small" type="button" data-capacity-view-appointments="${esc(slot.slotId)}" data-capacity-date="${esc(slot.date)}">查看實驗行程</button>`
+          :`<button class="btn small" type="button" data-capacity-view-workflow="${esc(slot.slotId)}" data-capacity-date="${esc(slot.date)}">查看案件</button>`;
+        return `<div class="slot-capacity-case"><span><strong>${esc(app.name)}</strong><small>${esc(bookingStatus)} · ${esc(status)}${app.researcherName?' · '+esc(app.researcherName):''}</small></span>${link}</div>`;
       }).join('')||'<div class="empty compact-empty">目前沒有占用席位</div>';
       const editor=`<div class="slot-capacity-editor"><label for="slotCapacityValue">此場名額</label><div class="slot-capacity-controls"><input id="slotCapacityValue" type="number" min="1" step="1" value="${Number(summary.capacity)||1}" inputmode="numeric"><button class="btn primary" id="saveSlotCapacity" type="button">儲存</button></div><small class="help">目前占用 ${Number(summary.occupiedCount)||0} 席（確認 ${Number(summary.confirmedCount)||0}、暫留 ${Number(summary.heldCount)||0}）；名額不能低於占用數。</small></div>`;
-      modal(`<div class="panel-head"><div><div class="eyebrow">場次名額</div><h2>${esc(slot.date)}　${esc(slot.start)}–${esc(slot.end)}</h2><div class="meta">${esc(slot.researcherName||'待認領')}</div></div><button class="btn small" type="button" id="closeSlotCapacity">關閉</button></div>${editor}<section class="slot-capacity-cases"><h3>占用席位</h3>${caseRows}</section>`);
+      const allConfirmed=!apps.length||apps.every(app=>!app.isProposedSlot&&app.bookingStatus==='confirmed'&&app.status==='confirmed');
+      const pending=reassignment?.pending,pendingInvite=reassignment?.pendingInvite,pendingSupport=Boolean(reassignment?.pendingSupport);
+      const pendingNotice=pendingInvite
+        ?`<section class="slot-reassignment"><h3>等待研究者接受接手</h3><p class="help">已邀請 ${esc(pendingInvite.targetResearcherName||'接手研究者')}；對方接受前，原研究者與受試者預約維持不變。</p>${pendingInvite.reason?`<p class="help">原因：${esc(pendingInvite.reason)}</p>`:''}<button class="btn small" type="button" data-capacity-view-appointments="${esc(slot.slotId)}" data-capacity-date="${esc(slot.date)}">查看實驗行程</button></section>`
+        :pendingSupport?`<section class="slot-reassignment"><h3>等待接手研究者回覆</h3><p class="help">此場已暫停報名，研究者接受或婉拒支援後會更新班表。</p></section>`:'';
+      const reassignmentUI=features.publishedSlotReassignment?pending
+        ?`<section class="slot-reassignment"><h3>換人操作待恢復</h3><p class="help">${esc(pending.targetResearcherName||'接手研究者')}｜${esc(pending.reason||'')}</p><button class="btn primary" id="resumeSlotReassignment" type="button" data-operation="${esc(pending.id)}">恢復換人</button></section>`
+        :pendingNotice||`<section class="slot-reassignment"><h3>更換負責研究者</h3>${summary.occupiedCount&&!allConfirmed?'<p class="alert">這場有待審、暫留或改期案件。請先到對應案件流程完成個別協調，再更換整場研究者。</p>':''}<div class="grid"><label class="field"><span>接手研究者</span><select id="slotReassignTarget"><option value="">選擇研究者</option>${state.researchers.filter(r=>r.researcherId!==slot.researcherId).map(r=>`<option value="${esc(r.researcherId)}">${esc(r.name)}</option>`).join('')}</select></label><label class="field"><span>原因（必填）</span><input id="slotReassignReason" maxlength="500" placeholder="例如：原研究者臨時無法到場"></label></div><label class="checkrow"><input id="slotReassignConsent" type="checkbox">已和接手研究者確認由他／她接手</label><div class="actions"><button class="btn" id="inviteSlotResearcher" type="button" ${summary.occupiedCount&&!allConfirmed?'disabled':''}>邀請接手</button><button class="btn primary" id="directSlotResearcher" type="button" ${summary.occupiedCount&&!allConfirmed?'disabled':''}>確認後直接更換</button></div><p class="help">邀請模式會保留原排班，直到研究者接受。直接更換會保留場次時間、名額及所有受試者預約。</p></section>`:'';
+      modal(`<div class="panel-head"><div><div class="eyebrow">場次管理</div><h2>${esc(slot.date)}　${esc(slot.start)}–${esc(slot.end)}</h2><div class="meta">${esc(slot.researcherName||'待認領')}</div></div><button class="btn small" type="button" id="closeSlotCapacity">關閉</button></div>${editor}${reassignmentUI}<section class="slot-capacity-cases"><h3>占用席位</h3>${caseRows}</section>`);
       $('#closeSlotCapacity').addEventListener('click',closeModal);
       $('#saveSlotCapacity').addEventListener('click',async event=>{
         const button=event.currentTarget,input=$('#slotCapacityValue'),value=String(input.value||'').trim();
@@ -531,11 +547,22 @@
           flash(result.formSyncPending?'名額已更新；報名表同步待重試。':`名額已更新：占用 ${result.occupiedCount} / ${result.capacity}，剩餘 ${result.remainingCount}。`);
         }catch(error){button.disabled=false;button.textContent='儲存';showError(error)}
       });
-      document.querySelectorAll('[data-capacity-cancel]').forEach(button=>button.addEventListener('click',async()=>{
-        const reason=await askForReason('取消此受試者場次','只取消這位受試者並釋出一個名額；同場其他人不受影響。請填寫原因。','例如：受試者通知無法出席');
-        if(!reason||!await confirmAction('確認取消','取消此受試者的場次並寄出通知？','取消此人'))return;
-        button.disabled=true;try{const result=await api('cancelConfirmedApplication',sessionToken,button.dataset.capacityCancel,reason);closeModal();await refreshAfterMutation();flash(result.message)}catch(error){button.disabled=false;showError(error)}
-      }));
+      document.querySelectorAll('[data-capacity-view-appointments]').forEach(button=>button.addEventListener('click',()=>navigateToWorkspace('appointments',button.dataset.capacityDate,button.dataset.capacityViewAppointments)));
+      document.querySelectorAll('[data-capacity-view-workflow]').forEach(button=>button.addEventListener('click',()=>navigateToWorkspace('workflow',button.dataset.capacityDate,button.dataset.capacityViewWorkflow)));
+      const submitReassignment=async action=>{
+        const target=$('#slotReassignTarget')?.value||'',reason=$('#slotReassignReason')?.value.trim()||'',confirmed=Boolean($('#slotReassignConsent')?.checked);
+        if(!target){showError(new Error('請選擇接手研究者。'));return}
+        if(!reason){showError(new Error('請填寫換人原因。'));return}
+        if(action==='direct'&&!confirmed){showError(new Error('請先確認接手研究者已同意。'));return}
+        const message=summary.occupiedCount?'會保留所有受試者預約與名額。':'此場尚無受試者占位。';
+        if(!await confirmAction(action==='invite'?'邀請研究者接手':'確認更換研究者',`${message}${action==='invite'?'研究者接受前原安排不變。':'僅在你已確認接手後立即更新。'}`,action==='invite'?'送出邀請':'直接更換'))return;
+        const button=$('#'+(action==='invite'?'inviteSlotResearcher':'directSlotResearcher'));if(button){button.disabled=true;button.textContent='處理中…'}
+        try{const result=await api('reassignPublishedSlotForAdmin',sessionToken,slotId,target,action,reason,confirmed);closeModal();await refreshAfterMutation();flash(mutationResultMessage(result))}
+        catch(error){if(button){button.disabled=false;button.textContent=action==='invite'?'邀請接手':'確認後直接更換'};showError(error)}
+      };
+      $('#inviteSlotResearcher')?.addEventListener('click',()=>submitReassignment('invite'));
+      $('#directSlotResearcher')?.addEventListener('click',()=>submitReassignment('direct'));
+      $('#resumeSlotReassignment')?.addEventListener('click',async event=>{const button=event.currentTarget;button.disabled=true;button.textContent='恢復中…';try{const result=await api('resumeAdminSlotReassignment',sessionToken,button.dataset.operation);closeModal();await refreshAfterMutation();flash(mutationResultMessage(result))}catch(error){button.disabled=false;button.textContent='恢復換人';showError(error)}});
     }
 
     function openPublishedAvailabilityEditor(date,admin){
@@ -544,54 +571,61 @@
       const templateSlots=(Array.isArray(availabilityPlan.template)&&availabilityPlan.template.length?availabilityPlan.template:defaultAvailabilitySlots).map(item=>Array.isArray(item)?{start:String(item[0]),end:String(item[1])}:{start:String(item.start||''),end:String(item.end||'')});
       const activePresetKeys=new Set(slots.filter(slot=>!['closed','expired'].includes(slot.status)).map(slot=>String(slot.start)+'|'+String(slot.end)));
       let working=slots.map(s=>Object.assign({},s)),workingLunch=day.lunchBreak!==false;
+      const lastEnd=Math.max(-1,...working.filter(s=>!['closed','expired'].includes(s.status)).map(s=>Number(String(s.end||'').slice(0,2))*60+Number(String(s.end||'').slice(3))));
+      const suggestedStart=lastEnd>=0&&lastEnd+30<23*60+1?String(Math.floor((lastEnd+30)/60)).padStart(2,'0')+':'+String((lastEnd+30)%60).padStart(2,'0'):'09:30';
       const scheduleEdits=[];
       const protectedSlot=s=>Boolean(s.locked)||Boolean(s.applicationId)||['held','booked','completed','reschedule_hold'].includes(s.status);
       const ownerSelect=s=>`<select data-published-owner="${esc(s.slotId)}" aria-label="${esc(s.start)} 研究者" ${protectedSlot(s)?'disabled':''}><option value="">待認領</option>${state.researchers.map(r=>`<option value="${esc(r.researcherId)}" ${s.researcherId===r.researcherId?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`;
       const rows=slots.map(slot=>{
         const locked=protectedSlot(slot),editableAdmin=admin&&!locked&&['available','needs_assignment'].includes(slot.status),editableResearcher=!admin&&!locked&&slot.status==='available'&&slot.researcherId===myId&&day.mode!=='custom',canEdit=editableAdmin||editableResearcher;
         const owner=admin&&!locked?ownerSelect(slot):`<span class="assignee-name">${esc(slot.researcherName||'待認領')}</span>`;
-        const times=canEdit?`<div class="schedule-editor-times time-pair compact-time-pair"><label class="field"><span class="sr-only">開始時間</span><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" aria-label="開始時間" data-time-24h data-published-start="${esc(slot.slotId)}" value="${esc(slot.start)}"></label><span class="time-separator">–</span><label class="field"><span class="sr-only">結束時間</span>${day.mode==='custom'&&admin?`<input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" data-time-24h data-published-end="${esc(slot.slotId)}" value="${esc(slot.end)}">`:`<output class="time-readout" data-published-auto-end="${esc(slot.slotId)}">${esc(slot.end)}</output>`}</label></div>`:`<strong class="slot-time-range">${esc(slot.start)}–${esc(slot.end)}</strong>`;
+        const customTime=admin&&(day.mode==='custom'||slot.managerRuleKind==='manager_custom');
+        const times=canEdit?`<div class="schedule-editor-times time-pair compact-time-pair"><label class="field"><span class="sr-only">開始時間</span><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" aria-label="開始時間" data-time-24h data-published-start="${esc(slot.slotId)}" value="${esc(slot.start)}"></label><span class="time-separator">–</span><label class="field"><span class="sr-only">結束時間</span>${customTime?`<input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" data-time-24h data-published-end="${esc(slot.slotId)}" value="${esc(slot.end)}">`:`<output class="time-readout" data-published-auto-end="${esc(slot.slotId)}">${esc(slot.end)}</output>`}</label></div>`:`<strong class="slot-time-range">${esc(slot.start)}–${esc(slot.end)}</strong>`;
         const status=slot.status==='support_pending'?'待確認':slot.status==='needs_assignment'?'待認領':slot.status==='booked'?'已報名':'';
         const canCancel=!locked&&(admin?['available','support_pending','needs_assignment'].includes(slot.status):slot.status==='available'&&slot.researcherId===myId);
         const support=slot.status==='support_pending'&&slot.researcherId===myId&&!admin?`<div class="support-actions"><button class="btn small" data-published-support="accept" data-slot="${esc(slot.slotId)}">接受</button><button class="btn small danger" data-published-support="decline" data-slot="${esc(slot.slotId)}">婉拒</button></div>`:'';
-        return `<div class="schedule-editor-row published-slot-row ${locked?'is-locked':''}" data-published-row="${esc(slot.slotId)}" data-published-status="${esc(slot.status)}" data-published-owner-id="${esc(slot.researcherId||'')}" data-published-original-start="${esc(slot.start)}" data-published-original-end="${esc(slot.end)}">${times}<div class="slot-assignee">${owner}${status?`<span class="meta">${status}</span>`:''}${support}</div>${canCancel?`<label class="checkrow"><input type="checkbox" data-published-cancel="${esc(slot.slotId)}">${admin?'關閉':'取消'}</label>`:''}</div>`;
+        return `<div class="schedule-editor-row published-slot-row ${locked?'is-locked':''}" data-published-row="${esc(slot.slotId)}" data-published-status="${esc(slot.status)}" data-published-rule-kind="${esc(slot.managerRuleKind||'')}" data-published-owner-id="${esc(slot.researcherId||'')}" data-published-original-start="${esc(slot.start)}" data-published-original-end="${esc(slot.end)}">${times}<div class="slot-assignee">${owner}${status?`<span class="meta">${status}</span>`:''}${support}</div>${canCancel?`<label class="checkrow"><input type="checkbox" data-published-cancel="${esc(slot.slotId)}">${admin?'關閉':'取消'}</label>`:''}</div>`;
       }).join('');
       const presetRows=day.mode==='custom'?'':templateSlots.filter(slot=>!activePresetKeys.has(slot.start+'|'+slot.end)).map(slot=>{
         const past=new Date(date+'T'+slot.start+':00+08:00').getTime()<=Date.now();
         const owner=admin?`<select data-published-preset-owner aria-label="${esc(slot.start)} 預設時段研究者"><option value="">待認領</option>${state.researchers.map(r=>`<option value="${esc(r.researcherId)}" ${r.researcherId===myId?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`:`<span class="assignee-name">${esc(state.user.name||'本人')}</span>`;
         return `<div class="published-preset-row"><label class="checkrow"><input type="checkbox" data-published-preset data-start="${esc(slot.start)}" data-end="${esc(slot.end)}" ${past?'disabled':''}>加入 ${esc(slot.start)}–${esc(slot.end)}${past?'（已過開始時間）':''}</label>${owner}</div>`;
       }).join('');
-      const add=admin?`<details class="availability-add-slot"><summary>＋ 新增時段</summary><div class="availability-add-fields published-add-fields"><label class="field"><span class="sr-only">開始時間</span><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" data-time-24h id="publishedAddStart" value="00:00"></label><span class="time-readout" id="publishedAddEnd">01:00</span><label class="field add-owner"><span class="sr-only">研究者</span><select id="publishedAddOwner" aria-label="新增時段研究者"><option value="">待認領</option>${state.researchers.map(r=>`<option value="${esc(r.researcherId)}">${esc(r.name)}</option>`).join('')}</select></label><label class="checkrow add-slot-enable"><input id="publishedAddEnabled" type="checkbox">新增這個時段</label><label class="checkrow"><input id="publishedResearcherConfirmed" type="checkbox">研究者已確認接手</label><label class="checkrow"><input id="publishedLateAdmission" type="checkbox">允許本場於開始前臨時報名</label></div></details>`:'';
-      modal(`<div class="panel-head"><div><div class="eyebrow">${esc(calendarMonthTitle(availabilityMonth))}｜已發布</div><h2>${esc(date)} 時段</h2></div><button class="btn" type="button" id="closePublishedEditor" aria-label="關閉">×</button></div><p class="help availability-summary">每場 60 分鐘 · 間隔至少 30 分鐘 · 最晚 18:30</p><div class="schedule-editor-header published-editor-header"><span>時間</span><span>研究者</span><span>操作</span></div><div class="day-editor-list">${rows||'<div class="empty">沒有時段</div>'}</div>${presetRows?`<section class="published-presets-section"><h3>可加入的預設時段</h3><p class="help">勾選後儲存，時段會加入班表並同步報名表。</p>${presetRows}</section>`:''}${day.mode==='custom'?'':`<label class="checkrow lunch-toggle"><input id="publishedLunchBreak" type="checkbox" ${workingLunch?'checked':''}>保留 1 小時午休</label>`}${add}<div id="publishedEditorError" class="alert error" role="alert" hidden></div><div class="availability-editor-actions"><button class="btn" type="button" id="cancelPublishedEditor">取消</button><button class="btn primary" id="savePublishedSlots">儲存</button></div>`);
+      const add=admin&&state.capabilities?.publishedAddSlot?`<details class="availability-add-slot"><summary>＋ 新增時段</summary><div class="availability-add-fields published-add-fields"><label class="field add-start"><span>開始時間</span><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" data-time-24h id="publishedAddStart" value="${esc(suggestedStart)}"></label><label class="field add-end"><span>結束時間</span><output class="time-readout" id="publishedAddEnd">${esc(addMinutesLabel(suggestedStart,60)||'—')}</output><div id="publishedAddCustomEndField" hidden><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" data-time-24h id="publishedAddCustomEnd" value="${esc(addMinutesLabel(suggestedStart,60)||'')}"></div></label><label class="field add-owner"><span>研究者</span><select id="publishedAddOwner" aria-label="新增時段研究者"><option value="">待認領</option>${state.researchers.map(r=>`<option value="${esc(r.researcherId)}">${esc(r.name)}</option>`).join('')}</select></label><label class="checkrow add-slot-enable"><input id="publishedAddEnabled" type="checkbox">新增這個時段</label><label class="checkrow"><input id="publishedAddCustomMode" type="checkbox">自訂時段（手動設定結束時間）</label><label class="checkrow"><input id="publishedResearcherConfirmed" type="checkbox">研究者已確認接手</label>${state.capabilities?.publishedTemporaryAdmission?'<label class="checkrow"><input id="publishedLateAdmission" type="checkbox">允許本場於開始前臨時報名</label>':''}</div></details>`:'';
+      const ruleSummary=day.mode==='custom'?'本日既有時段為完全自訂。一般新增仍為 60 分鐘；自訂新增手動指定起訖。時段不可重疊。':'一般新增：每場 60 分鐘、至少間隔 30 分鐘，可保留一小時午休；管理者可排在 18:30 之後。自訂新增手動指定起訖，不套用時長、間隔與午休規則，仍不可重疊或跨日。';
+      modal(`<div class="panel-head"><div><div class="eyebrow">${esc(calendarMonthTitle(availabilityMonth))}｜已發布</div><h2>${esc(date)} 時段</h2></div><button class="btn" type="button" id="closePublishedEditor" aria-label="關閉">×</button></div><p class="help availability-summary">${ruleSummary}</p><div class="schedule-editor-header published-editor-header"><span>時間</span><span>研究者</span><span>操作</span></div><div class="day-editor-list">${rows||'<div class="empty">沒有時段</div>'}</div>${presetRows?`<section class="published-presets-section"><h3>可加入的預設時段</h3><p class="help">勾選後儲存，時段會加入班表並同步報名表。</p>${presetRows}</section>`:''}${day.mode==='custom'?'':`<label class="checkrow lunch-toggle"><input id="publishedLunchBreak" type="checkbox" ${workingLunch?'checked':''}>保留 1 小時午休</label>`}${add}<div id="publishedEditorError" class="alert error" role="alert" hidden></div><div class="availability-editor-actions"><button class="btn" type="button" id="cancelPublishedEditor">取消</button><button class="btn primary" id="savePublishedSlots">儲存</button></div>`);
       $('#modalbox').classList.add('availability-modal');bind24HourFields($('#modalbox'));
       const error=message=>{const box=$('#publishedEditorError');if(!box)return;box.textContent=message;box.hidden=false};
       const clearError=()=>{const box=$('#publishedEditorError');if(!box)return;box.textContent='';box.hidden=true};
       const draw=()=>working.forEach(slot=>{const row=document.querySelector('[data-published-row="'+slot.slotId+'"]'),input=row?.querySelector('[data-published-start]'),end=row?.querySelector('[data-published-auto-end]'),customEnd=row?.querySelector('[data-published-end]');if(input)input.value=slot.start;if(end)end.textContent=slot.end;if(customEnd)customEnd.value=slot.end});
       const validate=(candidate,lunch)=>{
         const active=candidate.filter(s=>!['closed','expired'].includes(s.status)).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
-        for(let i=0;i<active.length;i++){const slot=active[i],start=slot.start,end=slot.end;if(!isValidTime24h(start)||!isValidTime24h(end)||end<=start)throw new Error('請輸入有效的 24 小時制時間。');if(i){const gap=(Number(start.slice(0,2))*60+Number(start.slice(3)))-(Number(active[i-1].end.slice(0,2))*60+Number(active[i-1].end.slice(3)));if(gap<0)throw new Error('時段不可重疊。');if(day.mode!=='custom'&&gap<30)throw new Error('時段至少需間隔 30 分鐘。')}if(day.mode!=='custom'){const duration=(Number(end.slice(0,2))*60+Number(end.slice(3)))-(Number(start.slice(0,2))*60+Number(start.slice(3)));if(duration!==60)throw new Error('一般時段固定 60 分鐘。');if(end>'18:30')throw new Error('一般時段最晚於 18:30 結束。')}}
+        for(let i=0;i<active.length;i++){const slot=active[i],start=slot.start,end=slot.end,custom=day.mode==='custom'||slot.managerRuleKind==='manager_custom';if(!isValidTime24h(start)||!isValidTime24h(end)||end<=start)throw new Error('請輸入有效的 24 小時制時間。');if(!custom){const duration=(Number(end.slice(0,2))*60+Number(end.slice(3)))-(Number(start.slice(0,2))*60+Number(start.slice(3)));if(duration!==60)throw new Error('一般時段固定 60 分鐘。');if(!admin&&slot.managerRuleKind!=='manager_standard_late'&&end>'18:30')throw new Error('一般時段最晚於 18:30 結束。')}if(i){const previous=active[i-1],gap=(Number(start.slice(0,2))*60+Number(start.slice(3)))-(Number(previous.end.slice(0,2))*60+Number(previous.end.slice(3)));if(gap<0)throw new Error('時段不可重疊。');if(day.mode!=='custom'&&!custom&&previous.managerRuleKind!=='manager_custom'&&gap<30)throw new Error('時段至少需間隔 30 分鐘。')}}
         if(lunch&&day.mode!=='custom'&&active.length>=3){const boundary=active.findIndex(s=>String(s.slotId)===String(day.lunchAfterSlotId||active[1].slotId));if(boundary>=0&&boundary<active.length-1){const gap=(Number(active[boundary+1].start.slice(0,2))*60+Number(active[boundary+1].start.slice(3)))-(Number(active[boundary].end.slice(0,2))*60+Number(active[boundary].end.slice(3)));if(gap!==60)throw new Error('午休前後需保留 60 分鐘。')}}
       };
       const shift=(candidate,first,delta)=>{for(let i=first;i<candidate.length;i++){const s=candidate[i];if(protectedSlot(s)||s.status==='support_pending')throw new Error('後續時段已鎖定或待確認，無法連動。');if(!admin&&s.researcherId&&s.researcherId!==myId)throw new Error('後續時段由其他研究者負責，無法連動。')}for(let i=first;i<candidate.length;i++){const s=candidate[i],start=Number(s.start.slice(0,2))*60+Number(s.start.slice(3))+delta,end=Number(s.end.slice(0,2))*60+Number(s.end.slice(3))+delta;if(start<0||end>=1440)throw new Error('調整會跨日，請縮小時間變更。');s.start=String(Math.floor(start/60)).padStart(2,'0')+':'+String(start%60).padStart(2,'0');s.end=String(Math.floor(end/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0')}};
       document.querySelectorAll('[data-published-start]').forEach(input=>input.addEventListener('change',()=>{
         const row=input.closest('[data-published-row]'),id=row?.dataset.publishedRow,index=working.findIndex(s=>String(s.slotId)===String(id)),next=working.map(s=>Object.assign({},s)),target=next[index];
-        try{if(!target||!isValidTime24h(input.value))throw new Error('請輸入有效時間，例如 09:30。');if(protectedSlot(target)||target.status==='support_pending')throw new Error('此時段不能調整。');if(admin&&!['available','needs_assignment'].includes(target.status))throw new Error('此時段不能調整。');if(!admin&&(target.status!=='available'||target.researcherId!==myId))throw new Error('只能調整自己的可報名時段。');const start=Number(input.value.slice(0,2))*60+Number(input.value.slice(3)),old=Number(target.start.slice(0,2))*60+Number(target.start.slice(3)),delta=start-old;if(day.mode==='custom'){target.start=input.value;target.end=row.querySelector('[data-published-end]')?.value||target.end}else{const end=start+60;if(end>=1440)throw new Error('結束時間不能跨日。');target.start=input.value;target.end=String(Math.floor(end/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0');shift(next,index+1,delta)}validate(next,workingLunch);working=next;scheduleEdits.push({type:'time',slotId:id,start:input.value});clearError();draw()}catch(err){error(err.message||String(err));draw()}
+        try{if(!target||!isValidTime24h(input.value))throw new Error('請輸入有效時間，例如 09:30。');if(protectedSlot(target)||target.status==='support_pending')throw new Error('此時段不能調整。');if(admin&&!['available','needs_assignment'].includes(target.status))throw new Error('此時段不能調整。');if(!admin&&(target.status!=='available'||target.researcherId!==myId))throw new Error('只能調整自己的可報名時段。');const start=Number(input.value.slice(0,2))*60+Number(input.value.slice(3)),old=Number(target.start.slice(0,2))*60+Number(target.start.slice(3)),delta=start-old,custom=day.mode==='custom'||target.managerRuleKind==='manager_custom';if(custom){target.start=input.value;target.end=row.querySelector('[data-published-end]')?.value||target.end}else{const end=start+60;if(end>=1440)throw new Error('結束時間不能跨日。');target.start=input.value;target.end=String(Math.floor(end/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0');shift(next,index+1,delta)}validate(next,workingLunch);working=next;if(!custom)scheduleEdits.push({type:'time',slotId:id,start:input.value});clearError();draw()}catch(err){error(err.message||String(err));draw()}
       }));
       document.querySelectorAll('[data-published-end]').forEach(input=>input.addEventListener('change',()=>{
         const row=input.closest('[data-published-row]'),id=row?.dataset.publishedRow,index=working.findIndex(s=>String(s.slotId)===String(id)),next=working.map(s=>Object.assign({},s)),target=next[index];
-        try{if(day.mode!=='custom'||!admin||!target||!isValidTime24h(input.value))throw new Error('請輸入有效的 24 小時制時間。');target.end=input.value;validate(next,workingLunch);working=next;clearError();draw()}catch(err){error(err.message||String(err));draw()}
+        try{if((day.mode!=='custom'&&target?.managerRuleKind!=='manager_custom')||!admin||!target||!isValidTime24h(input.value))throw new Error('請輸入有效的 24 小時制時間。');target.end=input.value;validate(next,workingLunch);working=next;clearError();draw()}catch(err){error(err.message||String(err));draw()}
       }));
-      const updatePublishedAddEnd=event=>{const output=$('#publishedAddEnd');if(output)output.textContent=addMinutesLabel(event.target.value,60)||'—'};
+      const updatePublishedAddEnd=event=>{const end=addMinutesLabel(event.target.value,60)||'—',output=$('#publishedAddEnd'),custom=$('#publishedAddCustomEnd');if(output)output.textContent=end;if(custom&&end!=='—'&&custom.dataset.userEdited!=='true')custom.value=end};
       $('#publishedAddStart')?.addEventListener('input',updatePublishedAddEnd);
       $('#publishedAddStart')?.addEventListener('change',updatePublishedAddEnd);
+      $('#publishedAddCustomEnd')?.addEventListener('input',event=>{event.target.dataset.userEdited='true'});
+      $('#publishedAddCustomMode')?.addEventListener('change',event=>{const enabled=event.target.checked,field=$('#publishedAddCustomEndField'),output=$('#publishedAddEnd'),custom=$('#publishedAddCustomEnd');if(enabled&&custom&&custom.dataset.userEdited!=='true')custom.value=addMinutesLabel($('#publishedAddStart')?.value||'',60);if(field)field.hidden=!enabled;if(output)output.hidden=enabled});
       $('#publishedLunchBreak')?.addEventListener('change',event=>{const enabled=event.target.checked,next=working.map(s=>Object.assign({},s));try{const id=day.lunchAfterSlotId||next[1]?.slotId,index=next.findIndex(s=>String(s.slotId)===String(id));if(index<0||index>=next.length-1)throw new Error('這天沒有可調整午休的位置。');shift(next,index+1,enabled?30:-30);validate(next,enabled);working=next;workingLunch=enabled;scheduleEdits.push({type:'lunch',enabled});clearError();draw()}catch(err){event.target.checked=workingLunch;error(err.message||String(err))}});
       document.querySelectorAll('[data-published-support]').forEach(button=>button.addEventListener('click',async()=>{const decision=button.dataset.publishedSupport,reason=decision==='decline'?await window.askForReason('婉拒支援','請填寫婉拒原因。'):'';if(decision==='decline'&&!reason)return;button.disabled=true;try{await api('respondPublishedSlotSupport',sessionToken,button.dataset.slot,decision,reason);closeModal();await refreshAfterMutation();flash('已回覆支援請求。')}catch(err){button.disabled=false;error(err.message||String(err))}}));
       $('#savePublishedSlots').addEventListener('click',async event=>{
         const button=event.currentTarget,changes=[];
-        document.querySelectorAll('[data-published-row]').forEach(row=>{const slotId=row.dataset.publishedRow,cancel=row.querySelector('[data-published-cancel]')?.checked,select=row.querySelector('[data-published-owner]'),oldOwner=row.dataset.publishedOwnerId,start=row.querySelector('[data-published-start]')?.value||row.dataset.publishedOriginalStart,end=row.querySelector('[data-published-end]')?.value||row.dataset.publishedOriginalEnd,owner=select?select.value:oldOwner,timeChanged=day.mode==='custom'&&(start!==row.dataset.publishedOriginalStart||end!==row.dataset.publishedOriginalEnd),ownerChanged=admin&&select&&select.value!==oldOwner;if(cancel){changes.push({slotId,action:'cancel'});return}if(ownerChanged||timeChanged)changes.push({slotId,action:'save',researcherId:owner,start,end})});
-        const addStart=$('#publishedAddStart')?.value||'',addOwner=$('#publishedAddOwner')?.value||'',addSlot=admin&&$('#publishedAddEnabled')?.checked?{start:addStart,end:addMinutesLabel(addStart,60),researcherId:addOwner,
+        document.querySelectorAll('[data-published-row]').forEach(row=>{const slotId=row.dataset.publishedRow,cancel=row.querySelector('[data-published-cancel]')?.checked,select=row.querySelector('[data-published-owner]'),oldOwner=row.dataset.publishedOwnerId,start=row.querySelector('[data-published-start]')?.value||row.dataset.publishedOriginalStart,end=row.querySelector('[data-published-end]')?.value||row.dataset.publishedOriginalEnd,owner=select?select.value:oldOwner,timeChanged=(day.mode==='custom'||row.dataset.publishedRuleKind==='manager_custom')&&(start!==row.dataset.publishedOriginalStart||end!==row.dataset.publishedOriginalEnd),ownerChanged=admin&&select&&select.value!==oldOwner;if(cancel){changes.push({slotId,action:'cancel'});return}if(ownerChanged||timeChanged)changes.push({slotId,action:'save',researcherId:owner,start,end})});
+        const addStart=$('#publishedAddStart')?.value||'',addOwner=$('#publishedAddOwner')?.value||'',customAdd=Boolean($('#publishedAddCustomMode')?.checked),addEnd=customAdd?($('#publishedAddCustomEnd')?.value||''):addMinutesLabel(addStart,60),addSlot=admin&&$('#publishedAddEnabled')?.checked?{start:addStart,end:addEnd,researcherId:addOwner,mode:customAdd?'custom':'standard',
           allowLateAdmission:Boolean($('#publishedLateAdmission')?.checked),researcherConfirmed:Boolean($('#publishedResearcherConfirmed')?.checked)}:null;
         if(addSlot&&(!isValidTime24h(addStart)||!isValidTime24h(addSlot.end))){error('新增時段請填寫 HH:mm。');return}
+        if(addSlot){const startMinute=Number(addSlot.start.slice(0,2))*60+Number(addSlot.start.slice(3)),endMinute=Number(addSlot.end.slice(0,2))*60+Number(addSlot.end.slice(3));if(endMinute<=startMinute){error('新增時段的結束時間必須晚於開始時間，且不可跨日。');return}if(!customAdd&&endMinute-startMinute!==60){error('一般新增時段固定 60 分鐘。');return}const active=working.filter(slot=>!['closed','expired'].includes(slot.status));for(const other of active){const otherStart=Number(other.start.slice(0,2))*60+Number(other.start.slice(3)),otherEnd=Number(other.end.slice(0,2))*60+Number(other.end.slice(3)),gap=otherStart>=endMinute?otherStart-endMinute:startMinute-otherEnd;if(startMinute<otherEnd&&endMinute>otherStart){error('新增時段不可與既有時段重疊。');return}if(!customAdd&&gap<30){error('一般新增時段與既有時段至少需間隔 30 分鐘。');return}}}
         const expectedSlots=slots.map(s=>({slotId:s.slotId,start:s.start,end:s.end,researcherId:s.researcherId||'',status:s.status||'',locked:protectedSlot(s)}));
         const presetSlots=[...document.querySelectorAll('[data-published-preset]:checked')].map(box=>({start:box.dataset.start,end:box.dataset.end,researcherId:admin?box.closest('.published-preset-row')?.querySelector('[data-published-preset-owner]')?.value||'':''}));
         const input={changes,addSlot,presetSlots,scheduleEdits,lunchBreak:workingLunch,expectedSlots};
@@ -875,7 +909,7 @@
     let bridgeFrame=null,bridgeSource=null,bridgeChannel='',bridgeReady=null,bridgeOrigin='',bridgeReadyResolve=null,bridgeReadyReject=null,bridgeReadyTimer=null,bridgeStartedAt=0,bridgeFrameLoadCount=0;
     const BRIDGE_READY_TIMEOUT_MS=15000,BRIDGE_READY_MAX_ATTEMPTS=2;
     const bridgeRequests=new Map();
-    const WRITE_METHODS=new Set(["acknowledgeParticipant","addAvailability","addOverallNote","addResearcher","adminReview","assignUnassignedSlot","logout","requestLoginCode","requestOriginalResearcherAgain","requestParticipantReschedule","requestSupport","respondResearcher","respondResearcherInApp","prepareResearchCalendars","retryResearchCalendarSync","processCalendarSyncTargets","saveAvailabilityDay","cancelConfirmedApplication","updatePublishedScheduleDay","respondPublishedSlotSupport","submitMonthAvailability","setFormIntakeForAdmin","setScheduleSupportResponse","publishMonthSchedule","updateScheduleDefaults","removeResearcher","updateResearcher","reactivateResearcher","retryResearcherCalendarAccess","requestSessionChange","respondSessionChange","resolveScheduleChange","setSlotCapacityForAdmin","setDefaultSlotCapacityForAdmin","syncFormChoicesForAdmin","updateAttendance","updateExperimentRecord","verifyLoginCode","requestAdminReschedule","cancelApplicationForAdmin","setPreAdmissionMoveEnabled","executePreAdmissionMove","resumePreAdmissionMove","resolvePreAdmissionMoveNotificationReview","saveStudyDraft","activateStudyDraft","setStudyLifecycleStatus","previewStudyHistoryImport","updateStudyFormBinding","updateStudyRecruitmentTarget"]);
+    const WRITE_METHODS=new Set(["acknowledgeParticipant","addAvailability","addOverallNote","addResearcher","adminReview","assignUnassignedSlot","logout","requestLoginCode","requestOriginalResearcherAgain","requestParticipantReschedule","requestSupport","respondResearcher","respondResearcherInApp","prepareResearchCalendars","retryResearchCalendarSync","processCalendarSyncTargets","saveAvailabilityDay","cancelConfirmedApplication","updatePublishedScheduleDay","respondPublishedSlotSupport","submitMonthAvailability","setFormIntakeForAdmin","setScheduleSupportResponse","publishMonthSchedule","updateScheduleDefaults","removeResearcher","updateResearcher","reactivateResearcher","retryResearcherCalendarAccess","requestSessionChange","respondSessionChange","resolveScheduleChange","setSlotCapacityForAdmin","setDefaultSlotCapacityForAdmin","syncFormChoicesForAdmin","updateAttendance","updateExperimentRecord","verifyLoginCode","requestAdminReschedule","cancelApplicationForAdmin","reassignPublishedSlotForAdmin","resumeAdminSlotReassignment","setPreAdmissionMoveEnabled","executePreAdmissionMove","resumePreAdmissionMove","resolvePreAdmissionMoveNotificationReview","saveStudyDraft","activateStudyDraft","setStudyLifecycleStatus","previewStudyHistoryImport","updateStudyFormBinding","updateStudyRecruitmentTarget"]);
     const WRITE_MESSAGES={requestLoginCode:'正在寄送驗證碼…',verifyLoginCode:'正在驗證並登入…',acknowledgeParticipant:'正在記錄你的確認…',requestParticipantReschedule:'正在送出改期申請…',adminReview:'正在儲存審核結果…',respondResearcher:'正在送出研究者回覆…',respondResearcherInApp:'正在送出研究者回覆…',saveAvailabilityDay:'正在儲存當日班表…',addAvailability:'正在新增可收時段…',assignUnassignedSlot:'正在指派研究者…',publishMonthSchedule:'正在發布班表並同步報名表…',submitMonthAvailability:'正在送出班表進度…',syncFormChoicesForAdmin:'正在同步報名表時段…',setFormIntakeForAdmin:'正在更新報名表收件狀態…',prepareResearchCalendars:'正在準備研究日曆…',retryResearchCalendarSync:'正在重新排入日曆同步…',retryResearcherCalendarAccess:'正在重試日曆權限…',updatePublishedScheduleDay:'正在更新已發布班表與報名表…',updateScheduleDefaults:'正在儲存預設時段…',updateAttendance:'正在儲存實驗紀錄…',addOverallNote:'正在儲存觀察札記…',removeResearcher:'正在停用研究者…',updateResearcher:'正在更新研究者角色…',reactivateResearcher:'正在恢復研究者…',requestSessionChange:'正在送出異動請求…',respondSessionChange:'正在記錄異動回覆…',resolveScheduleChange:'正在處理場次異動…'};
     Object.assign(WRITE_MESSAGES,{saveStudyDraft:'正在檢查並儲存實驗草稿…',activateStudyDraft:'正在檢查並啟用實驗…',setStudyLifecycleStatus:'正在更新實驗狀態…',previewStudyHistoryImport:'正在讀取並檢查歷史資料…',updateStudyFormBinding:'正在檢查並儲存欄位版本…'});
     WRITE_MESSAGES.updateExperimentRecord='正在儲存實驗紀錄…';
@@ -1185,21 +1219,77 @@
 
   <script>
     let studyFormBindingEditorData=null;
+    function workspaceViewAllowed(view,admin){return WORKSPACE_VIEWS.has(view)&&(!['experiments','researchers','settings'].includes(view)||admin)&&(!['experiments'].includes(view)||state?.canCreateStudies)}
+    function restoreWorkspaceRouteFromLocation(){
+      const route=readWorkspaceRoute();
+      const requestedStudy=new URLSearchParams(location.search).get('study');
+      if(requestedStudy&&availableStudies.some(study=>study.studyId===requestedStudy))activeStudyId=requestedStudy;
+      activeView=route.view;
+      routeFocus=route.slotId?{slotId:route.slotId,date:route.date}:null;
+      routeFocusPending=Boolean(routeFocus);
+      if(route.month){if(route.view==='availability')availabilityMonth=calendarMonthDate(route.month);if(route.view==='appointments'||route.view==='workflow')appointmentMonth=calendarMonthDate(route.month)}
+    }
+    function updateWorkspaceAddress(view=activeView,month='',focus=null,replace=false){
+      const url=new URL(location.href);url.search='';
+      if(activeStudyId)url.searchParams.set('study',activeStudyId);
+      if(view!=='dashboard')url.searchParams.set('view',view);
+      if(month)url.searchParams.set('month',month);
+      if(focus?.date&&validDateParam(focus.date))url.searchParams.set('date',focus.date);
+      if(focus?.slotId&&validSlotParam(focus.slotId))url.searchParams.set('slotId',focus.slotId);
+      if(replace)history.replaceState({workspace:true},'',url);else history.pushState({workspace:true},'',url);
+    }
+    function setWorkspaceView(view){
+      const admin=state?.user?.role==='admin';if(!workspaceViewAllowed(view,admin))return;
+      activeView=view;routeFocus=null;routeFocusPending=false;
+      if(view==='availability'&&!availabilityMonth)availabilityMonth=calendarMonthDate(state.scheduleCycle?.currentMonth||calendarMonthKey(new Date()));
+      const month=view==='availability'?calendarMonthKey(availabilityMonth):['appointments','workflow'].includes(view)?calendarMonthKey(appointmentMonth):'';
+      updateWorkspaceAddress(view,month);
+      if(view==='researchers')state.teamMembers=null;
+      if(view!=='availability'){clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null}else{calendarSyncPollStartedAt=0;calendarSyncPollMonth='';calendarSyncStatusRequest++;calendarSyncStatusRetryPending=false;calendarSyncPollingExpired=false}
+      draw();if(view==='availability')loadAvailabilityMonth();else if(view==='experiments')loadStudyOnboarding();else if(view==='researchers'||stateRefreshPending)load();
+    }
+    function navigateToWorkspace(view,date='',slotId=''){
+      const admin=state?.user?.role==='admin';if(!workspaceViewAllowed(view,admin))return;
+      const validDate=validDateParam(date)?date:'',month=validDate?validDate.slice(0,7):calendarMonthKey(new Date()),safeSlot=validSlotParam(slotId)?slotId:'';
+      activeView=view;routeFocus=safeSlot?{slotId:safeSlot,date:validDate}:null;routeFocusPending=Boolean(routeFocus);
+      if(view==='availability')availabilityMonth=calendarMonthDate(month);if(view==='appointments'||view==='workflow')appointmentMonth=calendarMonthDate(month);
+      closeModal();updateWorkspaceAddress(view,month,routeFocus);
+      if(view!=='availability'){clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null}
+      draw();if(view==='availability')loadAvailabilityMonth({force:true}).then(applyWorkspaceRouteFocus);else applyWorkspaceRouteFocus();
+    }
+    function applyWorkspaceRouteFocus(){
+      if(!routeFocusPending||!routeFocus||!state)return;
+      if(activeView==='availability'&&(!availabilityPlan||availabilityLoading))return;
+      const selector=activeView==='availability'?'[data-calendar-slot]':activeView==='appointments'?'[data-appointment-slot]':activeView==='workflow'?'[data-workflow-slot], [data-workflow-proposed-slot]':'';
+      if(!selector)return;
+      const match=[...document.querySelectorAll(selector)].find(node=>node.dataset.calendarSlot===routeFocus.slotId||node.dataset.appointmentSlot===routeFocus.slotId||node.dataset.workflowSlot===routeFocus.slotId||node.dataset.workflowProposedSlot===routeFocus.slotId);
+      routeFocusPending=false;
+      if(!match){flash('這個時段目前沒有可顯示的班表或案件。');return}
+      if(match.tagName==='DETAILS')match.open=true;
+      match.classList.add('route-focus');match.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>match.classList.remove('route-focus'),4500);
+    }
+    window.addEventListener('popstate',()=>{
+      if(!state)return;restoreWorkspaceRouteFromLocation();const admin=state.user.role==='admin';if(!workspaceViewAllowed(activeView,admin))activeView='dashboard';
+      const route=readWorkspaceRoute();if(route.month){if(activeView==='availability')availabilityMonth=calendarMonthDate(route.month);if(['appointments','workflow'].includes(activeView))appointmentMonth=calendarMonthDate(route.month)}
+      draw();if(activeView==='availability')loadAvailabilityMonth({force:true}).then(applyWorkspaceRouteFocus);else applyWorkspaceRouteFocus();
+    });
     function draw(){
       const admin=state.user.role==='admin';
-      const nav=admin?[['dashboard','總覽'],...(state.canCreateStudies?[['experiments','實驗管理']]:[]),['availability','研究者可收時間'],['workflow','審核流程'],['appointments','實驗行程'],['sessions','實驗紀錄'],['notes','整體札記'],['researchers','研究團隊'],['settings','連線設定']]:[['dashboard','我的首頁'],['availability','團隊可收時間'],['workflow','審核流程'],['appointments','我的實驗行程'],['sessions','實驗紀錄'],['notes','整體札記']];
+      const nav=admin?[['dashboard','總覽'],...(state.canCreateStudies?[['experiments','實驗管理']]:[]),['availability','研究者班表'],['workflow','審核流程'],['appointments','實驗行程'],['sessions','實驗紀錄'],['notes','整體札記'],['researchers','研究團隊'],['settings','連線設定']]:[['dashboard','我的首頁'],['availability','團隊班表'],['workflow','審核流程'],['appointments','我的實驗行程'],['sessions','實驗紀錄'],['notes','整體札記']];
       if(!nav.some(x=>x[0]===activeView))activeView='dashboard';
-      const title=({dashboard:admin?'招募總覽':'我的工作台',experiments:'實驗管理',availability:admin?'研究者可收時間':'團隊可收時間',workflow:'審核流程',appointments:admin?'實驗行程':'我的實驗行程',sessions:'實驗紀錄',notes:'整體札記',researchers:'研究團隊',settings:'連線設定'})[activeView];
+      const title=({dashboard:admin?'招募總覽':'我的工作台',experiments:'實驗管理',availability:admin?'研究者班表':'團隊班表',workflow:'審核流程',appointments:admin?'實驗行程':'我的實驗行程',sessions:'實驗紀錄',notes:'整體札記',researchers:'研究團隊',settings:'連線設定'})[activeView];
       const testEnvironment=state.testMode||state.deploymentEnvironment==='test';
       const studies=state.availableStudies||[];
       const studyPicker=studies.length>1?`<select class="study-switcher" id="studySwitcher" aria-label="切換實驗">${studies.map(study=>`<option value="${esc(study.studyId)}" ${study.studyId===activeStudyId?'selected':''}>${esc(study.name)}</option>`).join('')}</select>`:'';
       $('#root').innerHTML=`<div class="wrap"><header class="header"><div class="brand">動作與思考研究<small>RESEARCH DESK${testEnvironment?' · TEST':''}</small></div><div class="head-right">${studyPicker}${testEnvironment?'<span class="pill">測試環境｜通知轉寄至測試信箱</span>':'<span class="pill">研究工作台</span>'}<span class="person">${esc(state.user.name)}｜${admin?'管理者':'研究者'}</span><button class="btn small" id="logout">登出</button></div></header><div class="layout"><aside class="side"><nav>${nav.map(([id,label])=>`<button class="navbtn ${activeView===id?'active':''}" data-view="${id}">${label}${id==='workflow'&&admin&&state.summary.review?` <b class="navcount">${state.summary.review}</b>`:''}</button>`).join('')}</nav></aside><main class="main"><h1 class="title">${title}</h1><p class="subtitle">${subtitleFor(activeView,admin)}</p><div id="flash" class="alert" hidden></div><div id="content">${renderView(activeView,admin)}</div><div class="footer">${testEnvironment?'測試資料只寫入隔離資源。':'資料依研究流程儲存。'}</div></main></div></div>`;
-      document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{activeView=b.dataset.view;if(activeView==='researchers')state.teamMembers=null;if(activeView!=='availability'){clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null}else{calendarSyncPollStartedAt=0;calendarSyncPollMonth='';calendarSyncStatusRequest++;calendarSyncStatusRetryPending=false;calendarSyncPollingExpired=false}draw();if(activeView==='availability')loadAvailabilityMonth();else if(activeView==='experiments')loadStudyOnboarding();else if(activeView==='researchers'||stateRefreshPending)load()}));
+      document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setWorkspaceView(b.dataset.view)));
       $('#studySwitcher')?.addEventListener('change',event=>switchStudy(event.target.value));
       $('#logout').addEventListener('click',()=>{const token=sessionToken;resetSessionState();renderLogin();if(token)rawApi('logout',[token]).catch(error=>console.warn('[研究工作台] 登出工作階段撤銷失敗',String(error&&error.message||error)))});
       bindView(activeView,admin);
+      applyWorkspaceRouteFocus();
     }
-    function subtitleFor(view,admin){return ({dashboard:admin?'招募進度與待處理案件。':'你的待辦與近期場次。',experiments:'建立、檢查與管理各自獨立的實驗。',availability:'每場 60 分鐘，場次至少間隔 30 分鐘。',workflow:admin?'處理資格審核與研究者確認。':'確認指派給你的場次。',appointments:'已確認場次與臨時異動。',sessions:'記錄出席、結果需求、黑名單與個別狀況。',notes:admin?'管理者可查看全部；研究者僅查看自己的札記。':'僅顯示你新增的札記。',researchers:'管理研究團隊與排班顏色。',settings:'管理報名表與排班預設。'}[view]||'')}
+    function subtitleFor(view,admin){return ({dashboard:admin?'招募進度與待處理案件。':'你的待辦與近期場次。',experiments:'建立、檢查與管理各自獨立的實驗。',availability:admin?'管理研究者、班表與名額；受試者改期或取消請到實驗行程。':'查看團隊班表；受試者預約需要調整時，請到實驗行程提出異動。',workflow:admin?'處理資格審核與研究者確認。':'確認指派給你的場次。',appointments:admin?'管理受試者行程、改期與取消；研究者換班請到研究者班表。':'查看受試者行程並提出改期或支援需求。',sessions:'記錄出席、結果需求、黑名單與個別狀況。',notes:admin?'管理者可查看全部；研究者僅查看自己的札記。':'僅顯示你新增的札記。',researchers:'管理研究團隊與排班顏色。',settings:'管理報名表與排班預設。'}[view]||'')}
     function mutationResultMessage(result,fallback='操作已完成。'){
       const messages=[result?.message||fallback];
       if(result?.formSyncPending)messages.push('報名表同步待重試。');
@@ -1276,7 +1366,7 @@
     function renderWorkflow(admin){
       const cases=state.applications.filter(a=>admin?['review','researcher_pending','needs_coordination','reschedule_pending'].includes(a.status):['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId));
       if(!cases.length)return '<section class="panel"><div class="empty">目前沒有待處理案件</div></section>';
-      return cases.map(a=>`<section class="panel"><div class="panel-head"><div><h2>${esc(a.name)}</h2><div class="meta">${esc(a.slot)} · ${esc(a.school)} · ${esc(a.age)} 歲 · ${esc(a.email)}</div></div><span class="tag ${a.status==='review'?'amber':'red'}">${esc(statusName[a.status]||a.status)}</span></div>${a.flags?`<div class="flags">系統提醒：${esc(a.flags)}${admin?`<button class="btn small" data-sensitive="${esc(a.applicationId)}">檢視敏感比對資料</button>`:''}</div>`:''}${a.status==='needs_coordination'&&a.lastStatusNote?`<div class="alert">研究者回覆：${esc(a.lastStatusNote)}</div>`:''}${a.status==='reschedule_pending'?`<div class="notice">新時段：${esc(a.proposedSlot)} · 負責研究者：${esc(a.proposedResearcherName)}。舊時段仍保留。</div>`:''}${admin?`<div class="actions"><button class="btn danger" data-cancel-application="${esc(a.applicationId)}">取消案件</button></div>`:''}${admin&&a.status==='review'?`<div class="actions"><button class="btn primary" data-review="approve" data-app="${esc(a.applicationId)}">審核通過，請研究者確認</button><button class="btn danger" data-review="reject" data-app="${esc(a.applicationId)}">不符合／請改期</button></div>`:''}${admin&&['needs_coordination','researcher_pending'].includes(a.status)?`<div class="actions"><button class="btn" data-pre-admission-move="${esc(a.applicationId)}">${state.preAdmissionMoveEnabled?'更換待確認時段':'檢查／恢復換場'}</button></div>`:''}${admin&&a.status==='needs_coordination'&&a.assignedResearcherId?`<div class="field"><label>再次確認說明（必填）</label><input data-recheck-message="${esc(a.applicationId)}" placeholder="例如：原排班已確認，想請你再評估是否能執行"></div><button class="btn" data-recheck="${esc(a.applicationId)}">請原負責研究者再次確認</button>`:''}${admin&&['needs_coordination','researcher_pending'].includes(a.status)?`<div class="grid"><div class="field"><label>安排支援研究者</label><select data-support="${esc(a.applicationId)}"><option value="">選擇研究者</option>${state.researchers.filter(r=>r.researcherId!==a.assignedResearcherId).map(r=>`<option value="${esc(r.researcherId)}">${esc(r.name)}</option>`).join('')}</select></div><div class="field"><label>支援原因／說明</label><input data-support-message="${esc(a.applicationId)}" placeholder="例如原負責研究者無法到校"></div></div><button class="btn" data-request-support="${esc(a.applicationId)}">寄出支援請求</button>`:''}${['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)?researcherResponseForm(a):''}</section>`).join('');
+      return cases.map(a=>`<section class="panel" data-workflow-slot="${esc(a.slotId||'')}" data-workflow-proposed-slot="${esc(a.proposedSlotId||'')}"><div class="panel-head"><div><h2>${esc(a.name)}</h2><div class="meta">${esc(a.slot)} · ${esc(a.school)} · ${esc(a.age)} 歲 · ${esc(a.email)}</div></div><span class="tag ${a.status==='review'?'amber':'red'}">${esc(statusName[a.status]||a.status)}</span></div>${a.flags?`<div class="flags">系統提醒：${esc(a.flags)}${admin?`<button class="btn small" data-sensitive="${esc(a.applicationId)}">檢視敏感比對資料</button>`:''}</div>`:''}${a.status==='needs_coordination'&&a.lastStatusNote?`<div class="alert">研究者回覆：${esc(a.lastStatusNote)}</div>`:''}${a.status==='reschedule_pending'?`<div class="notice">新時段：${esc(a.proposedSlot)} · 負責研究者：${esc(a.proposedResearcherName)}。舊時段仍保留。</div>`:''}${admin?`<div class="actions"><button class="btn danger" data-cancel-application="${esc(a.applicationId)}">取消案件</button></div>`:''}${admin&&a.status==='review'?`<div class="actions"><button class="btn primary" data-review="approve" data-app="${esc(a.applicationId)}">審核通過，請研究者確認</button><button class="btn danger" data-review="reject" data-app="${esc(a.applicationId)}">不符合／請改期</button></div>`:''}${admin&&['needs_coordination','researcher_pending'].includes(a.status)?`<div class="actions"><button class="btn" data-pre-admission-move="${esc(a.applicationId)}">${state.preAdmissionMoveEnabled?'更換待確認時段':'檢查／恢復換場'}</button></div>`:''}${admin&&a.status==='needs_coordination'&&a.assignedResearcherId?`<div class="field"><label>再次確認說明（必填）</label><input data-recheck-message="${esc(a.applicationId)}" placeholder="例如：原排班已確認，想請你再評估是否能執行"></div><button class="btn" data-recheck="${esc(a.applicationId)}">請原負責研究者再次確認</button>`:''}${admin&&['needs_coordination','researcher_pending'].includes(a.status)?`<div class="grid"><div class="field"><label>安排支援研究者</label><select data-support="${esc(a.applicationId)}"><option value="">選擇研究者</option>${state.researchers.filter(r=>r.researcherId!==a.assignedResearcherId).map(r=>`<option value="${esc(r.researcherId)}">${esc(r.name)}</option>`).join('')}</select></div><div class="field"><label>支援原因／說明</label><input data-support-message="${esc(a.applicationId)}" placeholder="例如原負責研究者無法到校"></div></div><button class="btn" data-request-support="${esc(a.applicationId)}">寄出支援請求</button>`:''}${['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)?researcherResponseForm(a):''}</section>`).join('');
     }
     function researcherResponseForm(a){return `<form class="response-form" data-response="${esc(a.applicationId)}"><div class="actions"><label class="checkrow"><input type="radio" name="decision" value="accept" required> 可以執行</label><label class="checkrow"><input type="radio" name="decision" value="decline" required> 無法執行</label></div><div class="grid"><div class="field"><label>無法執行原因</label><select name="reason"><option value="">請選擇</option><option>臨時有課／工作</option><option>設備或場地問題</option><option>身體狀況</option><option>其他</option></select></div><div class="field"><label>補充說明（無法執行時必填）</label><input name="detail" placeholder="請簡短說明"></div></div><button class="btn primary" type="submit">送出研究者回覆</button></form>`}
     function renderAppointments(admin){
@@ -1291,10 +1381,10 @@
       const renderAppointment=group=>{
         const cases=group.applications.map(app=>`<div class="appointment-calendar-case"><span><strong>${esc(app.name)}</strong><small>${esc(statusName[app.status]||app.status)}${app.researcherName?' · '+esc(app.researcherName):''}${app.status==='confirmed'?' · '+(app.acknowledgedAt?'已確認收到':'等待收到確認'):''}</small></span>${admin&&app.status==='confirmed'?`<button class="btn small" type="button" data-admin-reschedule="${esc(app.applicationId)}">協助改期</button><button class="btn small danger" type="button" data-cancel-application="${esc(app.applicationId)}">取消此人</button>`:''}</div>`).join('');
         const count=group.applications.length,capacity=group.capacitySummary;
-        return `<details class="appointment-calendar-event appointment-calendar-group" style="--person:${esc(group.color)}"><summary><strong>${esc(group.start)}–${esc(group.end)}</strong><span>${count} 位受試者</span>${capacity?`<small>占用 ${Number(capacity.occupiedCount)||0}/${Number(capacity.capacity)||1} 席</small>`:''}</summary><div class="appointment-calendar-cases">${cases}</div></details>`;
+        return `<details class="appointment-calendar-event appointment-calendar-group" data-appointment-slot="${esc(group.slotId)}" style="--person:${esc(group.color)}"><summary><strong>${esc(group.start)}–${esc(group.end)}</strong><span>${count} 位受試者</span>${capacity?`<small>占用 ${Number(capacity.occupiedCount)||0}/${Number(capacity.capacity)||1} 席</small>`:''}</summary><div class="appointment-calendar-cases">${admin?`<button class="btn small" type="button" data-open-availability-slot="${esc(group.slotId)}" data-open-availability-date="${esc(group.date)}">查看研究者班表</button>`:''}${cases}</div></details>`;
       };
       const calendarLinks=[`<a class="link" target="_blank" rel="noopener" aria-label="開啟我的日曆" href="https://calendar.google.com/calendar/u/0/r">我的日曆 ↗</a>`,...(state.researchCalendars||[]).map(calendar=>{const label=admin?`${calendar.name}研究日曆`:'研究日曆';return calendar.url?`<a class="link" target="_blank" rel="noopener" aria-label="開啟${esc(label)}" href="${esc(calendar.url)}">${esc(label)} ↗</a>`:`<span class="meta">${esc(label)} 準備中</span>`})].join('');
-      const calendarLinkNote=state.researchCalendars?.length?'':'<span class="meta">先在「研究者可收時間」更新預留時段，系統會建立研究日曆。</span>';
+      const calendarLinkNote=state.researchCalendars?.length?'':'<span class="meta">先在「研究者班表」更新預留時段，系統會建立研究日曆。</span>';
       const mine=state.applications.filter(a=>a.status==='confirmed'&&a.assignedResearcherId===state.user.researcherId).sort((a,b)=>a.slot.localeCompare(b.slot));
       const changeCards=(state.scheduleChanges||[]).filter(c=>c.status!=='cancelled').sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,10).map(c=>{
         const app=state.applications.find(a=>a.applicationId===c.applicationId),received=c.targetId===state.user.researcherId&&c.status==='pending_researcher';
@@ -1731,12 +1821,11 @@
       }));
     }
     function bindView(view,admin){
-      $('#content').querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{activeView=b.dataset.view;draw()}));
       if(view==='experiments'&&state.canCreateStudies)bindStudyOnboardingView();
       if(view==='sessions'||view==='notes')RecordsUI.bind(view);
       if(view==='availability'){
-        document.querySelectorAll('[data-calendar-nav^="availability:"]').forEach(b=>b.addEventListener('click',()=>{availabilityMonth=shiftCalendarMonth(availabilityMonth,Number(b.dataset.calendarNav.split(':')[1]));loadAvailabilityMonth().catch(showError)}));
-        document.querySelectorAll('[data-calendar-goto^="availability:"]').forEach(b=>b.addEventListener('click',()=>{availabilityMonth=calendarMonthDate(b.dataset.calendarGoto.split(':')[1]);loadAvailabilityMonth().catch(showError)}));
+        document.querySelectorAll('[data-calendar-nav^="availability:"]').forEach(b=>b.addEventListener('click',()=>{routeFocus=null;routeFocusPending=false;availabilityMonth=shiftCalendarMonth(availabilityMonth,Number(b.dataset.calendarNav.split(':')[1]));updateWorkspaceAddress('availability',calendarMonthKey(availabilityMonth));loadAvailabilityMonth().catch(showError)}));
+        document.querySelectorAll('[data-calendar-goto^="availability:"]').forEach(b=>b.addEventListener('click',()=>{routeFocus=null;routeFocusPending=false;availabilityMonth=calendarMonthDate(b.dataset.calendarGoto.split(':')[1]);updateWorkspaceAddress('availability',calendarMonthKey(availabilityMonth));loadAvailabilityMonth().catch(showError)}));
         document.querySelectorAll('[data-day-add]').forEach(b=>b.addEventListener('click',()=>AvailabilityUI.openAvailabilityEditor(b.dataset.dayAdd,admin)));
         document.querySelectorAll('[data-day-open]').forEach(b=>b.addEventListener('click',()=>AvailabilityUI.openAvailabilityEditor(b.dataset.dayOpen,admin)));
         document.querySelectorAll('[data-slot-capacity]').forEach(button=>button.addEventListener('click',async event=>{event.stopPropagation();const original=button.textContent;button.disabled=true;button.textContent='讀取中…';try{await AvailabilityUI.openSlotCapacityManager(button.dataset.slotCapacity)}catch(error){showError(error)}finally{button.disabled=false;button.textContent=original}}));
@@ -1751,7 +1840,8 @@
         document.querySelectorAll('.assign-btn').forEach(b=>b.addEventListener('click',()=>{const select=document.querySelector(`[data-assign="${b.dataset.slot}"]`);if(!select.value){showError(new Error('請先選擇研究者。'));return}AvailabilityUI.submitSlotAssignment(b.dataset.slot,select.value).catch(showError)}));
       }
       if(view==='appointments'){
-        document.querySelectorAll('[data-calendar-nav^="appointments:"]').forEach(b=>b.addEventListener('click',()=>{appointmentMonth=shiftCalendarMonth(appointmentMonth,Number(b.dataset.calendarNav.split(':')[1]));draw()}));
+        document.querySelectorAll('[data-calendar-nav^="appointments:"]').forEach(b=>b.addEventListener('click',()=>{routeFocus=null;routeFocusPending=false;appointmentMonth=shiftCalendarMonth(appointmentMonth,Number(b.dataset.calendarNav.split(':')[1]));updateWorkspaceAddress('appointments',calendarMonthKey(appointmentMonth));draw()}));
+        document.querySelectorAll('[data-open-availability-slot]').forEach(button=>button.addEventListener('click',event=>{event.stopPropagation();navigateToWorkspace('availability',button.dataset.openAvailabilityDate,button.dataset.openAvailabilitySlot)}));
         document.querySelectorAll('[data-cancel-application]').forEach(button=>button.addEventListener('click',async event=>{event.stopPropagation();const reason=await askForReason('取消受試者案件','系統會停止此案的待確認流程、釋出案件占用的預約，並通知受試者及相關研究者。請填寫原因。','例如：受試者通知不再參與');if(!reason)return;if(!await confirmAction('確認取消',`取消此案件並寄出通知？若案件正在改期，原場次與新場次都會釋出。`,'取消案件'))return;button.disabled=true;try{const result=await api('cancelApplicationForAdmin',sessionToken,button.dataset.cancelApplication,reason);await load();flash(mutationResultMessage(result))}catch(error){button.disabled=false;showError(error)}}));
         document.querySelectorAll('[data-admin-reschedule]').forEach(button=>button.addEventListener('click',()=>openAdminReschedule(button.dataset.adminReschedule)));
         document.querySelectorAll('[data-request-change]').forEach(button=>button.addEventListener('click',()=>openScheduleChangeRequest(button.dataset.requestChange)));
@@ -1904,6 +1994,12 @@
     const MODE = query.get('action') || 'login';
     const LINK_TOKEN = query.get('t') || '';
     const STUDY_PARAM = query.get('study') || '';
+    const WORKSPACE_VIEWS = new Set(['dashboard','experiments','availability','workflow','appointments','sessions','notes','researchers','settings']);
+    function validMonthParam(value){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(value||''))}
+    function validDateParam(value){const text=String(value||'');if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(text))return false;const date=new Date(text+'T00:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===text}
+    function validSlotParam(value){return /^[A-Za-z0-9_-]{1,120}$/.test(String(value||''))}
+    function readWorkspaceRoute(params=new URLSearchParams(location.search)){const view=WORKSPACE_VIEWS.has(params.get('view'))?params.get('view'):'dashboard',date=validDateParam(params.get('date'))?params.get('date'):'',month=validMonthParam(params.get('month'))?params.get('month'):(date?date.slice(0,7):''),slotId=validSlotParam(params.get('slotId'))?params.get('slotId'):'';return {view,month,date,slotId}}
+    const INITIAL_WORKSPACE_ROUTE=readWorkspaceRoute();
     const BACKEND_URL = "https://script.google.com/macros/s/AKfycbyUMYoWqhutmWZTrpzf3M3gEd2KmYVKstrViUL-ihYJKY_bBSrfkaf6baGFw4s_uPVV/exec";
     const AvailabilityUI = window.AvailabilityUI;
     function readSessionToken(){try{return window.sessionStorage.getItem('mt-session')||''}catch(_){return ''}}
@@ -1927,7 +2023,7 @@
       bridgeRequests.forEach(pending=>{clearTimeout(pending.timer);pending.reject(staleError)});bridgeRequests.clear();
       while(dialogStack.length){const pending=dialogStack[dialogStack.length-1];pending.finish(pending.cancelValue)}
       closeModal();sessionToken='';state=null;availabilityPlan=null;availabilityCalendarSync=null;availabilityCalendarSyncMonth='';
-      availabilityMonth=null;availabilityMonthCache=new Map();availabilityLoading=false;availabilityLoadError='';activeView='dashboard';stateRefreshPending=false;appointmentMonth=new Date();
+      availabilityMonth=null;availabilityMonthCache=new Map();availabilityLoading=false;availabilityLoadError='';activeView='dashboard';routeFocus=null;routeFocusPending=false;stateRefreshPending=false;appointmentMonth=new Date();
     }
     let initialLoadHintTimer=null;
     let sessionToken = readSessionToken();
@@ -1944,15 +2040,17 @@
     let calendarSyncStatusRetryPending = false;
     let calendarSyncPollingExpired = false;
     let authFlowSequence = 0;
-    let activeView = 'dashboard';
-    let availabilityMonth = null;
+    let activeView = INITIAL_WORKSPACE_ROUTE.view;
+    let routeFocus = INITIAL_WORKSPACE_ROUTE.slotId?{slotId:INITIAL_WORKSPACE_ROUTE.slotId,date:INITIAL_WORKSPACE_ROUTE.date}:null;
+    let routeFocusPending = Boolean(routeFocus);
+    let availabilityMonth = activeView==='availability'&&INITIAL_WORKSPACE_ROUTE.month?calendarMonthDate(INITIAL_WORKSPACE_ROUTE.month):null;
     let availabilityRequestSequence = 0;
     let bootstrapRequestSequence = 0;
     let availabilityMonthCache = new Map();
     let availabilityLoading = false;
     let availabilityLoadError = '';
     let stateRefreshPending = false;
-    let appointmentMonth = new Date();
+    let appointmentMonth = INITIAL_WORKSPACE_ROUTE.month?calendarMonthDate(INITIAL_WORKSPACE_ROUTE.month):new Date();
     const defaultAvailabilitySlots = [['09:30','10:30'],['11:00','12:00'],['13:00','14:00'],['14:30','15:30'],['16:00','17:00'],['17:30','18:30']];
     const $ = s => document.querySelector(s);
     const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1996,7 +2094,7 @@
         try{
           const result=await api('verifyLoginCode',loginEmail,codeInput.value.trim());
           if(flowId!==authFlowSequence||loginComplete)return;
-          loginComplete=true;resetSessionState();sessionToken=result.token;saveSessionToken(sessionToken);availableStudies=result.studies||[];await load();
+          loginComplete=true;resetSessionState();availableStudies=result.studies||[];restoreWorkspaceRouteFromLocation();sessionToken=result.token;saveSessionToken(sessionToken);await load();
         }catch(err){if(flowId===authFlowSequence&&!loginComplete)showError(err)}
         finally{
           verifyPending=false;
@@ -2023,7 +2121,7 @@
       clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null;calendarSyncPollStartedAt=0;calendarSyncPollMonth='';calendarSyncStatusRequest++;calendarSyncStatusRetryPending=false;calendarSyncPollingExpired=false;
       studyEpoch++;bootstrapRequestSequence++;availabilityRequestSequence++;
       activeStudyId=studyId;saveStudyId(studyId);state=null;availabilityPlan=null;availabilityCalendarSync=null;availabilityCalendarSyncMonth='';
-      availabilityMonth=null;availabilityMonthCache=new Map();availabilityLoading=false;availabilityLoadError='';activeView='dashboard';stateRefreshPending=false;
+      availabilityMonth=null;availabilityMonthCache=new Map();availabilityLoading=false;availabilityLoadError='';activeView='dashboard';routeFocus=null;routeFocusPending=false;stateRefreshPending=false;updateWorkspaceAddress('dashboard','',null,true);
       renderStudyLoading(studyId);
       load();
     }
