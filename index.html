@@ -581,7 +581,9 @@
         const row=input.closest('[data-published-row]'),id=row?.dataset.publishedRow,index=working.findIndex(s=>String(s.slotId)===String(id)),next=working.map(s=>Object.assign({},s)),target=next[index];
         try{if(day.mode!=='custom'||!admin||!target||!isValidTime24h(input.value))throw new Error('請輸入有效的 24 小時制時間。');target.end=input.value;validate(next,workingLunch);working=next;clearError();draw()}catch(err){error(err.message||String(err));draw()}
       }));
-      $('#publishedAddStart')?.addEventListener('change',event=>{const output=$('#publishedAddEnd');if(output)output.textContent=addMinutesLabel(event.target.value,60)||'—'});
+      const updatePublishedAddEnd=event=>{const output=$('#publishedAddEnd');if(output)output.textContent=addMinutesLabel(event.target.value,60)||'—'};
+      $('#publishedAddStart')?.addEventListener('input',updatePublishedAddEnd);
+      $('#publishedAddStart')?.addEventListener('change',updatePublishedAddEnd);
       $('#publishedLunchBreak')?.addEventListener('change',event=>{const enabled=event.target.checked,next=working.map(s=>Object.assign({},s));try{const id=day.lunchAfterSlotId||next[1]?.slotId,index=next.findIndex(s=>String(s.slotId)===String(id));if(index<0||index>=next.length-1)throw new Error('這天沒有可調整午休的位置。');shift(next,index+1,enabled?30:-30);validate(next,enabled);working=next;workingLunch=enabled;scheduleEdits.push({type:'lunch',enabled});clearError();draw()}catch(err){event.target.checked=workingLunch;error(err.message||String(err))}});
       document.querySelectorAll('[data-published-support]').forEach(button=>button.addEventListener('click',async()=>{const decision=button.dataset.publishedSupport,reason=decision==='decline'?await window.askForReason('婉拒支援','請填寫婉拒原因。'):'';if(decision==='decline'&&!reason)return;button.disabled=true;try{await api('respondPublishedSlotSupport',sessionToken,button.dataset.slot,decision,reason);closeModal();await refreshAfterMutation();flash('已回覆支援請求。')}catch(err){button.disabled=false;error(err.message||String(err))}}));
       $('#savePublishedSlots').addEventListener('click',async event=>{
