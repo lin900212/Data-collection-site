@@ -396,6 +396,461 @@
     @media(max-width:600px){.compact-action{margin:4vh auto;padding:14px}.ack-card{padding:13px}.ack-slot{font-size:16px}.researcher-choice{grid-template-columns:1fr}}
 </style>
 
+  <style>
+  .series-intro,.series-overview,.series-experiment-list,.series-note-list{display:grid;gap:16px}
+  .series-intro h2,.series-overview h2{margin:.25rem 0 .4rem}
+  .series-template-summary,.series-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .series-template-summary>div,.series-metrics>div{display:grid;gap:5px;padding:14px;border:1px solid var(--line,#dce6e1);border-radius:14px;background:var(--surface,#fff)}
+  .series-template-summary strong,.series-metrics strong{font-size:1.25rem;color:var(--ink,#17362f)}
+  .series-template-summary span,.series-metrics small{font-size:.82rem;color:var(--muted,#62746d)}
+  .series-actions,.series-apply-row,.series-batch-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .series-preview-result{display:grid;gap:14px}
+  .series-advanced{padding:11px 13px;border:1px solid var(--line,#dce6e1);border-radius:12px;background:#fbfdfc}
+  .series-advanced summary,.series-refill summary{cursor:pointer;font-weight:700;color:var(--ink,#17362f)}
+  .series-advanced>.help{margin:10px 0 0}
+  .series-table-wrap{overflow:auto;margin-top:10px}
+  .series-table{width:100%;border-collapse:collapse;min-width:520px}
+  .series-table th,.series-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line,#dce6e1)}
+  .series-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+  .series-candidate,.series-check{display:flex;align-items:center;gap:8px}
+  .series-candidate{padding:10px 12px;border:1px solid var(--line,#dce6e1);border-radius:11px;background:#fff}
+  .series-candidate span,.series-note-classify>div{display:grid;gap:2px;min-width:0}
+  .series-candidate small,.series-experiment summary small,.series-batch-head small,.series-note-classify small{display:block;color:var(--muted,#62746d);font-size:.78rem;overflow-wrap:anywhere}
+  .series-overview-head,.series-batch-head,.series-experiment>summary{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .series-overview-head{align-items:flex-start}
+  .series-status-text{font-size:1rem!important}
+  .series-settings{display:grid;gap:12px}
+  .series-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .series-field{display:grid;gap:5px;min-width:0}
+  .series-field>span,.series-researchers legend{font-size:.84rem;font-weight:650;color:var(--ink,#17362f)}
+  .series-field input,.series-field select,.series-note-classify select{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--line,#cbd8d2);border-radius:9px;background:#fff;color:inherit}
+  .series-check{min-height:40px}
+  .series-manual-hold{display:grid;gap:10px;padding-top:8px;border-top:1px solid var(--line,#e2eae6)}
+  .series-manual-hold summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+  .series-experiment{overflow:hidden;border:1px solid var(--line,#dce6e1);border-radius:14px;background:#fff}
+  .series-experiment>summary{list-style:none;padding:14px 16px;cursor:pointer;background:#f8fbf9}
+  .series-experiment>summary::-webkit-details-marker{display:none}
+  .series-experiment>summary>span:first-child{display:grid;gap:4px}
+  .series-expand{font-size:.8rem;color:var(--muted,#62746d);white-space:nowrap}
+  .series-experiment[open]>summary{border-bottom:1px solid var(--line,#dce6e1)}
+  .series-experiment-form,.series-batches,.series-refill{padding:13px 16px}
+  .series-experiment-form{display:grid;gap:10px;background:#fcfefd}
+  .series-inline-fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+  .series-inline-fields>.series-field{flex:1 1 170px}
+  .series-researchers{display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid var(--line,#dce6e1);border-radius:10px}
+  .series-researchers legend{padding:0 5px}
+  .series-researchers .help{flex-basis:100%;margin:0}
+  .series-batches{display:grid;gap:10px}
+  .series-batch{padding:12px;border:1px solid var(--line,#dce6e1);border-radius:12px;background:#fff}
+  .series-batch.is-current{border-color:#5b9d8e;box-shadow:inset 3px 0 #23836f}
+  .series-batch-head{align-items:flex-start}
+  .series-batch-head>div:first-child{display:grid;gap:5px;min-width:0}
+  .series-batch-actions{justify-content:flex-end}
+  .series-batch-form{display:grid;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#e5ece8)}
+  .series-batch-form .series-advanced{display:grid;gap:10px}
+  .series-refill{margin:0 16px 14px;border-top:1px solid var(--line,#e5ece8)}
+  .series-refill form{display:grid;gap:10px;padding-top:12px}
+  .series-note-classify{display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,.8fr) minmax(140px,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line,#dce6e1);border-radius:11px;background:#fff}
+  .series-transition{border-left:4px solid #4d8b7c}
+  .series-record-box{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:11px;border:1px solid var(--line,#dce6e1);border-radius:11px;background:#f8fbf9}
+  .series-record-box>div{display:grid;gap:3px;min-width:0}
+  .series-session-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0;padding:14px;border:1px solid var(--line,#dce6e1);border-radius:12px;background:#fbfdfc}
+  .series-session-filters .records-field{margin:0}
+  .series-loading{min-height:180px}
+  .series-admin-page,.series-admin-home{display:grid;gap:16px}
+  .series-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .series-page-heading h2{margin:.25rem 0 .35rem}
+  .series-page-heading .help{margin:0}
+  .series-timeline-label{font-size:.8rem;font-weight:700;color:#2d806c}
+  .series-timeline-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .series-admin-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .series-admin-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;min-height:76px;padding:13px 15px;text-align:left;border:1px solid var(--line,#dce6e1);border-radius:12px;background:var(--surface,#fff);color:inherit;cursor:pointer}
+  .series-admin-link:hover{border-color:#5b9d8e;background:#f8fbf9}
+  .series-admin-link>span:first-child{font-size:1rem;font-weight:700}
+  .series-admin-link small{grid-column:1;color:var(--muted,#62746d);line-height:1.4}
+  .series-admin-arrow{grid-column:2;grid-row:1/3;font-size:1.6rem;color:#2d806c}
+  .series-page-footer,.series-page-form-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line,#dce6e1)}
+  .series-experiment-list,.series-batches,.series-refill-list{display:grid;gap:11px}
+  .series-batch-overview-list{display:grid;gap:0;padding:0 16px 12px}
+  .series-batch-overview{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line,#e5ece8)}
+  .series-batch-overview>div{display:grid;gap:3px;min-width:0}
+  .series-batch-overview small{color:var(--muted,#62746d);overflow-wrap:anywhere}
+  .series-batch-overview>strong{white-space:nowrap}
+  .series-panel-block{display:grid;gap:10px}
+  .series-panel-block h3{margin:0}
+  .series-next-early{display:flex;align-items:flex-start;gap:9px;padding:12px 14px;border:1px solid var(--line,#dce6e1);border-radius:11px;background:var(--surface,#fff)}
+  .series-next-early span,.series-permission-option span{display:grid;gap:3px}
+  .series-next-early small,.series-permission-option small{color:var(--muted,#62746d);font-weight:400}
+  .series-advanced-fields{display:grid;gap:12px;padding-top:12px}
+  .series-permission-form fieldset{display:grid;gap:10px;padding:12px;border:1px solid var(--line,#dce6e1);border-radius:11px}
+  .series-permission-form legend{padding:0 6px;font-weight:700}
+  .series-permission-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line,#dce6e1);border-radius:10px;cursor:pointer}
+  .series-permission-option input{margin-top:4px;accent-color:#2d806c}
+  .series-permission-form .series-page-form-actions{margin-top:14px}
+  .series-settings{gap:14px}
+  .series-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .series-settings-grid small{color:var(--muted,#62746d);font-weight:400}
+  @media(max-width:760px){
+    .series-template-summary,.series-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .series-settings-grid{grid-template-columns:1fr 1fr}
+    .series-overview-head{display:grid}
+    .series-note-classify{grid-template-columns:1fr 1fr}
+    .series-note-classify>div{grid-column:1/-1}
+    .series-record-box{grid-template-columns:1fr}
+    .series-session-filters{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){
+    .series-settings-grid{grid-template-columns:1fr}
+    .series-admin-nav{grid-template-columns:1fr}
+    .series-page-heading{display:grid}
+    .series-page-heading .btn{justify-self:start}
+    .series-page-footer,.series-page-form-actions{justify-content:stretch}
+    .series-page-footer .btn,.series-page-form-actions .btn{flex:1}
+    .series-batch-head{display:grid}
+    .series-batch-actions{justify-content:flex-start}
+    .series-note-classify{grid-template-columns:1fr}
+    .series-note-classify>div{grid-column:auto}
+    .series-apply-row{align-items:flex-start;flex-direction:column}
+    .series-session-filters{grid-template-columns:1fr}
+  }
+  .series-admin-home,.series-admin-page{max-width:860px;margin-inline:auto;min-width:0;width:100%}
+  .series-daily .series-line{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+  .series-daily .series-line>div{min-width:0;overflow-wrap:anywhere}
+  .series-path{padding-left:9px;margin:22px 0 16px}
+  .series-path article{position:relative;padding-left:22px}
+  .series-path article:first-child{border-left:2px solid var(--line);padding:0 0 22px 20px}
+  .series-path article:before{content:"";position:absolute;left:-7px;top:4px;width:14px;height:14px;border:2px solid var(--green);background:white;border-radius:50%}
+  .series-path article:first-child:before{left:-9px;background:var(--green);box-shadow:0 0 0 4px var(--mint)}
+  .series-path h3{font-size:1.35rem;margin:4px 0 8px;line-height:1.4}
+  .series-path small,.series-numbers{color:#526960;font-size:.9rem}
+  .series-path .series-line strong{font-size:1.35rem}
+  .series-track{height:7px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}
+  .series-track>div{height:100%;background:var(--green)}
+  .series-now[open]{width:100%}
+  .series-now-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .series-now-options .btn{white-space:normal;overflow-wrap:anywhere}
+  .series-numbers{border-top:1px solid var(--line);padding-top:12px}
+  .series-admin-home summary{cursor:pointer}
+  .series-admin-menu>summary{font-size:1.06rem;font-weight:700}
+  .series-admin-menu .series-admin-nav{grid-template-columns:1fr;gap:0;margin-top:12px}
+  .series-admin-menu .series-admin-link{border:0;border-top:1px solid var(--line);border-radius:0;padding-inline:4px}
+  .series-admin-home .btn{min-height:42px}
+  .series-admin-home>.panel,.series-admin-home>.alert{margin:0}
+  .series-daily .series-line h2{font-size:1rem;margin:0}
+  .series-admin-page .series-batch{margin-top:12px}
+.series-migration-heading{display:grid;gap:4px}
+.series-migration-heading h2{margin:.25rem 0}
+.series-migration-heading p{margin:0;max-width:72ch}
+.series-migration-status{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(145px,.8fr) minmax(145px,.8fr) minmax(190px,auto);align-items:stretch;border:1px solid var(--line,#dce6e1);border-radius:14px;background:var(--surface,#fff);overflow:hidden}
+.series-migration-status-item{display:grid;align-content:start;gap:5px;min-width:0;padding:14px 16px;border-left:1px solid var(--line,#dce6e1)}
+.series-migration-status-item:first-child{border-left:0}
+.series-migration-label{font-size:.8rem;font-weight:700;color:var(--muted,#62746d)}
+.series-migration-status-item strong{font-size:1rem;line-height:1.35;color:var(--ink,#17362f);overflow-wrap:anywhere}
+.series-migration-status-item small{font-size:.8rem;line-height:1.4;color:var(--muted,#62746d);overflow-wrap:anywhere}
+.series-migration-status-item--progress strong{font-size:1.08rem}
+.series-migration-status-item--action{align-content:center}
+.series-migration-status-item--action .btn{justify-self:start;max-width:100%;white-space:normal}
+.series-migration-pending-action{font-size:.9rem;font-weight:600;color:var(--muted,#62746d)}
+.series-migration-details{display:grid;gap:12px}
+.series-migration-details>.series-template-summary{margin-top:2px}
+.series-migration-details .series-preview-result{gap:12px}
+.series-migration-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.series-migration-tools .help{margin:0}
+@media(max-width:760px){
+  .series-migration-status{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)}
+  .series-migration-status-item--progress{grid-column:1/-1;border-left:0}
+  .series-migration-status-item:nth-child(3){border-left:0;border-top:1px solid var(--line,#dce6e1)}
+  .series-migration-status-item--action{border-top:1px solid var(--line,#dce6e1)}
+  .series-migration-status-item--action .btn{width:100%}
+  .series-migration-tools{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+  .series-migration-status{grid-template-columns:minmax(0,1fr)}
+  .series-migration-status-item,.series-migration-status-item--progress,.series-migration-status-item--action{grid-column:auto;border-left:0;border-top:1px solid var(--line,#dce6e1)}
+  .series-migration-status-item:first-child{border-top:0}
+  .series-migration-status-item--action .btn{width:100%}
+}
+
+/* v96 management pages follow the two source prototypes' timeline and drill-down layout. */
+#series-timeline,#series-settings-menu,#series-settings-subpage{
+  --series-pine:light-dark(#106451,#86d9bd);
+  --series-paper:var(--surface,light-dark(#fff,#1e2826));
+  --series-ink:light-dark(#192f2b,#eff6f4);
+  --series-soft:light-dark(#566963,#afc2ba);
+  --series-line:var(--line,light-dark(#dae4df,#40534c));
+  --series-wash:light-dark(#eff7f3,#243b33);
+  color:var(--series-ink);
+  font:15px/1.55 "PingFang TC","Noto Sans TC",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#series-timeline *,#series-settings-menu *,#series-settings-subpage *{box-sizing:border-box}
+#series-timeline,#series-settings-menu,#series-settings-subpage{width:100%;max-width:860px;min-width:0;margin-inline:auto}
+#series-timeline{display:grid;gap:12px}
+#series-timeline .series-stage{
+  min-height:346px;padding:var(--gap,24px);border:1px solid var(--series-line);
+  border-radius:16px;background:var(--series-paper);
+}
+#series-timeline .series-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#series-timeline .series-meta{color:var(--series-soft);font-size:13px;letter-spacing:.04em}
+#series-timeline .series-tag{color:light-dark(#895213,#f4c98b);background:light-dark(#fff4e1,#443621);padding:4px 10px;border-radius:6px;font-size:13px}
+#series-timeline h2{font-size:24px;letter-spacing:.02em;line-height:1.4;margin:4px 0;font-weight:650;color:var(--series-ink)}
+#series-timeline button{
+  font:inherit;font-size:14px;cursor:pointer;color:var(--series-ink);background:var(--series-paper);
+  border:1px solid var(--series-line);border-radius:9px;padding:9px 14px;min-height:42px;
+}
+#series-timeline button:hover{box-shadow:0 0 0 2px var(--series-line)}
+#series-timeline .series-main-button{background:var(--series-pine);color:var(--series-paper);border-color:var(--series-pine);font-weight:600}
+#series-timeline .series-main-button{font:inherit;font-size:14px;cursor:pointer;border-radius:9px;padding:9px 14px;min-height:42px}
+#series-timeline .series-main-button:disabled{opacity:.45;cursor:default}
+#series-timeline .series-path{position:relative;padding-left:29px;margin:21px 0 0}
+#series-timeline .series-path:before{content:"";position:absolute;left:6px;top:11px;bottom:calc(100% - var(--series-path-end,172px));width:2px;background:var(--series-line)}
+#series-timeline .series-point{position:relative}
+#series-timeline .series-point:before{
+  content:"";position:absolute;top:5px;left:-29px;width:10px;height:10px;
+  border:2px solid var(--series-pine);border-radius:50%;background:var(--series-paper);
+}
+#series-timeline .series-point.current{padding-bottom:25px}
+#series-timeline .series-point.current:before{background:var(--series-pine);box-shadow:0 0 0 4px var(--series-wash)}
+#series-timeline .series-label{color:var(--series-pine);font-weight:600;font-size:14px}
+#series-timeline .series-count{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 7px;font-size:14px;color:var(--series-soft)}
+#series-timeline .series-count strong{font-size:23px;color:var(--series-ink)}
+#series-timeline .series-progress-track{height:7px;border-radius:5px;background:var(--series-line);overflow:hidden}
+#series-timeline .series-progress-bar{height:100%;background:var(--series-pine);border-radius:5px}
+#series-timeline .series-desc{color:var(--series-soft);font-size:14px;margin-top:6px}
+#series-timeline .series-dashboard-actions{justify-content:flex-end;margin-top:14px}
+#series-timeline .series-now[open]{width:100%}
+#series-timeline .series-now-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#series-timeline .series-now-options .btn{white-space:normal;overflow-wrap:anywhere}
+#series-timeline .series-numbers{border-top:1px solid var(--series-line);padding-top:12px;color:var(--series-soft);font-size:14px}
+#series-timeline details summary{cursor:pointer}
+
+#series-settings-menu,#series-settings-subpage{
+  color:var(--series-ink);font:15px/1.5 "PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;
+}
+#series-settings-menu .series-settings-card,#series-settings-subpage{
+  border-radius:16px;background:var(--series-paper);border:1px solid var(--series-line);padding:20px 24px 12px;
+}
+#series-settings-menu small,#series-settings-subpage small,#series-settings-menu .series-settings-hint,#series-settings-subpage .series-settings-hint{
+  display:block;font-size:13px;font-weight:400;color:var(--series-soft);margin-top:3px;
+}
+#series-settings-menu h2,#series-settings-subpage h2{font-size:23px;line-height:1.45;margin:5px 0 12px;letter-spacing:.025em;color:var(--series-ink)}
+#series-settings-menu button,#series-settings-subpage button,#series-settings-menu select,#series-settings-subpage select,#series-settings-menu input,#series-settings-subpage input{
+  cursor:pointer;background:var(--series-paper);color:inherit;font:inherit;padding:9px 13px;border:1px solid var(--series-line);border-radius:9px;min-height:42px;
+}
+#series-settings-menu button:hover,#series-settings-subpage button:hover{background:var(--series-wash)}
+#series-settings-menu .series-settings-item{
+  display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;padding:15px 0;
+  border:0;border-radius:0;border-top:1px solid var(--series-line);text-align:left;font-weight:600;font-size:16px;
+}
+#series-settings-menu .series-settings-item>span{flex:1;min-width:0}
+#series-settings-menu .series-settings-item svg{width:22px;height:22px;color:var(--series-pine);margin:0 6px;flex-shrink:0}
+#series-settings-menu .series-settings-item:after{
+  content:"";width:8px;height:8px;border-top:1.6px solid var(--series-soft);border-right:1.6px solid var(--series-soft);
+  transform:rotate(45deg);margin:0 6px;flex-shrink:0;
+}
+#series-settings-menu .series-settings-item small{display:block;grid-column:auto;font-size:13px;line-height:1.4}
+#series-settings-menu .series-settings-link,#series-settings-subpage .series-settings-link{
+  background:none;border:0;padding:0 3px;color:var(--series-pine);font-size:14px;min-height:32px;
+}
+#series-settings-menu .series-settings-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:7px 0 0}
+#series-settings-menu .series-settings-foot small{margin:0}
+#series-settings-subpage{display:grid;gap:8px}
+#series-settings-subpage .series-settings-fields{display:grid;gap:13px;margin:14px 0}
+#series-settings-subpage [hidden]{display:none!important}
+#series-settings-subpage .series-settings-field{display:grid;gap:5px;font-size:14px;min-width:0}
+#series-settings-subpage .series-settings-field>span{font-weight:600}
+#series-settings-subpage .series-settings-field select,#series-settings-subpage .series-settings-field input[type=number],#series-settings-subpage .series-settings-field input:not([type]){
+  display:block;width:100%;min-width:0;margin-top:5px;font-size:16px;padding:9px;
+}
+#series-settings-subpage .series-settings-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#series-settings-subpage .series-settings-pair>div{display:grid;gap:4px;padding:11px 12px;border:1px solid var(--series-line);border-radius:9px;background:var(--series-paper)}
+#series-settings-subpage .series-settings-pair strong{font-size:18px;color:var(--series-ink)}
+#series-settings-subpage .series-check{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px}
+#series-settings-subpage input[type=checkbox]{width:18px;height:18px;min-height:0;vertical-align:middle;accent-color:var(--series-pine);margin:0 4px 0 0}
+#series-settings-subpage .series-note{color:var(--series-pine);background:var(--series-wash);border-radius:9px;padding:11px 13px;font-size:14px;margin:8px 0}
+#series-settings-subpage .series-settings-panel{display:grid;gap:10px}
+#series-settings-subpage .series-page-form-actions,#series-settings-subpage .series-page-footer{
+  display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:10px 0 4px;border-top:1px solid var(--series-line);
+}
+#series-settings-subpage button.primary{background:var(--series-pine);color:var(--series-paper);border-color:var(--series-pine);font-weight:600}
+#series-settings-subpage button.primary:hover{filter:brightness(.92)}
+#series-settings-subpage button:disabled{opacity:.45;cursor:default}
+#series-settings-subpage .series-advanced{padding:11px 13px;border:1px solid var(--series-line);border-radius:12px;background:var(--series-wash)}
+#series-settings-subpage .series-advanced summary{cursor:pointer;font-weight:700;color:var(--series-ink)}
+#series-settings-subpage .series-advanced-fields{display:grid;gap:12px;padding-top:12px}
+#series-settings-subpage .series-batch-control{background:var(--series-paper)}
+#series-settings-subpage .series-batch-control .series-batch{margin-top:10px}
+#series-settings-subpage .series-refill-list,#series-settings-subpage .series-batches,#series-settings-subpage .series-note-list{display:grid;gap:10px}
+#series-settings-subpage .series-experiment-summary{display:grid;gap:10px}
+#series-settings-subpage .series-settings-inline-note{align-self:center;color:var(--series-soft);font-size:13px}
+#series-settings-subpage .series-researchers{display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid var(--series-line);border-radius:10px}
+#series-settings-subpage .series-researchers legend{padding:0 5px;font-size:14px;font-weight:650}
+#series-settings-subpage .series-researchers .help{flex-basis:100%;margin:0}
+#series-settings-subpage .series-experiment-summary .series-settings-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:490px){
+  #series-timeline .series-stage{padding:16px}
+  #series-timeline h2{font-size:21px}
+  #series-timeline .series-path{padding-left:23px}
+  #series-timeline .series-point:before{left:-23px}
+  #series-timeline button{padding:8px 11px;min-height:44px}
+
+}
+@media(max-width:480px){
+  #series-settings-menu .series-settings-card,#series-settings-subpage{padding:15px 14px 10px}
+  #series-settings-menu .series-settings-item{gap:7px}
+  #series-settings-menu .series-settings-item svg{margin:0 4px}
+  #series-settings-menu button,#series-settings-subpage button{min-height:44px}
+  #series-settings-subpage .series-settings-pair{grid-template-columns:1fr}
+
+}
+
+#series-settings-menu .series-settings-link{float:right}
+#series-settings-subpage{display:block;min-width:0}
+#series-settings-subpage .series-settings-link{display:block;width:auto;text-align:left}
+#series-settings-subpage .series-settings-fields .series-settings-fields{margin:0}
+#series-settings-subpage .series-settings-fields{margin:12px 0;gap:12px}
+#series-settings-subpage form{display:grid;gap:12px;min-width:0}
+#series-settings-subpage .series-settings-field{gap:0}
+#series-settings-subpage .series-settings-field>span{font-weight:400}
+#series-settings-subpage .series-check{min-height:28px}
+#series-settings-subpage .series-page-form-actions{padding:9px 0 0}
+#series-settings-subpage .series-note,#series-settings-subpage .help{margin:0}
+#series-settings-subpage .series-advanced{background:transparent;padding:4px 0;border:0;font-size:14px}
+#series-settings-subpage .series-advanced>summary{color:var(--series-pine);font-weight:500}
+#series-settings-subpage :is(small,.help):empty{display:none}
+#series-settings-subpage .btn{width:auto}
+#series-timeline .series-dashboard-actions{border-top:1px solid var(--series-line);padding-top:12px}
+#series-timeline .series-numbers{border:0;padding:0;margin:0}
+#series-timeline .series-point h2{overflow-wrap:anywhere}
+:is(#series-settings-subpage,#series-settings-menu,#series-timeline) :is(label,form,fieldset,div,select,input,button,span){min-width:0;max-width:100%;overflow-wrap:anywhere}
+:is(#series-settings-subpage,#series-settings-menu,#series-timeline) :is(button,summary,select,input){touch-action:manipulation}
+:is(#series-settings-subpage,#series-settings-menu,#series-timeline) :focus-visible{outline:2px solid var(--series-pine);outline-offset:2px}
+@media(max-width:480px){#series-settings-subpage .series-settings-field select{width:100%}#series-settings-subpage .series-page-form-actions button{flex:0 1 auto}}
+
+/* First enablement follows the v96 daily timeline: one clear count and two decision points. */
+#series-timeline.series-migration-root{gap:0}
+#series-timeline.series-migration-root .series-stage{min-height:0;padding:clamp(18px,3.5vw,30px);display:grid;gap:14px}
+#series-timeline.series-migration-root .series-stage>h2{margin:0;font-size:clamp(22px,3vw,28px)}
+#series-timeline.series-migration-root .series-stage>.series-desc{margin:0;max-width:68ch}
+#series-timeline.series-migration-root .series-meta{letter-spacing:.02em}
+#series-timeline.series-migration-root .series-tag{white-space:normal;text-align:center}
+#series-timeline.series-migration-root [hidden]{display:none!important}
+#series-timeline.series-migration-intro .series-stage,
+#series-timeline .series-migration-intro{min-height:300px;align-content:center}
+#series-timeline .series-migration-safeguards,
+#series-timeline .series-migration-preservation{display:flex;gap:8px 18px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--series-line);border-radius:11px;background:var(--series-wash);color:var(--series-soft);font-size:13px}
+#series-timeline .series-migration-safeguards span:before,
+#series-timeline .series-migration-preservation span:before{content:"✓";display:inline-block;margin-right:7px;color:var(--series-pine);font-weight:800}
+#series-timeline .series-migration-preservation{align-items:center}
+#series-timeline .series-migration-preservation strong{color:var(--series-ink);margin-right:5px}
+#series-timeline .series-path{margin:8px 0 0;padding-left:29px}
+#series-timeline .series-point.current{padding-bottom:26px}
+#series-timeline .series-migration-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(140px,1.25fr);align-items:center;gap:10px;margin-top:18px;padding:15px 17px;border:1px solid var(--series-line);border-radius:13px;background:var(--series-wash)}
+#series-timeline .series-migration-equation>div{display:grid;gap:3px;min-width:0}
+#series-timeline .series-migration-equation span{font-size:12px;color:var(--series-soft);line-height:1.35}
+#series-timeline .series-migration-equation strong{font-size:24px;line-height:1.2;color:var(--series-ink)}
+#series-timeline .series-migration-equation small{font-size:12px;color:var(--series-soft)}
+#series-timeline .series-migration-equation>b{font-size:18px;color:var(--series-pine);text-align:center}
+#series-timeline .series-migration-equation .series-migration-result{padding-left:14px;border-left:1px solid var(--series-line)}
+#series-timeline .series-migration-equation .series-migration-result strong{font-size:25px}
+#series-timeline .series-transition-choice{display:grid;grid-template-columns:minmax(100px,.45fr) minmax(200px,1fr);align-items:center;gap:12px;max-width:540px;margin-top:12px;font-size:14px;font-weight:600}
+#series-timeline .series-transition-choice select{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--series-line);border-radius:9px;background:var(--series-paper);color:var(--series-ink);font:inherit}
+#series-timeline .series-migration-candidates,
+#series-timeline .series-migration-history{margin-top:16px;padding:0 15px;border:1px solid var(--series-line);border-radius:13px;background:var(--series-paper)}
+#series-timeline .series-migration-candidates>summary,
+#series-timeline .series-migration-history>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;color:var(--series-ink);font-weight:650}
+#series-timeline .series-migration-candidates>summary span,
+#series-timeline .series-migration-history>summary span{color:var(--series-soft);font-size:13px;font-weight:500}
+#series-timeline .series-migration-candidates>.help,
+#series-timeline .series-migration-history>.help{margin:2px 0 12px;font-size:13px;color:var(--series-soft)}
+#series-timeline .series-candidate-actions{display:flex;gap:8px;flex-wrap:wrap}
+#series-timeline .series-candidate-actions button{min-height:38px;padding:7px 12px;border:1px solid var(--series-line);border-radius:8px;background:var(--series-paper);color:var(--series-ink);font:inherit;font-size:13px}
+#series-timeline .series-candidate-actions button:first-child{border-color:var(--series-pine);color:var(--series-pine);font-weight:650}
+#series-timeline .series-candidate-actions button:disabled{opacity:.55;cursor:default}
+#series-timeline .series-candidates{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:10px 0}
+#series-timeline .series-candidate{align-items:flex-start;min-height:58px;background:var(--series-paper);border-color:var(--series-line)}
+#series-timeline .series-candidate input{width:18px;height:18px;flex:0 0 auto;margin:2px 3px 0 0;accent-color:var(--series-pine)}
+#series-timeline .series-candidate strong{color:var(--series-ink);font-size:14px}
+#series-timeline .series-candidate small{color:var(--series-soft)}
+#series-timeline .series-migration-excluded{margin:0 0 14px;padding:9px 11px;border-radius:8px;background:var(--series-wash);color:var(--series-soft);font-size:13px}
+#series-timeline .series-migration-excluded b{color:var(--series-ink)}
+#series-timeline .series-migration-locked{margin:0 0 14px;color:var(--series-pine);font-size:13px;font-weight:600}
+#series-timeline .series-history-list{display:grid;gap:0;border-top:1px solid var(--series-line)}
+#series-timeline .series-history-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(105px,.35fr) minmax(150px,.8fr);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--series-line)}
+#series-timeline .series-history-row>span:first-child{display:grid;gap:2px;min-width:0}
+#series-timeline .series-history-row strong{font-size:14px;color:var(--series-ink)}
+#series-timeline .series-history-row small{font-size:12px;color:var(--series-soft)}
+#series-timeline .series-history-input{display:flex;align-items:center;gap:7px}
+#series-timeline .series-history-input input{width:100%;min-width:0;min-height:40px;padding:7px 9px;border:1px solid var(--series-line);border-radius:8px;background:var(--series-paper);color:var(--series-ink);font:inherit;font-variant-numeric:tabular-nums}
+#series-timeline .series-history-input small{font-size:13px}
+#series-timeline .series-history-total{font-size:12px;color:var(--series-soft);font-variant-numeric:tabular-nums}
+#series-timeline .series-history-total b{color:var(--series-ink);font-size:14px}
+#series-timeline .series-history-reason{display:grid;gap:5px;max-width:560px;margin:14px 0;font-size:13px;font-weight:600}
+#series-timeline .series-history-reason input{min-height:42px;padding:8px 10px;border:1px solid var(--series-line);border-radius:8px;background:var(--series-paper);color:var(--series-ink);font:inherit}
+#series-timeline .series-migration-overages{padding-top:10px}
+#series-timeline .series-migration-overages .alert{margin:7px 0;font-size:13px}
+#series-timeline .series-migration-confirm{display:grid;gap:7px;justify-items:start;margin-top:20px;padding-top:16px;border-top:1px solid var(--series-line)}
+#series-timeline .series-migration-confirm .series-main-button{min-width:min(100%,280px)}
+#series-timeline .series-migration-confirm small{color:var(--series-soft);font-size:13px}
+#series-timeline .series-migration-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+#series-timeline .series-migration-tools .help{margin:0;font-size:12px;color:var(--series-soft)}
+#series-timeline .series-stage>.alert{margin:0}
+#series-timeline .series-stage>.alert ul{margin:.5em 0 0;padding-left:1.3em}
+@media(max-width:700px){
+  #series-timeline .series-migration-equation{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding:12px}
+  #series-timeline .series-migration-equation .series-migration-result{grid-column:1/-1;grid-row:2;padding:11px 0 0;border:0;border-top:1px solid var(--series-line)}
+  #series-timeline .series-migration-equation> b:nth-of-type(2){display:none}
+  #series-timeline .series-history-row{grid-template-columns:minmax(0,1fr) 104px;gap:7px 12px}
+  #series-timeline .series-history-total{grid-column:1/-1;padding-left:1px}
+}
+@media(max-width:480px){
+  #series-timeline.series-migration-root .series-stage{padding:16px}
+  #series-timeline .series-migration-safeguards,#series-timeline .series-migration-preservation{display:grid;gap:7px}
+  #series-timeline .series-transition-choice{grid-template-columns:1fr;gap:4px}
+  #series-timeline .series-migration-candidates,#series-timeline .series-migration-history{padding:0 11px}
+  #series-timeline .series-migration-candidates>summary,#series-timeline .series-migration-history>summary{align-items:flex-start;flex-direction:column;justify-content:center;gap:2px;padding:10px 0}
+  #series-timeline .series-migration-confirm{justify-items:stretch}
+  #series-timeline .series-migration-confirm .series-main-button{width:100%}
+  #series-timeline .series-migration-tools{align-items:stretch;flex-direction:column}
+}
+
+
+/* First-enable review actions keep the uncounted total and review path in view. */
+#series-timeline .series-migration-review{
+  display:grid;grid-template-columns:minmax(170px,.72fr) minmax(0,1.28fr);align-items:center;gap:16px;
+  padding:16px 18px;border:1px solid var(--series-line);border-left:4px solid var(--series-pine);
+  border-radius:12px;background:var(--series-wash)
+}
+#series-timeline .series-migration-review-count{display:grid;gap:2px;min-width:0}
+#series-timeline .series-migration-review-count>span{font-size:12px;font-weight:650;color:var(--series-soft)}
+#series-timeline .series-migration-review-count strong{font-size:clamp(21px,2.4vw,28px);line-height:1.2;color:var(--series-ink);font-variant-numeric:tabular-nums}
+#series-timeline .series-migration-review-count small{font-size:12px;color:var(--series-soft)}
+#series-timeline .series-migration-review-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#series-timeline .series-review-button{min-height:42px;padding:8px 13px;border:1px solid var(--series-line);border-radius:9px;background:var(--series-paper);color:var(--series-ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+#series-timeline .series-review-button-primary{border-color:var(--series-pine);background:var(--series-pine);color:light-dark(#fff,#17362f)}
+#series-timeline .series-review-button:hover:not(:disabled){filter:brightness(.96)}
+#series-timeline .series-review-button:focus-visible{outline:3px solid color-mix(in srgb,var(--series-pine) 35%,transparent);outline-offset:2px}
+#series-timeline .series-review-button:disabled{opacity:.55;cursor:default}
+#series-timeline .series-migration-candidates>summary,
+#series-timeline .series-migration-history>summary,
+#series-timeline .series-migration-trial>summary{cursor:pointer}
+#series-timeline .series-migration-trial{margin-top:14px;padding:0 15px;border:1px solid var(--series-line);border-radius:12px;background:var(--series-paper)}
+#series-timeline .series-migration-trial>summary{min-height:48px;display:flex;align-items:center;color:var(--series-ink);font-weight:650}
+#series-timeline .series-migration-trial>p{margin:0 0 14px;color:var(--series-soft);font-size:13px;line-height:1.65}
+@media(max-width:700px){
+  #series-timeline .series-migration-review{grid-template-columns:1fr;gap:12px}
+  #series-timeline .series-migration-review-actions{justify-content:flex-start}
+}
+@media(max-width:480px){
+  #series-timeline .series-migration-review{padding:14px}
+  #series-timeline .series-migration-review-actions{display:grid;grid-template-columns:1fr}
+  #series-timeline .series-review-button{width:100%}
+  #series-timeline .series-migration-trial{padding:0 11px}
+}
+
+.series-migration-root .series-migration-review[hidden]{display:none}
+</style>
+
 </head>
 <body>
   <div id="root"><section class="panel auth"><div class="eyebrow">RESEARCH DESK</div><h1>正在載入工作台…</h1><p class="subtitle">請留在此頁；連線較久時，系統會顯示目前狀態。</p></section></div>
@@ -909,9 +1364,10 @@
     let bridgeFrame=null,bridgeSource=null,bridgeChannel='',bridgeReady=null,bridgeOrigin='',bridgeReadyResolve=null,bridgeReadyReject=null,bridgeReadyTimer=null,bridgeStartedAt=0,bridgeFrameLoadCount=0;
     const BRIDGE_READY_TIMEOUT_MS=15000,BRIDGE_READY_MAX_ATTEMPTS=2;
     const bridgeRequests=new Map();
-    const WRITE_METHODS=new Set(["acknowledgeParticipant","addAvailability","addOverallNote","addResearcher","adminReview","assignUnassignedSlot","logout","requestLoginCode","requestOriginalResearcherAgain","requestParticipantReschedule","requestSupport","respondResearcher","respondResearcherInApp","prepareResearchCalendars","retryResearchCalendarSync","processCalendarSyncTargets","saveAvailabilityDay","cancelConfirmedApplication","updatePublishedScheduleDay","respondPublishedSlotSupport","submitMonthAvailability","setFormIntakeForAdmin","setScheduleSupportResponse","publishMonthSchedule","updateScheduleDefaults","removeResearcher","updateResearcher","reactivateResearcher","retryResearcherCalendarAccess","requestSessionChange","respondSessionChange","resolveScheduleChange","setSlotCapacityForAdmin","setDefaultSlotCapacityForAdmin","syncFormChoicesForAdmin","updateAttendance","updateExperimentRecord","verifyLoginCode","requestAdminReschedule","cancelApplicationForAdmin","reassignPublishedSlotForAdmin","resumeAdminSlotReassignment","setPreAdmissionMoveEnabled","executePreAdmissionMove","resumePreAdmissionMove","resolvePreAdmissionMoveNotificationReview","saveStudyDraft","activateStudyDraft","setStudyLifecycleStatus","previewStudyHistoryImport","updateStudyFormBinding","updateStudyRecruitmentTarget"]);
+    const WRITE_METHODS=new Set(["acknowledgeParticipant","addAvailability","addOverallNote","addResearcher","adminReview","assignUnassignedSlot","logout","requestLoginCode","requestOriginalResearcherAgain","requestParticipantReschedule","requestSupport","respondResearcher","respondResearcherInApp","prepareResearchCalendars","retryResearchCalendarSync","processCalendarSyncTargets","saveAvailabilityDay","cancelConfirmedApplication","updatePublishedScheduleDay","respondPublishedSlotSupport","submitMonthAvailability","setFormIntakeForAdmin","setScheduleSupportResponse","publishMonthSchedule","updateScheduleDefaults","removeResearcher","updateResearcher","reactivateResearcher","retryResearcherCalendarAccess","requestSessionChange","respondSessionChange","resolveScheduleChange","setSlotCapacityForAdmin","setDefaultSlotCapacityForAdmin","syncFormChoicesForAdmin","updateAttendance","updateExperimentRecord","verifyLoginCode","requestAdminReschedule","cancelApplicationForAdmin","reassignPublishedSlotForAdmin","resumeAdminSlotReassignment","setPreAdmissionMoveEnabled","executePreAdmissionMove","resumePreAdmissionMove","resolvePreAdmissionMoveNotificationReview","saveStudyDraft","activateStudyDraft","setStudyLifecycleStatus","previewStudyHistoryImport","updateStudyFormBinding","updateStudyRecruitmentTarget","seriesApplyMigration","approveSeriesHomonymReview","saveSeriesSettings","saveSeriesExperiment","saveSeriesBatch","addSeriesBatch","setSeriesBatchStatus","switchSeriesBatch","startSeriesSession","updateSeriesDispatch","correctSeriesAssignment","saveSeriesNoteAssignment","retrySeriesFormSync","confirmSeriesIntakeResume"]);
     const WRITE_MESSAGES={requestLoginCode:'正在寄送驗證碼…',verifyLoginCode:'正在驗證並登入…',acknowledgeParticipant:'正在記錄你的確認…',requestParticipantReschedule:'正在送出改期申請…',adminReview:'正在儲存審核結果…',respondResearcher:'正在送出研究者回覆…',respondResearcherInApp:'正在送出研究者回覆…',saveAvailabilityDay:'正在儲存當日班表…',addAvailability:'正在新增可收時段…',assignUnassignedSlot:'正在指派研究者…',publishMonthSchedule:'正在發布班表並同步報名表…',submitMonthAvailability:'正在送出班表進度…',syncFormChoicesForAdmin:'正在同步報名表時段…',setFormIntakeForAdmin:'正在更新報名表收件狀態…',prepareResearchCalendars:'正在準備研究日曆…',retryResearchCalendarSync:'正在重新排入日曆同步…',retryResearcherCalendarAccess:'正在重試日曆權限…',updatePublishedScheduleDay:'正在更新已發布班表與報名表…',updateScheduleDefaults:'正在儲存預設時段…',updateAttendance:'正在儲存實驗紀錄…',addOverallNote:'正在儲存觀察札記…',removeResearcher:'正在停用研究者…',updateResearcher:'正在更新研究者角色…',reactivateResearcher:'正在恢復研究者…',requestSessionChange:'正在送出異動請求…',respondSessionChange:'正在記錄異動回覆…',resolveScheduleChange:'正在處理場次異動…'};
     Object.assign(WRITE_MESSAGES,{saveStudyDraft:'正在檢查並儲存實驗草稿…',activateStudyDraft:'正在檢查並啟用實驗…',setStudyLifecycleStatus:'正在更新實驗狀態…',previewStudyHistoryImport:'正在讀取並檢查歷史資料…',updateStudyFormBinding:'正在檢查並儲存欄位版本…'});
+    Object.assign(WRITE_MESSAGES,{seriesApplyMigration:'正在套用已確認的系列預覽…',approveSeriesHomonymReview:'正在儲存資格覆核…',saveSeriesSettings:'正在儲存招募與切換設定…',saveSeriesExperiment:'正在儲存實驗準備範圍…',saveSeriesBatch:'正在儲存批次名額與進度…',addSeriesBatch:'正在建立補收批次…',setSeriesBatchStatus:'正在更新批次狀態…',switchSeriesBatch:'正在切換目前實驗…',startSeriesSession:'正在核對並分派施測批次…',updateSeriesDispatch:'正在儲存系列施測紀錄…',correctSeriesAssignment:'正在更正系列批次歸屬…',saveSeriesNoteAssignment:'正在儲存札記歸屬…',retrySeriesFormSync:'正在重試系列招募同步…',confirmSeriesIntakeResume:'正在確認恢復系列收件…'});
     WRITE_MESSAGES.updateExperimentRecord='正在儲存實驗紀錄…';
     let activeWriteKey='',activeWriteControl=null,activeWriteSequence=0;
     let lastWriteOutcome=null,writeOutcomeClearTimer=null;
@@ -1074,7 +1530,49 @@
   <script>
   const RecordsUI = (() => {
     const attendanceOptions = ['出席', '遲到', '未到'];
+    const startedConductStatuses = new Set(['started', 'attended', 'completed', 'interrupted']);
+    const recordSubmissions = new WeakSet();
+    let seriesFilterStudyId = '',lastCurrentExperiment = '';
+    let seriesSessionFilters = {experimentId:'',batchId:'',assignment:'all'};
     function recordFlagEnabled(value) { return value === true || String(value || '').trim().toUpperCase() === 'TRUE'; }
+
+    function resetStudyState() {
+      seriesFilterStudyId = '';lastCurrentExperiment='';
+      seriesSessionFilters = {experimentId:'',batchId:'',assignment:'all'};
+    }
+
+    function prepareSeriesSessionFilters() {
+      const series = state.series || {};
+      const allBatches = Array.isArray(series.batchLabels) ? series.batchLabels : [];
+      const currentBatch = allBatches.find(batch => String(batch.batchId) === String(series.currentBatchId || ''));
+      const currentExperimentId = String(currentBatch?.experimentId || '');
+      if (seriesFilterStudyId !== String(activeStudyId || '')) {
+        seriesFilterStudyId = String(activeStudyId || '');
+        seriesSessionFilters = {experimentId:currentExperimentId,batchId:'',assignment:'all'};
+      }
+      if(lastCurrentExperiment && seriesSessionFilters.experimentId===lastCurrentExperiment && !seriesSessionFilters.batchId)
+        seriesSessionFilters.experimentId=currentExperimentId;
+      lastCurrentExperiment=currentExperimentId;
+      const allowedBatchIds = new Set([
+        ...(series.selectableBatches || []).map(batch => String(batch.batchId)),
+        ...(state.seriesDispatches || []).map(dispatch => String(dispatch.batchId))
+      ]);
+      const batches = series.canManage ? allBatches : allBatches.filter(batch =>
+        allowedBatchIds.has(String(batch.batchId)) || String(batch.batchId) === String(series.currentBatchId || '')
+      );
+      const experiments = Array.from(new Map(batches.map(batch => [String(batch.experimentId), {
+        experimentId:String(batch.experimentId),name:String(batch.experimentName || '')
+      }])).values());
+      if (seriesSessionFilters.experimentId && !experiments.some(item => item.experimentId === seriesSessionFilters.experimentId)) {
+        seriesSessionFilters.experimentId = currentExperimentId;
+        seriesSessionFilters.batchId = '';
+      }
+      if (seriesSessionFilters.batchId && !batches.some(batch => String(batch.batchId) === seriesSessionFilters.batchId &&
+        (!seriesSessionFilters.experimentId || String(batch.experimentId) === seriesSessionFilters.experimentId))) {
+        seriesSessionFilters.batchId = '';
+      }
+      return {batches,experiments};
+    }
 
     function sessionSortKey(app, slotById) {
       const slot = slotById.get(String(app.slotId || ''));
@@ -1111,13 +1609,75 @@
         .map(item => item.app);
     }
 
+    async function saveRecordForm(form, method, args, fallbackMessage) {
+      if (recordSubmissions.has(form)) return;
+      const studyId = String(activeStudyId || '');
+      const formStudyId = String(form.dataset.study ?? studyId);
+      const token = sessionToken, epoch = studyEpoch;
+      const formEpoch = Number(form.dataset.studyEpoch ?? epoch);
+      const isCurrentStudy = () => studyId === String(activeStudyId || '') &&
+        formStudyId === studyId && formEpoch === epoch && token === sessionToken && epoch === studyEpoch &&
+        (!state.study?.studyId || String(state.study.studyId) === studyId);
+      if (!isCurrentStudy()) {
+        showError(new Error('實驗已切換，請重新載入紀錄後再儲存。'));
+        return;
+      }
+      const submit = form.querySelector?.('[type="submit"]') || null;
+      recordSubmissions.add(form);
+      if (submit) submit.disabled = true;
+      try {
+        const result = await api(method, token, ...args);
+        if (!isCurrentStudy()) return;
+        await load();
+        if (isCurrentStudy()) flash(result?.message || fallbackMessage);
+      } catch (error) {
+        if (isCurrentStudy()) showError(error);
+      } finally {
+        recordSubmissions.delete(form);
+        if (submit && submit.isConnected !== false) submit.disabled = false;
+      }
+    }
+
+    function canFinishSession(dispatch,attendance) {
+      return state.series?.enabled && ['started','attended'].includes(dispatch?.conductStatus) && ['出席','遲到'].includes(attendance);
+    }
+
+    function seriesSyncNotice() {
+      if(typeof seriesRecordsNeedSync!=='function'||!seriesRecordsNeedSync())return '';
+      return '<div class="alert" role="status">正在確認系列實驗設定。若未自動更新，請重新載入紀錄。 <button type="button" class="btn small" data-refresh-records>重新載入紀錄</button></div>';
+    }
+
     function renderSessions(admin) {
-      const apps = sortSessionsForDisplay(
+      const notice=seriesSyncNotice();if(notice)return notice;
+      const allApps = sortSessionsForDisplay(
         (state.applications || []).filter(app => ['confirmed', 'completed', 'no_show'].includes(app.status)),
         state.slots || []
       );
+      const seriesEnabled = state.series?.enabled === true;
+      const filterOptions = seriesEnabled ? prepareSeriesSessionFilters() : {batches:[],experiments:[]};
+      const apps = seriesEnabled ? allApps.filter(app => {
+        const dispatch = (state.seriesDispatches || []).find(item => String(item.applicationId) === String(app.applicationId));
+        if (seriesSessionFilters.assignment === 'unassigned') return !dispatch;
+        if (!dispatch) {
+          if (seriesSessionFilters.assignment === 'assigned') return false;
+          const current = filterOptions.batches.find(item => item.batchId === state.series.currentBatchId);
+          // Keep unassigned appointments visible for attendance corrections.
+          if (seriesSessionFilters.experimentId && !seriesSessionFilters.batchId)
+            return ['confirmed','no_show'].includes(app.status) && current?.experimentId === seriesSessionFilters.experimentId;
+        }
+        if (seriesSessionFilters.experimentId && String(dispatch?.experimentId || '') !== seriesSessionFilters.experimentId) return false;
+        if (seriesSessionFilters.batchId && String(dispatch?.batchId || '') !== seriesSessionFilters.batchId) return false;
+        return true;
+      }) : allApps;
+      const unassignedOnly=seriesSessionFilters.assignment==='unassigned';
+      const seriesFilters = seriesEnabled ? `<div class="series-session-filters" role="group" aria-label="系列實驗紀錄篩選">
+        <label class="records-field"><span>實驗</span><select data-series-session-filter="experiment" ${unassignedOnly?'disabled':''}><option value="">全部實驗</option>${filterOptions.experiments.map(item => `<option value="${esc(item.experimentId)}" ${seriesSessionFilters.experimentId === item.experimentId ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select></label>
+        <details class="series-advanced" ${seriesSessionFilters.batchId||seriesSessionFilters.assignment!=='all'?'open':''}><summary>進階篩選</summary><label class="records-field"><span>收案階段</span><select data-series-session-filter="batch" ${unassignedOnly?'disabled':''}><option value="">所有收案階段</option>${filterOptions.batches.filter(batch => !seriesSessionFilters.experimentId || String(batch.experimentId) === seriesSessionFilters.experimentId).map(batch => `<option value="${esc(batch.batchId)}" ${seriesSessionFilters.batchId === String(batch.batchId) ? 'selected' : ''}>${esc(batch.experimentName)} · ${esc(batch.name==='原始'?'原定收案':batch.name)}</option>`).join('')}</select></label>
+        <label class="records-field"><span>是否已指定實驗</span><select data-series-session-filter="assignment"><option value="all" ${seriesSessionFilters.assignment === 'all' ? 'selected' : ''}>全部案件</option><option value="assigned" ${seriesSessionFilters.assignment === 'assigned' ? 'selected' : ''}>已指定</option><option value="unassigned" ${seriesSessionFilters.assignment === 'unassigned' ? 'selected' : ''}>尚未指定</option></select></label></details>
+      </div>` : '';
       const rows = apps.map(app => {
         const record = (state.records || []).find(item => item.applicationId === app.applicationId) || {};
+        const dispatch=(state.seriesDispatches||[]).find(item=>item.applicationId===app.applicationId)||null;
         const attendance = record.attendance || '';
         const attendanceLabel = attendance || '尚未紀錄';
         const requestedResult=recordFlagEnabled(record.requestedResult),blacklisted=recordFlagEnabled(record.blacklist);
@@ -1126,27 +1686,39 @@
               <label class="records-field"><span>受試者次序編號（選填）</span><input name="participantSequence" type="text" maxlength="100" autocomplete="off" value="${esc(participantSequence)}" placeholder="例如 001" data-original="${esc(participantSequence)}"></label>
               <label class="records-field"><span>組別（選填）</span><input name="participantGroup" type="text" maxlength="100" autocomplete="off" value="${esc(participantGroup)}" placeholder="例如 A 或對照組" data-original="${esc(participantGroup)}"></label>
             </div>`:'';
+        const batchLabel=dispatch?(()=>{const batch=(state.series?.batchLabels||[]).find(item=>item.batchId===dispatch.batchId);return batch?`${batch.experimentName} · ${batch.name}`:'已分派至系列批次'})():'';
+        const hasStarted=Boolean(dispatch&&startedConductStatuses.has(String(dispatch.conductStatus||'')));
+        const visibleAttendanceOptions=attendanceOptions.filter(value=>!hasStarted||value!=='未到');
+        const canSelectSeriesBatch=state.series?.enabled===true&&!dispatch&&((app.status==='confirmed'&&!attendance)||(app.status==='no_show'&&attendance==='未到'));
+        const selectableBatches=Array.isArray(state.series?.selectableBatches)?state.series.selectableBatches:[];
+        const homonymReviewButton=admin&&app.status==='confirmed'&&!dispatch?`<button class="btn small" type="button" data-series-homonym-review="${esc(app.applicationId)}">重新核對同名資格</button>`:'';
+        const seriesFields=state.series?.enabled?(dispatch
+          ?`<div class="series-record-box"><div><strong>原施測實驗</strong><span class="meta">${esc(batchLabel)}</span></div>${admin?`<button class="btn small" type="button" data-series-correct="${esc(app.applicationId)}">管理者更正歸屬</button>`:''}</div>`
+          :canSelectSeriesBatch
+            ?`<div class="series-record-box"><label class="records-field"><span>施測實驗</span><select name="selectedBatchId"><option value="">請選擇施測實驗</option>${selectableBatches.map(batch=>`<option value="${esc(batch.batchId)}" ${batch.isCurrent===true?'selected':''}>${esc(batch.experimentName)} · ${esc(batch.name==='原始'?'原定收案':batch.name)}${batch.isCurrent===true?'（目前實驗）':''}</option>`).join('')}</select></label>${homonymReviewButton}</div>`
+            :homonymReviewButton?`<div class="series-record-box">${homonymReviewButton}</div>`:'') : '';
         return `<details class="records-entry">
           <summary class="records-summary">
             <span class="records-summary-main"><strong>${esc(app.name)}</strong><span class="records-meta">${esc(app.slot)} <span aria-hidden="true">·</span> ${esc(app.researcherName)}</span></span>
             <span class="records-summary-end"><span class="records-status ${attendance ? 'has-value' : ''}">${esc(attendanceLabel)}</span><span class="records-expand">編輯 <span aria-hidden="true">⌄</span></span></span>
           </summary>
-          <form class="records-editor" data-session="${esc(app.applicationId)}">
+          <form class="records-editor" data-session="${esc(app.applicationId)}" data-study="${esc(activeStudyId||state.study?.studyId||'')}" data-study-epoch="${Number(studyEpoch)||0}">
             <div class="records-fields">
-              <label class="records-field"><span>出席狀況</span><select name="attendance" data-original="${esc(attendance)}"><option value="">尚未紀錄</option>${attendanceOptions.map(value => `<option value="${value}" ${attendance === value ? 'selected' : ''}>${value}</option>`).join('')}</select></label>
+              <label class="records-field"><span>出席狀況</span><select name="attendance" data-original="${esc(attendance)}"><option value="">尚未紀錄</option>${visibleAttendanceOptions.map(value => `<option value="${value}" ${attendance === value ? 'selected' : ''}>${value}</option>`).join('')}</select></label>
               <label class="records-check"><input type="checkbox" name="result" ${requestedResult ? 'checked' : ''} data-original="${requestedResult}"><span>希望收到研究結果</span></label>
               <label class="records-check"><input type="checkbox" name="blacklist" ${blacklisted ? 'checked' : ''} data-original="${blacklisted}"><span>列入黑名單</span></label>
             </div>
+            ${seriesFields}
             ${codingFields}
             <label class="records-field records-note-field"><span>個別狀況</span><textarea name="note" data-original="${esc(record.individualNote || '')}" placeholder="記錄與本次實驗相關的情況">${esc(record.individualNote || '')}</textarea></label>
-            <div class="records-actions"><button class="btn primary" type="submit">儲存</button></div>
+            <div class="records-actions"><button class="btn primary" type="submit">儲存</button>${canFinishSession(dispatch,attendance)?'<button class="btn" type="submit" data-finish-session>確認已完成施測</button>':''}</div>
           </form>
         </details>`;
       }).join('');
       const progress=state.summary||{};
       const issueNotice=admin&&progress.progressIssues?`<div class="alert error">有 ${progress.progressIssues} 筆案件的出席紀錄與狀態不一致；已完成數依出席紀錄計算，請檢查實驗紀錄。</div>`:'';
-      const scopeNote=admin?'本實驗總計':'本實驗總計；下方僅列你負責的案件。';
-      return `<section class="records-view"><div class="records-progress" aria-label="${scopeNote}"><article class="records-progress-card"><small>已錄取</small><strong>${Number(progress.admitted)||0}</strong><span>人</span></article><article class="records-progress-card"><small>已完成實驗</small><strong>${Number(progress.completed)||0}</strong><span>人</span></article></div>${admin?'':`<div class="records-count">${esc(scopeNote)}</div>`}${issueNotice}<div class="records-count">${apps.length} 筆可記錄案件</div>${rows || '<div class="empty">目前沒有可記錄的場次</div>'}</section>`;
+      const scopeNote=seriesEnabled?'全系列平台紀錄，依出席與遲到統計':admin?'本實驗總計':'本實驗總計；下方僅列你負責的案件。';
+      return `<section class="records-view"><div class="records-progress" aria-label="${scopeNote}"><article class="records-progress-card"><small>已錄取</small><strong>${Number(progress.admitted)||0}</strong><span>人</span></article>${seriesEnabled?'<article class="records-progress-card"><small>全系列已到場</small>':'<article class="records-progress-card"><small>已完成實驗</small>'}<strong>${Number(progress.completed)||0}</strong><span>人</span></article></div>${admin?'':`<div class="records-count">${esc(scopeNote)}</div>`}${issueNotice}${seriesFilters}<div class="records-count">${apps.length} 筆可記錄案件</div>${rows || '<div class="empty">目前沒有可記錄的場次</div>'}</section>`;
     }
 
     function todayInTaipei() {
@@ -1160,19 +1732,28 @@
     }
 
     function renderNotes() {
+      const notice=seriesSyncNotice();if(notice)return notice;
       const notes = (state.notes || []).slice().reverse();
+      const noteAssignments=new Map((state.seriesNoteAssignments||[]).map(item=>[String(item.noteId),item]));
       const history = notes.map(item => {
         const note = String(item.note || '');
         const preview = note.replace(/\s+/g, ' ').trim();
+        const assignment=noteAssignments.get(String(item.noteId||''));
+        const batch=(state.series?.batchLabels||[]).find(option=>option.batchId===assignment?.batchId);
+        const assignmentLabel=!state.series?.enabled?'':!assignment?'<span class="tag amber">待分類</span>':assignment.experimentId?`<span class="records-note-author">${esc(batch?`${batch.experimentName} · ${batch.name}`:'指定實驗')}</span>`:'<span class="records-note-author">系列共用</span>';
         return `<details class="records-note-entry">
-          <summary class="records-note-summary"><time>${esc(item.date || '')}</time><span class="records-note-author">${esc(authorName(item.observerId))}</span><span class="records-note-preview">${esc(preview.length > 96 ? `${preview.slice(0, 96)}…` : preview)}</span><span class="records-expand" aria-hidden="true">⌄</span></summary>
+          <summary class="records-note-summary"><time>${esc(item.date || '')}</time><span class="records-note-author">${esc(authorName(item.observerId))}</span>${assignmentLabel}<span class="records-note-preview">${esc(preview.length > 96 ? `${preview.slice(0, 96)}…` : preview)}</span><span class="records-expand" aria-hidden="true">⌄</span></summary>
           <div class="records-note-full">${esc(note)}</div>
         </details>`;
       }).join('');
+      const seriesBatches=state.series?.enabled?(state.series.batchLabels||[]):[];
+      const currentBatch=seriesBatches.find(item=>String(item.batchId)===String(state.series?.currentBatchId||''));
+      const seriesControls=state.series?.enabled?`<label class="records-field records-compose-text"><span>札記範圍</span><select id="noteAssignment"><option value="">系列共用</option>${seriesBatches.map(item=>`<option value="${esc(item.batchId)}" data-experiment="${esc(item.experimentId)}" ${String(item.batchId)===String(currentBatch?.batchId||'')?'selected':''}>${esc(item.experimentName)} · ${esc(item.name==='原始'?'原定收案':item.name)}${String(item.batchId)===String(state.series?.currentBatchId||'')?'（目前實驗）':''}</option>`).join('')}</select></label>`:'';
       return `<div class="records-view records-notes-view">
         <section class="records-compose">
           <div class="records-compose-head"><h2>新增札記</h2><label class="records-field records-date-field"><span>日期</span><input id="noteDate" type="date" value="${todayInTaipei()}" required></label></div>
           <label class="records-field records-compose-text"><span>札記</span><textarea id="noteText" placeholder="記下值得團隊留意的觀察" required></textarea></label>
+          ${seriesControls}
           <div class="records-actions"><button class="btn primary" id="saveNote" type="button">儲存札記</button></div>
         </section>
         <section class="records-history"><div class="records-history-head"><h2>歷史札記</h2><span class="records-count">${notes.length} 則</span></div>${history || '<div class="empty">尚無札記</div>'}</section>
@@ -1180,46 +1761,1052 @@
     }
 
     function bind(view) {
+      if(seriesSyncNotice()){
+        $('[data-refresh-records]')?.addEventListener('click',()=>load());
+        return;
+      }
       if (view === 'sessions') {
+        document.querySelectorAll('[data-series-session-filter]').forEach(select => select.addEventListener('change', event => {
+          const filter = event.currentTarget.dataset.seriesSessionFilter;
+          if (filter === 'experiment') {
+            seriesSessionFilters.experimentId = String(event.currentTarget.value || '');
+            seriesSessionFilters.batchId = '';
+          } else if (filter === 'batch') seriesSessionFilters.batchId = String(event.currentTarget.value || '');
+          else if (filter === 'assignment') {
+            seriesSessionFilters.assignment = String(event.currentTarget.value || 'all');
+            if (seriesSessionFilters.assignment === 'unassigned') {
+              seriesSessionFilters.experimentId = '';
+              seriesSessionFilters.batchId = '';
+            } else if (!seriesSessionFilters.experimentId) {
+              const current = (state.series?.batchLabels || []).find(batch => String(batch.batchId) === String(state.series?.currentBatchId || ''));
+              seriesSessionFilters.experimentId = String(current?.experimentId || '');
+            }
+          }
+          draw();
+        }));
         document.querySelectorAll('.records-editor').forEach(form => form.addEventListener('submit', event => {
           event.preventDefault();
-          const data = new FormData(form);
-          if(state.recordCodingEnabled!==true) {
-            callAndReload('updateAttendance', form.dataset.session, data.get('attendance'), data.has('result'), data.has('blacklist'), data.get('note'));
-            return;
-          }
+          const appId=String(form.dataset.session||''),studyId=String(activeStudyId||''),formStudyId=String(form.dataset.study??studyId);
+          const dispatch=(state.seriesDispatches||[]).find(item=>String(item.applicationId)===appId);
+          const app=(state.applications||[]).find(item=>String(item.applicationId)===appId);
           const patch={},attendance=form.elements.attendance,results=form.elements.result,blacklist=form.elements.blacklist,note=form.elements.note;
           if(attendance.value!==String(attendance.dataset.original||''))patch.attendance=attendance.value;
           if(results.checked!==(results.dataset.original==='true'))patch.requestedResult=results.checked;
           if(blacklist.checked!==(blacklist.dataset.original==='true'))patch.blacklist=blacklist.checked;
           if(note.value!==String(note.dataset.original||''))patch.individualNote=note.value;
-          ['participantSequence','participantGroup'].forEach(name=>{
-            const field=form.elements[name];
-            if(field&&field.value!==String(field.dataset.original||''))patch[name]=field.value;
+          ['participantSequence','participantGroup'].forEach(name=>{const field=form.elements[name];if(field&&field.value!==String(field.dataset.original||''))patch[name]=field.value});
+          if(event.submitter?.hasAttribute('data-finish-session')&&canFinishSession(dispatch,attendance.value))patch.conductStatus='completed';
+          if(!Object.keys(patch).length){flash('沒有新的實驗紀錄變更。');return}
+          if(formStudyId!==studyId||(state.study?.studyId&&String(state.study.studyId)!==studyId)){
+            showError(new Error('實驗已切換，請重新載入紀錄後再儲存。'));return;
+          }
+          if(state.series?.enabled&&dispatch){
+            if(['started','attended'].includes(String(dispatch.conductStatus||''))&&['出席','遲到'].includes(String(patch.attendance||'')))
+              patch.conductStatus='completed';
+            return saveRecordForm(form,'updateSeriesDispatch',[appId,patch,state.series.revision,dispatch.version,''],'系列施測紀錄已儲存。');
+          }
+          const originalAttendance=String(attendance.dataset.original||'');
+          const correctNoShow=app?.status==='no_show'&&originalAttendance==='未到';
+          const isNewSeriesAttendance=state.series?.enabled===true&&((app?.status==='confirmed'&&originalAttendance==='')||correctNoShow)&&
+            ['出席','遲到'].includes(String(patch.attendance||''));
+          if(isNewSeriesAttendance){
+            const selectedBatchId=String(form.elements.selectedBatchId?.value||'');
+            const selectable=(state.series.selectableBatches||[]).some(batch=>String(batch.batchId)===selectedBatchId);
+            if(!selectedBatchId||!selectable){showError(new Error('請明確選擇目前可用的施測實驗。'));return}
+            return saveRecordForm(form,'updateSeriesDispatch',[appId,{...patch,selectedBatchId,...(correctNoShow?{correctNoShow:true}:{})},state.series.revision,0,''],'系列施測紀錄已儲存。');
+          }
+          if(state.recordCodingEnabled!==true){
+            return saveRecordForm(form,'updateAttendance',[appId,attendance.value,results.checked,blacklist.checked,note.value],'實驗紀錄已儲存。');
+          }
+          return saveRecordForm(form,'updateExperimentRecord',[appId,patch],'實驗紀錄已儲存。');
+        }));
+        document.querySelectorAll('[data-series-homonym-review]').forEach(button=>button.addEventListener('click',async()=>{
+          const applicationId=button.dataset.seriesHomonymReview;button.disabled=true;
+          try{
+            const preview=await api('getSeriesHomonymReviewPreview',sessionToken,applicationId);
+            if(preview.alreadyApproved){await load();flash(preview.message||'目前同名覆核證據仍與既有核准相符。');return}
+            if(!preview.requiresApproval||!preview.evidence)throw new Error('目前沒有可供管理者核准的同名不同證件結果。');
+            modal(`<h2>重新核對同名資格</h2><p class="help">${preview.cleared?'先前的同名比對已解除。請確認原案件的身分資料正確，再核准最新結果。':'目前重查結果僅為姓名相同、證件不同。請依原始資料人工確認為不同個人後，再明確核准。'}系統只保存資格覆核指紋，不會顯示或保存於此操作的證號、姓名或來源識別碼。</p><div class="actions"><button class="btn" type="button" id="cancelSeriesHomonymReview">返回</button><button class="btn primary" type="button" id="approveSeriesHomonymReview">${preview.cleared?'已核對最新資格，核准':'已確認是不同人，核准'}</button></div>`);
+            $('#cancelSeriesHomonymReview')?.addEventListener('click',()=>{closeModal();button.disabled=false});
+            $('#approveSeriesHomonymReview')?.addEventListener('click',async event=>{
+              const confirm=event.currentTarget;confirm.disabled=true;
+              try{
+                const result=await api('approveSeriesHomonymReview',sessionToken,applicationId,preview.evidence);
+                closeModal();await load();flash(result.message||'同名覆核已核准。');
+              }catch(error){confirm.disabled=false;showError(error)}
+              finally{button.disabled=false}
+            });
+          }catch(error){showError(error);button.disabled=false}
+        }));
+        document.querySelectorAll('[data-series-correct]').forEach(button=>button.addEventListener('click',async()=>{
+          const applicationId=button.dataset.seriesCorrect,dispatch=(state.seriesDispatches||[]).find(item=>item.applicationId===applicationId),options=state.series.batchLabels||[];
+          if(!dispatch)return showError(new Error('找不到目前系列分派，請重新載入。'));
+          const choices=options.filter(item=>['ready','running','paused','completed'].includes(item.status));
+          modal(`<h2>管理者更正系列歸屬</h2><p class="help">只更正實驗／批次關聯；施測狀態、編號、札記、原預約和行程不變。操作會留下原值、新值、原因、管理者與時間。</p><form id="seriesCorrectionForm"><label class="records-field"><span>正確實驗批次</span><select name="batchId" required>${choices.map(item=>`<option value="${esc(item.batchId)}" ${item.batchId===dispatch.batchId?'selected':''}>${esc(item.experimentName)} · ${esc(item.name)}</option>`).join('')}</select></label><label class="records-field"><span>更正原因</span><textarea name="reason" required maxlength="500"></textarea></label><div class="actions"><button class="btn" type="button" id="cancelSeriesCorrection">返回</button><button class="btn primary" type="submit">儲存更正</button></div></form>`);
+          $('#cancelSeriesCorrection')?.addEventListener('click',closeModal);
+          $('#seriesCorrectionForm')?.addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,submit=form.querySelector('[type="submit"]');submit.disabled=true;
+            try{const result=await api('correctSeriesAssignment',sessionToken,applicationId,form.elements.batchId.value,state.series.revision,dispatch.version,form.elements.reason.value.trim());closeModal();await load();flash(result.message||'系列批次歸屬已更正。')}
+            catch(error){submit.disabled=false;showError(error)}
           });
-          callAndReload('updateExperimentRecord', form.dataset.session, patch);
         }));
       }
       if (view === 'notes') {
-        $('#saveNote')?.addEventListener('click', () => {
+        const noteAssignment=$('#noteAssignment');
+        $('#saveNote')?.addEventListener('click', async event => {
           const date = $('#noteDate').value;
           const note = $('#noteText').value.trim();
           if (!date || !note) {
             showError(new Error('請填寫日期與札記。'));
             return;
           }
-          callAndReload('addOverallNote', {date, note});
+          if(!state.series?.enabled)return callAndReload('addOverallNote',{date,note});
+          const button=event.currentTarget,study=activeStudyId,token=sessionToken,version=studyEpoch;
+          const selected=noteAssignment?.selectedOptions?.[0]||null;
+          const batchId=String(selected?.value||''),experimentId=batchId?String(selected?.dataset?.experiment||''):'';
+          if(batchId&&!experimentId){showError(new Error('札記批次資料不完整，請重新載入。'));return}
+          const requestId=seriesRequestId('note');
+          button.disabled=true;
+          try{
+            const saved=await api('addOverallNote',token,{date,note,experimentId,batchId,requestId});
+            if(!saved?.ok)throw new Error('未能確認札記已儲存，請重試。');
+            clearSeriesRequestId('note',study);
+            if(study===activeStudyId&&token===sessionToken&&version===studyEpoch){
+              await load();flash('札記已儲存。');
+            }
+          }catch(error){if(version===studyEpoch)showError(error)}
+          finally{button.disabled=false}
         });
       }
     }
 
-    return {renderSessions, renderNotes, bind, sortSessionsForDisplay, sessionSortKey};
+    return {renderSessions, renderNotes, bind, sortSessionsForDisplay, sessionSortKey, clearStudyState:resetStudyState};
+  })();
+</script>
+
+  <script>
+  let seriesWorkspaceData=null,seriesWorkspaceLoading=false,seriesWorkspaceError='',seriesMigrationPreview=null,seriesMigrationLoading=false;
+  let seriesWorkspaceRequest=0,seriesActivationStudy='';
+  let seriesManagementPage='dashboard';
+  let seriesPageSelections={experiments:'',refills:'',refillBatch:'auto'};
+  function clearSeriesWorkspaceState(){
+    seriesActivationStudy='';seriesWorkspaceRequest++;seriesWorkspaceData=null;seriesWorkspaceLoading=false;seriesWorkspaceError='';seriesMigrationPreview=null;seriesMigrationLoading=false;seriesManagementPage='dashboard';seriesPageSelections={experiments:'',refills:'',refillBatch:'auto'};
+  }
+  function seriesRequestStorageKey(scope,studyId=activeStudyId){return `research-desk:series:${studyId}:${String(scope||'operation')}`}
+  function seriesRequestId(scope='operation'){
+    const key=seriesRequestStorageKey(scope);let value='';try{value=sessionStorage.getItem(key)||''}catch(ignore){}
+    if(!value){value='series-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,14);try{sessionStorage.setItem(key,value)}catch(ignore){}}
+    return value;
+  }
+  function clearSeriesRequestId(scope='operation',studyId=activeStudyId){try{sessionStorage.removeItem(seriesRequestStorageKey(scope,studyId))}catch(ignore){}}
+  function seriesRecordsNeedSync(){
+    return Boolean(activeStudyId && !state?.series?.enabled &&
+      (seriesActivationStudy===activeStudyId || (seriesWorkspaceData?.enabled && seriesWorkspaceData.studyId===String(activeStudyId))));
+  }
+  async function loadSeriesWorkspace(){
+    if(!sessionToken||!activeStudyId)return null;
+    const token=sessionToken,studyId=activeStudyId,studyVersion=studyEpoch,requestId=++seriesWorkspaceRequest;seriesWorkspaceLoading=true;seriesWorkspaceError='';
+    if(activeView==='series')draw();
+    try{
+      const data=await api('getSeriesWorkspace',token);
+      if(requestId!==seriesWorkspaceRequest||token!==sessionToken||studyVersion!==studyEpoch||studyId!==activeStudyId)return;
+      if(data?.studyId&&String(data.studyId)!==String(studyId))throw new Error('研究與回傳資料不符，請重新載入。');
+      seriesWorkspaceData=Object.assign({},data,{studyId:String(studyId)});seriesWorkspaceLoading=false;seriesWorkspaceError='';
+      const needsSync=data.enabled===true&&typeof state!=='undefined'&&seriesRecordsNeedSync();
+      if(needsSync)await load();
+      if(requestId!==seriesWorkspaceRequest||token!==sessionToken||studyVersion!==studyEpoch||studyId!==activeStudyId)return;
+      if(activeView==='series')draw();
+      return seriesWorkspaceData;
+    }catch(error){
+      if(requestId!==seriesWorkspaceRequest||token!==sessionToken||studyVersion!==studyEpoch||studyId!==activeStudyId)return;
+      seriesWorkspaceLoading=false;seriesWorkspaceError=String(error?.message||error);
+      if(activeView==='series')draw();
+      return null;
+    }
+  }
+  const SeriesUI=(()=>{
+    const statusLabels={preparing:'準備中',ready:'待執行',running:'執行中',paused:'暫停中',completed:'已完成'};
+    let v96TimelineResizeBound=false;
+    const batchName=data=>`${data.experimentName||data.metrics?.experimentName||''} · ${data.name||''}`;
+    function v96SyncTimelineLine(){
+      const root=$('#content')?.querySelector('#series-timeline'),path=root?.querySelector('.series-path'),future=path?.querySelector('.series-point.future');
+      if(path&&future)path.style.setProperty('--series-path-end',(future.offsetTop+10)+'px');
+    }
+    function render(){
+      if(seriesWorkspaceLoading)return '<section class="panel series-loading"><h2>正在載入系列資料</h2><p class="help">只讀取目前研究的系列狀態與管理摘要。</p><div class="spinner" aria-hidden="true"></div></section>';
+      if(seriesWorkspaceError)return `<section class="panel"><h2>無法讀取系列實驗</h2><p class="alert error">${esc(seriesWorkspaceError)}</p><button class="btn" data-series-reload>重新載入</button></section>`;
+      const data=seriesWorkspaceData;
+      if(!data||(data.studyId&&String(data.studyId)!==String(activeStudyId)))return '<section class="panel"><h2>系列管理尚未載入</h2><button class="btn" data-series-reload>載入系列管理</button></section>';
+      return data.enabled?renderEnabled(data):renderMigration(data);
+    }
+    function migrationBaselineDefaults(preview){
+      return Object.fromEntries((preview?.template?.batches||[]).map(batch=>[String(batch.batchId||''),Number(batch.historicalBaseline)||0]));
+    }
+    function migrationLockedPlan(preview){
+      if(!preview)return null;
+      const raw=preview.pendingPlan&&typeof preview.pendingPlan==='object'?preview.pendingPlan
+        :preview.approvedPlan&&typeof preview.approvedPlan==='object'?preview.approvedPlan
+          :Array.isArray(preview.approvedApplicationIds)?{selectedApplicationIds:preview.approvedApplicationIds}:null;
+      if(!raw)return null;
+      const source=raw.options&&typeof raw.options==='object'?raw.options:raw.plan&&typeof raw.plan==='object'?raw.plan:raw;
+      const history=Object.assign(migrationBaselineDefaults(preview),source.historicalBaselines||{});
+      const selected=source.selectedApplicationIds||source.approvedApplicationIds||raw.selectedApplicationIds||raw.approvedApplicationIds||[];
+      const rawMode=String(source.transitionMode||raw.transitionMode||'');
+      const mode=['automatic','semi_automatic'].includes(rawMode)?rawMode:'automatic';
+      return {selectedApplicationIds:Array.from(new Set((Array.isArray(selected)?selected:[]).map(String))),historicalBaselines:history,
+        testEmptyHistory:source.testEmptyHistory===true,allowFlexibleResearcherChoice:source.allowFlexibleResearcherChoice===true,reason:String(source.reason??raw.reason??''),transitionMode:mode,sourceFingerprint:String(source.sourceFingerprint||raw.sourceFingerprint||preview.sourceFingerprint||'')};
+    }
+    function migrationTransitionCopy(mode,nextBatch,nextFull){
+      if(!nextBatch)return '尚未安排下一批；目前不會自動切換。';
+      if(nextFull)return '下一批已達目標，請先安排尚未額滿的批次；不會自動切換到已額滿批次。';
+      if(nextBatch.status&&nextBatch.status!=='ready')return '下一批目前未就緒；管理員處理完成前不會自動切換。';
+      return mode==='semi_automatic'?'達標後會提醒管理員確認切換。':'達標後會自動切換到已指定的下一批。';
+    }
+    function renderMigration(data){
+      const hasPreviewForStudy=Boolean(seriesMigrationPreview&&String(seriesMigrationPreview.studyId)===String(activeStudyId));
+      const preview=hasPreviewForStudy?seriesMigrationPreview:null;
+      const lastApplied=data.migrationPending?'<div class="alert">系列啟用曾中斷。產生預覽後會沿用已確認內容安全重試。</div>':data.migrationApplied?'<div class="alert">此研究已開始使用系列實驗；如工作曾中斷，請產生預覽確認完成狀態。</div>':'';
+      if(!preview)return '<section id="series-timeline" class="series-migration-root" aria-live="polite"><section class="series-stage series-migration-intro"><span class="series-meta">系列實驗　／　首次啟用</span><h2>先核對既有出席，再開始使用系列實驗</h2><p class="series-desc">查看目前進度與系統內的出席紀錄，確認要計入的人數後，再由管理員決定是否啟用。</p>'+lastApplied+'<div class="series-migration-safeguards"><span>表單收件維持現況</span><span>既有預約時段與研究者保留</span><span>不會寄出通知</span></div><button class="series-main-button" type="button" data-series-preview '+(seriesMigrationLoading?'disabled':'')+'>'+(seriesMigrationLoading?'正在準備預覽…':'預覽既有紀錄')+'</button></section></section>';
+      const template=preview.template||{},experiments=Array.isArray(template.experiments)?template.experiments:[],batches=Array.isArray(template.batches)?template.batches:[];
+      const locked=migrationLockedPlan(preview),selectedIds=locked?locked.selectedApplicationIds:Array.isArray(preview.draftSelectedApplicationIds)?preview.draftSelectedApplicationIds:[];
+      const selectedSet=new Set(selectedIds.map(String)),historicalBaselines=locked?locked.historicalBaselines:preview.draftHistoricalBaselines||migrationBaselineDefaults(preview);
+      const transitionMode=locked?locked.transitionMode:['automatic','semi_automatic'].includes(preview.draftTransitionMode)?preview.draftTransitionMode:'automatic';
+      const reason=locked?locked.reason:String(preview.draftReason||''),projection=migrationProjection(preview,selectedIds,historicalBaselines,transitionMode);
+      const experimentsById=new Map(experiments.map(item=>[String(item.experimentId||''),item]));
+      const batchesById=new Map(batches.map(item=>[String(item.batchId||''),item]));
+      const currentIndex=projection.currentIndex,nextIndex=projection.nextIndex;
+      const currentBatch=currentIndex>=0?batches[currentIndex]:null,currentRow=currentIndex>=0?projection.rows[currentIndex]:null;
+      const nextBatch=nextIndex>=0?batches[nextIndex]:null,nextExperiment=nextBatch&&experimentsById.get(String(nextBatch.experimentId||''));
+      const currentExperiment=currentBatch&&experimentsById.get(String(currentBatch.experimentId||''));
+      const batchLabel=(batch,experiment)=>experiment?.name&&batch?.name==='原始'?experiment.name:(experiment?.name?experiment.name+' · ':'')+(batch?.name||'尚未命名');
+      const overages=projection.rows.map((row,index)=>row.overTarget?'<p class="alert error" data-migration-overage="'+index+'">'+esc(batchLabel(batches[index],experimentsById.get(String(batches[index].experimentId||''))))+'：使用系統前已完成 '+row.historical+' 位，加上本次勾選 '+row.selected+' 位，共 '+row.total+' 位，已超過目標 '+row.target+' 位。</p>':'<p class="alert error" data-migration-overage="'+index+'" hidden></p>').join('');
+      const overTargetCount=projection.rows.filter(row=>row.overTarget).length;
+      const overTargetAlert='<div class="alert error" role="alert" data-migration-over-target-summary '+(overTargetCount?'':'hidden')+'>有 '+overTargetCount+' 個批次已超過目標；超出人數仍會如實列入，請核對後再確認。</div>';
+      const duplicateIds=Array.isArray(preview.duplicateApplicationIds)?preview.duplicateApplicationIds:[];
+      const duplicateAlert=duplicateIds.length?'<div class="alert error" role="alert">有重複的舊案件編號，請先修正：'+duplicateIds.map(esc).join('、')+'</div>':'';
+      const candidates=Array.isArray(preview.eligibleLegacyCompletions)?preview.eligibleLegacyCompletions:[];
+      const unmatchedCandidates=candidates.filter(candidate=>!batchesById.has(String(candidate.batchId||''))||!String(candidate.applicationId||'').trim());
+      const ambiguousRecords=Array.isArray(preview.ambiguousLegacyRecords)?preview.ambiguousLegacyRecords:[];
+      const manualReviewAlert=ambiguousRecords.length||unmatchedCandidates.length
+        ?'<div class="alert" role="alert">有舊紀錄需要人工核對；這些紀錄不會自動計入。'+(ambiguousRecords.length?'<ul>'+ambiguousRecords.map(item=>'<li>'+esc(item.applicationId||'未提供案件編號')+' · '+esc(item.reason||'需確認紀錄內容')+'</li>').join('')+'</ul>':'')+(unmatchedCandidates.length?'<p>另有 '+unmatchedCandidates.length+' 筆紀錄缺少可對應的實驗，請先核對。</p>':'')+'</div>':'';
+      const dashboardCount=Number(preview.dashboardCompletedCount);
+      const dashboardMismatch=preview.dashboardCompletedCount!==undefined&&preview.dashboardCompletedCount!==null&&Number.isFinite(dashboardCount)&&dashboardCount!==projection.candidateCount
+        ?'<div class="alert" role="alert">工作台顯示已完成 '+dashboardCount+' 位，可供核對的舊出席有 '+projection.candidateCount+' 位，數量不同；請先核對工作台與出席紀錄。</div>':'';
+      const intakeLabel=preview.priorIntakeEnabled?'目前開放':'目前暫停';
+      const currentProgress=currentBatch&&currentRow
+        ?'<div class="series-migration-equation" aria-label="目前實驗人數試算" data-migration-current-index="'+currentIndex+'"><div><span>使用系統前已完成</span><strong data-migration-historical="'+currentIndex+'">'+currentRow.historical+'</strong><small>位</small></div><b aria-hidden="true">＋</b><div><span>本次計入的舊出席</span><strong data-migration-current-selected="'+currentIndex+'">'+currentRow.selected+'</strong><small>位</small></div><b aria-hidden="true">＝</b><div class="series-migration-result"><span>目前累計 / 目標</span><strong data-current-progress>'+currentRow.total+' / '+currentRow.target+'</strong><small>還差 <span data-current-remaining>'+currentRow.remaining+'</span> 位</small></div></div>'
+        :'<p class="series-desc">尚未指定目前實驗；請核對下方各批人數。</p>';
+      const currentOverTarget=currentRow?.overTarget?'<p class="alert error" data-current-overage>已超過目標 '+currentRow.overTarget+' 位，計入人數仍完整列出。</p>':'<p class="alert error" data-current-overage hidden></p>';
+      const transitionCopy=migrationTransitionCopy(transitionMode,nextBatch,Boolean(nextBatch&&projection.rows[nextIndex]?.remaining===0));
+      const nextArea=nextBatch
+        ?'<div class="series-point future"><div class="series-label">下一個實驗</div><h2>'+esc(batchLabel(nextBatch,nextExperiment))+'</h2><label class="series-transition-choice"><span>達標後切換方式</span><select name="transitionMode" data-migration-transition '+(locked?'disabled':'')+'><option value="automatic" '+(transitionMode==='automatic'?'selected':'')+'>達標後自動切換</option><option value="semi_automatic" '+(transitionMode==='semi_automatic'?'selected':'')+'>達標後提醒我確認</option></select></label><p class="series-desc" data-migration-transition-description>'+esc(transitionCopy)+'</p></div>'
+        :'<div class="series-point future"><div class="series-label">下一個實驗</div><h2>尚未安排</h2><p class="series-desc" data-migration-transition-description>'+esc(transitionCopy)+'</p></div>';
+      const candidateRows=candidates.filter(candidate=>batchesById.has(String(candidate.batchId||''))&&String(candidate.applicationId||'').trim()).map(candidate=>{
+        const batch=batchesById.get(String(candidate.batchId)),experiment=experimentsById.get(String(batch.experimentId||''));
+        const checked=selectedSet.has(String(candidate.applicationId))?'checked':'';
+        return '<label class="series-candidate"><input type="checkbox" name="legacyCompletion" value="'+esc(candidate.applicationId)+'" '+checked+' '+(locked?'disabled':'')+'><span><strong>'+esc(candidate.applicationId)+'</strong><small>'+esc(candidate.attendance||'出席狀態待確認')+' · '+esc(batchLabel(batch,experiment))+'</small></span></label>';
+      }).join('');
+      const selectionControls=projection.candidateCount
+        ?'<div class="series-migration-review"'+(projection.selectedCount===projection.candidateCount?' hidden':'')+'><div class="series-migration-review-count"><span>尚未計入的出席紀錄</span><strong><b data-migration-unselected-count>'+Math.max(0,projection.candidateCount-projection.selectedCount)+'</b> 位</strong><small>勾選的紀錄都會計入「'+esc(batchLabel(currentBatch,currentExperiment))+'」。若含其他實驗，請先逐筆核對，只勾選屬於此實驗的紀錄。</small></div><div class="series-migration-review-actions"><button type="button" class="series-review-button" data-migration-open-candidates '+(locked?'disabled':'')+'>逐筆核對名單</button><button type="button" class="series-review-button series-review-button-primary" data-migration-select-all '+(locked?'disabled':'')+'>已核對，全部計入（'+projection.candidateCount+' 位）</button></div></div><details class="series-migration-candidates" data-migration-candidates><summary data-migration-candidates-summary>系統內的出席紀錄 <span>已選 <b data-migration-selected-count>'+projection.selectedCount+'</b> / '+projection.candidateCount+' 位</span></summary><p class="help">清單只列出案件唯一、且出席為「出席／遲到」的舊紀錄。逐筆核對後勾選要計入的人。</p><div class="series-candidates">'+candidateRows+'</div><button type="button" data-migration-clear '+(locked?'disabled':'')+'>清空選擇</button><p class="series-migration-excluded" data-migration-excluded-warning '+(projection.candidateCount>projection.selectedCount?'':'hidden')+'>尚未勾選的出席不會計入。</p>'+(locked?'<p class="series-migration-locked" data-migration-selection-lock>本次確認內容已鎖定；重試時會沿用相同選擇與人數。</p>':'')+'</details>'
+        :'';
+      const historyRows=batches.map((batch,index)=>{
+        const experiment=experimentsById.get(String(batch.experimentId||'')),row=projection.rows[index];
+        return '<label class="series-history-row"><span><strong>'+esc(experiment?.name||'未命名實驗')+'</strong><small>'+esc(batch.name==='原始'?'原定收案':batch.name||'未命名批次')+' · 目標 '+row.target+' 位</small></span><span class="series-history-input"><input type="number" name="historicalBaseline" data-migration-baseline="'+index+'" data-batch-id="'+esc(batch.batchId)+'" data-original="'+Number(batch.historicalBaseline||0)+'" min="0" max="'+row.target+'" step="1" value="'+esc(row.historical)+'" required '+(locked?'disabled':'')+'><small>位</small></span><span class="series-history-total" data-migration-history-summary="'+index+'">勾選 '+row.selected+' 位 · 累計 <b data-migration-total="'+index+'">'+row.total+'</b> / '+row.target+' 位</span></label>';
+      }).join('');
+      const anyHistoricalChanged=projection.rows.some((row,index)=>row.historical!==Number(batches[index].historicalBaseline||0));
+      const historyDetails=batches.length
+        ?'<details class="series-migration-history" data-migration-history><summary>查看／修改使用系統前已完成人數 <span>'+batches.length+' 個批次</span></summary><p class="help">每批人數須為整數，介於 0 到該批目標。修改後必須填寫原因。</p><div class="series-history-list">'+historyRows+'</div>'+(overTargetCount?'<div class="series-migration-overages">'+overages+'</div>':'')+'<label class="series-history-reason" data-migration-reason-field '+(anyHistoricalChanged?'':'hidden')+'><span>調整原因（必填）</span><input type="text" name="migrationReason" maxlength="500" value="'+esc(reason)+'" placeholder="例如：依核對後的出席紀錄更新" '+(anyHistoricalChanged&&!locked?'required':'')+' '+(locked?'disabled':'')+'></label></details>':'';
+      const trialDetails='<details class="series-migration-trial" data-migration-trial-details><summary>名額與提前招募試算</summary><p data-migration-trial>'+esc(projection.trialText)+'</p></details>';
+      const historyStatus=preview.historyStatus;
+      const blocked=historyStatus&&!['test_empty','imported','not_applicable'].includes(historyStatus);
+      const historyNotice=blocked?'<p class="alert error" role="alert">'+(historyStatus==='importing'?'過去參與者名單還在匯入，請等匯入完成後重新預覽。':historyStatus==='invalid'?'過去參與者名單無法通過核對。請管理者檢查原有設定與名單後重新預覽。':'尚未設定過去參與者名單。請先確認本研究的名單設定，再重新預覽。')+'</p>'
+        :historyStatus==='test_empty'?'<label class="series-candidate"><input type="checkbox" data-test-empty-history '+(locked?'disabled '+(locked.testEmptyHistory?'checked':''):'')+'><span><strong>僅在測試站使用空白名單</strong><small>這項測試只比對站內紀錄，不會匯入或更動正式名單。</small></span></label>'
+        :historyStatus==='imported'?'<p class="help">將沿用本研究已匯入的過去參與者名單。</p>':historyStatus==='not_applicable'?'<p class="help">沿用本研究原設定，只比對系統內的參與紀錄。</p>':'';
+      const confirmText=locked?'安全重試套用':'確認並啟用系列實驗';
+      const confirmSummary=!projection.candidateCount?'系統內沒有可計入的出席紀錄，將採用使用系統前已完成的人數。':'確認前會再次顯示已選 '+projection.selectedCount+' 位'+(projection.candidateCount>projection.selectedCount?'；未計入的 '+(projection.candidateCount-projection.selectedCount)+' 位不會帶入。':'。');
+      const previewButtonText=seriesMigrationLoading?'正在準備預覽…':'重新預覽最新資料';
+      return '<section id="series-timeline" class="series-migration-root" aria-live="polite"><section class="series-stage"><div class="series-row"><span class="series-meta">系列實驗　／　首次啟用</span><span class="series-tag">表單收件 '+intakeLabel+'</span></div><h2>核對進度與出席紀錄</h2><p class="series-desc">預覽不會寫入資料。核對人數後，管理員再明確確認是否啟用。</p>'
+        +lastApplied+duplicateAlert+dashboardMismatch+manualReviewAlert+overTargetAlert
+        +'<div class="series-path"><div class="series-point current"><div class="series-label">目前實驗</div><h2>'+esc(currentBatch?batchLabel(currentBatch,currentExperiment):'尚未指定')+'</h2>'+currentProgress+currentOverTarget+'</div>'+nextArea+'</div>'
+        +'<div class="series-migration-preservation"><strong>套用後維持原有安排</strong><span>表單收件 '+intakeLabel+'</span><span>既有預約時段與研究者保留</span><span>不會寄出通知</span></div>'
+        +selectionControls+historyDetails+trialDetails+historyNotice
+        +'<div class="series-migration-confirm"><button class="series-main-button" type="button" data-series-apply '+(blocked||duplicateIds.length?'disabled':'')+'>'+confirmText+'</button><small data-migration-confirm-summary>'+confirmSummary+'</small></div>'
+        +'<div class="series-migration-tools"><button class="btn" type="button" data-series-preview '+(seriesMigrationLoading?'disabled':'')+'>'+previewButtonText+'</button>'+(locked?'<span class="help">套用曾中斷；可安全重試，或重新預覽最新資料。</span>':'')+'</div></section></section>';
+    }
+    function migrationProjection(preview,selectedIds=[],historicalBaselines={},transitionMode=preview.draftTransitionMode||'automatic'){
+      const template=preview?.template||{},experiments=Array.isArray(template.experiments)?template.experiments:[],batches=Array.isArray(template.batches)?template.batches:[];
+      const allCandidates=Array.isArray(preview?.eligibleLegacyCompletions)?preview.eligibleLegacyCompletions:[];
+      const batchIds=new Set(batches.map(batch=>String(batch.batchId||'')));
+      const candidates=allCandidates.filter(candidate=>String(candidate.applicationId||'').trim()&&batchIds.has(String(candidate.batchId||'')));
+      const selected=new Set(selectedIds.map(String)),selectedCandidates=candidates.filter(candidate=>selected.has(String(candidate.applicationId||''))),selectedByBatch=new Map();
+      selectedCandidates.forEach(candidate=>{const id=String(candidate.batchId||'');selectedByBatch.set(id,(selectedByBatch.get(id)||0)+1)});
+      const count=value=>{const number=Number(value);return Number.isSafeInteger(number)&&number>0?number:0};
+      const enabled=value=>value===true||String(value??'').trim().toUpperCase()==='TRUE';
+      const rows=batches.map(batch=>{
+        const id=String(batch.batchId||''),raw=Object.prototype.hasOwnProperty.call(historicalBaselines,id)?Number(historicalBaselines[id]):Number(batch.historicalBaseline);
+        const historical=Number.isSafeInteger(raw)&&raw>=0?raw:count(batch.historicalBaseline),target=count(batch.target),selectedCount=selectedByBatch.get(id)||0,total=historical+selectedCount;
+        return {historical,target,selected:selectedCount,total,remaining:Math.max(0,target-total),overTarget:Math.max(0,total-target)};
+      });
+      const experimentsById=new Map(experiments.map(item=>[String(item.experimentId||''),item]));
+      const batchLabel=batch=>{const experiment=experimentsById.get(String(batch.experimentId||''));return experiment?.name&&batch.name==='原始'?experiment.name:(experiment?.name?experiment.name+' · ':'')+(batch.name||'未命名批次')};
+      const unassigned=Math.max(0,count(preview?.activeUnassignedReservations)-selectedCandidates.filter(item=>item.hasActiveReservation).length);
+      const currentSetting=String(template.settings?.currentBatchId||template.currentBatchId||'');
+      let currentIndex=currentSetting?batches.findIndex(batch=>String(batch.batchId)===currentSetting):-1;
+      if(currentIndex<0)currentIndex=batches.findIndex(batch=>batch.status==='running');
+      if(currentIndex<0)currentIndex=batches.findIndex(batch=>['ready','paused'].includes(batch.status));
+      const nextSetting=String(template.settings?.nextBatchId||template.nextBatchId||'');
+      let nextIndex=nextSetting?batches.findIndex(batch=>String(batch.batchId)===nextSetting):-1;
+      if(nextIndex<0||nextIndex===currentIndex)nextIndex=batches.findIndex((batch,index)=>index!==currentIndex&&batch.status==='ready');
+      const current=rows[currentIndex],next=rows[nextIndex],nextBatch=batches[nextIndex];
+      const capacity=(index,isEarly=false)=>{
+        if(index<0)return 0;
+        const batch=batches[index],row=rows[index],experiment=experimentsById.get(String(batch.experimentId||''));
+        if(!enabled(experiment?.toolsReady))return 0;
+        if(isEarly&&String(batch.earlyLimit??'').trim())return Math.min(row.remaining,Math.max(0,count(batch.earlyLimit)-row.selected));
+        return row.remaining;
+      };
+      const currentCapacity=capacity(currentIndex);
+      const canRecruitEarly=Boolean(nextBatch&&nextBatch.status==='ready'&&enabled(nextBatch.earlyRecruitment)&&enabled(experimentsById.get(String(nextBatch.experimentId||''))?.toolsReady));
+      const earlyCapacity=currentCapacity&&canRecruitEarly?capacity(nextIndex,true):0;
+      const willSwitch=Boolean(current&&current.remaining===0&&transitionMode==='automatic'&&nextBatch?.status==='ready'&&capacity(nextIndex)>0);
+      const balance=(willSwitch?capacity(nextIndex):currentCapacity+earlyCapacity)-unassigned;
+      const earlyLimit=String(nextBatch?.earlyLimit??'').trim();
+      const limitText=earlyLimit?'，提前名額上限 '+count(earlyLimit)+' 位':'';
+      const projectionText=[
+        currentIndex<0?'尚無執行中批次。':'目前批次 '+batchLabel(batches[currentIndex])+' 剩 '+currentCapacity+' 位。',
+        willSwitch?'啟用後將切換至 '+batchLabel(nextBatch)+'，還差 '+capacity(nextIndex)+' 位。':canRecruitEarly?'下一批 '+batchLabel(nextBatch)+' 可提前招募 '+earlyCapacity+' 位'+limitText+'。':'下一批目前不開放提前招募。',
+        '扣除 '+unassigned+' 筆未分派預約，預估可新收 '+Math.max(0,balance)+' 位。',
+        balance<0?'另有 '+(-balance)+' 筆預約待協調。':''
+      ].filter(Boolean).join(' ');
+      return {experiments,batches,rows,selectedCount:selectedCandidates.length,candidateCount:candidates.length,
+        currentIndex,nextIndex,trialText:projectionText};
+    }
+    function updateMigrationProjection(preview,root,selectedIds,historicalBaselines=preview.draftHistoricalBaselines||migrationBaselineDefaults(preview)){
+      const projection=migrationProjection(preview,selectedIds,historicalBaselines);
+      projection.rows.forEach((row,index)=>{
+        const historical=root.querySelector('[data-migration-historical="'+index+'"]'),selected=root.querySelector('[data-migration-current-selected="'+index+'"]'),total=root.querySelector('[data-migration-total="'+index+'"]'),summary=root.querySelector('[data-migration-history-summary="'+index+'"]');
+        if(historical)historical.textContent=String(row.historical);if(selected)selected.textContent=String(row.selected);if(total)total.textContent=String(row.total);
+        if(summary)summary.textContent='勾選 '+row.selected+' 位 · 累計 '+row.total+' / '+row.target+' 位';
+        const overage=root.querySelector('[data-migration-overage="'+index+'"]');if(overage){overage.hidden=!row.overTarget;overage.textContent=row.overTarget?'已超過目標 '+row.overTarget+' 位；歷史人數與本次勾選共 '+row.total+' 位，目標 '+row.target+' 位。':''}
+      });
+      const currentMarker=root.querySelector('[data-migration-current-index]'),currentIndex=Number(currentMarker?.dataset?.migrationCurrentIndex??currentMarker?.getAttribute?.('data-migration-current-index')),current=projection.rows[currentIndex];
+      const progress=root.querySelector('[data-current-progress]'),remaining=root.querySelector('[data-current-remaining]');
+      if(progress&&current)progress.textContent=current.total+' / '+current.target;if(remaining&&current)remaining.textContent=String(current.remaining);
+      const selectedCount=root.querySelector('[data-migration-selected-count]'),unselected=root.querySelector('[data-migration-unselected-count]'),excluded=root.querySelector('[data-migration-excluded-warning]');
+      if(selectedCount)selectedCount.textContent=String(projection.selectedCount);if(unselected)unselected.textContent=String(Math.max(0,projection.candidateCount-projection.selectedCount));
+      const review=root.querySelector('.series-migration-review');
+      if(review)review.hidden=projection.candidateCount===projection.selectedCount;
+      if(excluded)excluded.hidden=projection.candidateCount<=projection.selectedCount;
+      const overTargetCount=projection.rows.filter(row=>row.overTarget).length,overSummary=root.querySelector('[data-migration-over-target-summary]');
+      if(overSummary){overSummary.hidden=!overTargetCount;overSummary.textContent='有 '+overTargetCount+' 個批次已超過目標；超出人數仍會如實列入，請核對後再確認。'}
+      const currentOverage=root.querySelector('[data-current-overage]');
+      if(currentOverage){currentOverage.hidden=!current?.overTarget;currentOverage.textContent=current?.overTarget?'已超過目標 '+current.overTarget+' 位，計入人數仍完整列出。':''}
+      const confirmSummary=root.querySelector('[data-migration-confirm-summary]');
+      if(confirmSummary&&projection.candidateCount)confirmSummary.textContent='確認前會再次顯示已選 '+projection.selectedCount+' 位'+(projection.candidateCount>projection.selectedCount?'；未計入的 '+(projection.candidateCount-projection.selectedCount)+' 位不會帶入。':'。');
+      const trial=root.querySelector('[data-migration-trial]');
+      if(trial)trial.textContent=projection.trialText;
+      const nextBatch=projection.nextIndex>=0?projection.batches[projection.nextIndex]:null,nextFull=Boolean(nextBatch&&projection.rows[projection.nextIndex]?.remaining===0);
+      const transition=root.querySelector('[data-migration-transition-description]');
+      if(transition)transition.textContent=migrationTransitionCopy(preview.draftTransitionMode||'automatic',nextBatch,nextFull);
+    }
+    function v96OpenPage(page){
+      if(page==='dashboard'||page==='menu'||page==='swap'||page==='plan'||v96ManagementPages.some(item=>item.id===page))seriesManagementPage=page;
+      if(page==='experiments'&&!seriesPageSelections.experiments)seriesPageSelections.experiments=v96DefaultExperimentId('experiments',seriesWorkspaceData);
+      if(page==='refills'&&!seriesPageSelections.refills)seriesPageSelections.refills=v96DefaultExperimentId('refills',seriesWorkspaceData);
+    }
+    function v96ResetPage(page='menu'){seriesManagementPage=page}
+    const v96ManagementPages=[
+      {id:'experiments',title:'實驗與人數',description:'設定收案人數、先前完成的人數和準備狀態。',icon:'M9 4H5v17h14V4h-4M9 3h6v4H9zM9 12h6M9 16h4'},
+      {id:'refills',title:'補收管理',description:'更新既有補收目標，或建立新的補收批次。',icon:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 8v8M8 12h8'},
+      {id:'recruitment',title:'招募與切換',description:'指定下一批，再設定切換模式與表單收件。',icon:'M4 7h16l-4-4M20 17H4l4 4'},
+      {id:'permissions',title:'研究者權限',description:'選擇研究者填寫紀錄時使用的實驗範圍。',icon:'M5 20v-2a6 6 0 0 1 12 0v2M7 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M17 11l2 2 4-5'}
+    ];
+    function v96Experiments(data){return Array.isArray(data?.experiments)?data.experiments:[]}
+    function v96Batches(data){return Array.isArray(data?.batches)?data.batches:[]}
+    function v96IsRefill(batch){return /補收|refill/i.test(String(batch?.name||''))||/^series-refill-/i.test(String(batch?.batchId||''))}
+    function v96IsOriginal(batch){return !/^series-refill-/.test(String(batch?.batchId||''))&&(String(batch?.name||'').trim()==='原始'||/original/i.test(String(batch?.name||''))||/original/i.test(String(batch?.batchId||'')))}
+    function v96PrimaryBatch(experimentId,data){
+      const group=v96Batches(data).filter(batch=>String(batch.experimentId)===String(experimentId));
+      return group.find(v96IsOriginal)||group.find(batch=>!v96IsRefill(batch))||null;
+    }
+    function v96Refills(experimentId,data){
+      const primary=v96PrimaryBatch(experimentId,data);
+      return v96Batches(data).filter(batch=>String(batch.experimentId)===String(experimentId)&&batch!==primary&&!v96IsOriginal(batch));
+    }
+    function v96DefaultExperimentId(page,data){
+      const experiments=v96Experiments(data),current=v96Batches(data).find(batch=>String(batch.batchId)===String(data?.settings?.currentBatchId||''));
+      if(page==='refills'){
+        const available=v96Batches(data).filter(b=>!v96IsOriginal(b)&&b.status!=='completed');
+        const active=available.find(b=>b.batchId===data?.settings?.currentBatchId)||available.find(b=>b.batchId===data?.settings?.nextBatchId)||available[0];
+        if(active)return String(active.experimentId);
+      }
+      if(current&&experiments.some(item=>String(item.experimentId)===String(current.experimentId)))return String(current.experimentId);
+      return String(experiments[0]?.experimentId||'');
+    }
+    function v96SelectedExperimentId(page,data){
+      const selected=String(seriesPageSelections[page]||'');
+      return v96Experiments(data).some(item=>String(item.experimentId)===selected)?selected:v96DefaultExperimentId(page,data);
+    }
+    function v96ExperimentOptionList(page,data){
+      const selected=v96SelectedExperimentId(page,data);
+      return v96Experiments(data).map(item=>'<option value="'+esc(item.experimentId)+'" '+(String(item.experimentId)===selected?'selected':'')+'>'+esc(item.name)+'</option>').join('');
+    }
+    function v96ExperimentSelector(page,data){
+      return '<label class="series-settings-field">選擇實驗<select name="experimentId" data-series-selection="'+page+'" aria-label="選擇實驗">'+v96ExperimentOptionList(page,data)+'</select></label>';
+    }
+    function shortBatchName(batch){
+      const experiment=batch.experimentName||batch.metrics?.experimentName||'';
+      if(!experiment)return batch.name||'';
+      if(v96IsOriginal(batch))return experiment;
+      return batch.name==='第一次補收'?experiment+'補收':batchName(batch);
+    }
+    function v96ModeLabel(mode){
+      return ({manual:'手動切換',semi_automatic:'達標後提醒我確認',automatic:'達標後自動切換'})[mode]||'尚未設定';
+    }
+    function v96RecruitmentLabel(mode){
+      return ({manual:'手動控制收件',semi_automatic:'額滿停收，恢復前先確認',automatic:'額滿停收，有空缺自動恢復'})[mode]||'尚未設定';
+    }
+    function v96RenderDashboard(data){
+      const settings=data.settings||{},enrollment=data.enrollment||{},batches=v96Batches(data),experiments=v96Experiments(data);
+      const current=batches.find(batch=>String(batch.batchId)===String(settings.currentBatchId||''));
+      const progress=enrollment.currentProgress||current?.metrics||{};
+      const next=batches.find(batch=>String(batch.batchId)===String(settings.nextBatchId||''));
+      const expById=new Map(experiments.map(item=>[String(item.experimentId),item]));
+      const completed=Number(progress.completed??progress.totalCompleted)||0,target=Number(progress.target??current?.target)||0;
+      const percent=target?Math.max(0,Math.min(100,100*completed/target)):0;
+      const formLabel=({accepting:'開放收件',closed:'Ⅱ　表單暫停收件',unpublished:'尚未發布'})[data.formState]||'狀態待核對';
+      const currentStatus=current?(statusLabels[current.status]||esc(current.status)):'尚未設定';
+      const currentName=current?shortBatchName(current):enrollment.currentBatchName||'尚未設定執行批次';
+      const nextName=next?shortBatchName(next):'尚未指定';
+      const nextRemaining=Number(next?.metrics?.remainingCount)||0;
+      const candidates=batches.filter(batch=>['ready','paused'].includes(batch.status)
+        &&expById.get(String(batch.experimentId))?.toolsReady
+        &&Number(batch.metrics?.remainingCount)>0);
+      const earlyRemaining=Number(enrollment.earlyRemaining)||0;
+      const earlyStatus=!next||!settings.earlyRecruitmentEnabled||!next.earlyRecruitment?'不提前招募'
+        :String(next.earlyLimit??'').trim()==='0'?'提前名額上限為 0'
+          :next.status==='paused'?'提前招募暫停中'
+            :earlyRemaining>0?'允許提前招募 '+earlyRemaining+' 位':'提前名額已滿';
+      const nextDescription=next
+        ?'剩 '+nextRemaining+' 位 · '+(next.status==='ready'?v96ModeLabel(settings.transitionMode):'需手動恢復或重新指定')+' · '+earlyStatus
+        :'目前實驗達標後停收，等管理者指定下一個實驗。';
+      const switchAction='<button class="series-secondary" type="button" data-series-page="swap" '+(candidates.length?'':'disabled')+'>立即切換</button>';
+      const transition=data.candidateTransition
+        ?'<div class="alert series-transition">目前批次已達目標。候選批次：<strong>'+esc(data.candidateTransition.label||'')+'</strong>'+((settings.transitionMode==='semi_automatic')?'。半自動模式需由管理者明確切換。':'')+(data.candidateTransition.designated?'（已指定）':'（尚未指定）')+'</div>':'';
+      const syncAlert=data.syncPending?.pending
+        ?'<div class="alert error">系列資料已儲存，報名表同步待處理：'+esc(data.syncPending.reason||'')+' <button class="btn small" type="button" data-series-sync>重試報名表同步</button></div>':'';
+      const overCapacity=enrollment.overCapacityApplicationIds?.length
+        ?'<details class="series-advanced"><summary>待協調預約（'+enrollment.overCapacityApplicationIds.length+' 筆）</summary><ul>'+enrollment.overCapacityApplicationIds.map(id=>'<li>'+esc(id)+'</li>').join('')+'</ul><p class="help">請核對案件後再協調；系統不會自動取消預約。</p></details>':'';
+      const resumePrompt=!settings.manualIntakeHold&&settings.autoIntakeClosed&&Number(enrollment.availableCount)>0
+        ?'<div class="alert">目前已釋出 '+Number(enrollment.availableCount)+' 個名額；請由管理者確認恢復收件。 <button class="btn small primary" type="button" data-series-resume>確認恢復收件</button></div>':'';
+      const enrollmentAlert=enrollment.reason&&(!settings.manualIntakeHold||enrollment.overCommitted)
+        ?'<div class="alert '+(enrollment.overCommitted?'error':'')+'">'+esc(enrollment.reason)+(enrollment.overCommitted?'；超額 '+enrollment.overCommitted+' 位，已錄取與原預約保留。':'')+'</div>':'';
+      const readyExperiment=experiments.find(item=>item.experimentId===next?.experimentId)||experiments.find(item=>!item.toolsReady)||experiments[0];
+      const readinessControl=readyExperiment
+        ?'<section class="series-advanced" aria-label="實驗準備狀態"><div class="series-row"><strong>實驗準備狀態</strong><small>標記完成不會自動指定下一個實驗；可之後再安排。</small></div><form id="seriesDashboardReadyForm" data-experiment-id="'+esc(readyExperiment.experimentId)+'"><label class="series-field"><span>選擇實驗</span><select name="experimentId" data-series-dashboard-ready-selection>'+experiments.map(item=>'<option value="'+esc(item.experimentId)+'" '+(String(item.experimentId)===String(readyExperiment.experimentId)?'selected':'')+'>'+esc(item.name)+'（'+(item.toolsReady?'已完成準備':'準備中')+'）</option>').join('')+'</select></label><label class="series-check"><input type="checkbox" name="toolsReady" data-series-dashboard-ready '+(readyExperiment.toolsReady?'checked':'')+'><span>實驗已準備完成</span></label><p class="series-desc">如要取消下一個實驗的準備狀態，請先按「變更安排」取消指定。</p></form></section>'
+        :'';
+      return '<section class="series-overview series-admin-home series-timeline-root" id="series-timeline" aria-live="polite">'
+        +'<section class="series-stage"><div class="series-row"><span class="series-meta">系列實驗　／　管理者</span><span class="series-tag">'+esc(formLabel)+'</span></div>'
+        +'<div class="series-path"><div class="series-point current"><div class="series-row"><div><div class="series-label">目前實驗'+(current?.status==='running'?'':' · '+esc(currentStatus))+'</div><h2>'+esc(currentName)+'</h2></div>'+switchAction+'</div>'
+        +'<div class="series-count"><span>已完成 <strong>'+completed+'</strong> / '+target+' 位</span><span>還差 '+Math.max(0,target-completed)+' 位</span></div><div class="series-progress-track"><div class="series-progress-bar" style="width:'+percent+'%"></div></div></div>'
+        +'<div class="series-point future"><div class="series-row"><div><div class="series-label">下一個實驗</div><h2>'+esc(nextName)+'</h2></div><button class="series-main-button" type="button" data-series-page="plan">'+(next?'變更安排':'指定下一個')+'</button></div><div class="series-desc">'+esc(nextDescription)+'</div></div></div>'
+        +readinessControl
+        +'<div class="series-row series-dashboard-actions"><details class="series-numbers"><summary>收件與預約明細</summary><p>'+esc(settings.manualIntakeHold?'管理者人工暫停':data.formIntakeEnabled?'表單允許收件':'表單收件開關已關閉')+' · 未分派 '+Number(enrollment.reservedCount||0)+' 筆 · 剩餘容量 '+Number(enrollment.availableCount||0)+' 位</p><button type="button" data-series-reload>重新整理</button></details><button type="button" data-series-open-management>管理設定</button></div></section>'
+        +enrollmentAlert+resumePrompt+transition+syncAlert+overCapacity+'</section>';
+    }
+    function v96RenderManagementMenu(data){
+      const settings=data.settings||{},batches=v96Batches(data),experiments=v96Experiments(data);
+      const current=batches.find(batch=>String(batch.batchId)===String(settings.currentBatchId||''));
+      const currentExperiment=current&&experiments.find(item=>String(item.experimentId)===String(current.experimentId));
+      const preparing=experiments.filter(item=>!item.toolsReady).length;
+      const refillSummary=batches.filter(v96IsRefill).map(batch=>shortBatchName(batch)+' +'+Number(batch.target||0)+' 位');
+      const next=batches.find(batch=>String(batch.batchId)===String(settings.nextBatchId||''));
+      const summaries=[
+        (currentExperiment?.name?currentExperiment.name+' 執行中':'尚未設定目前實驗')+' · '+preparing+' 個實驗準備中',
+        refillSummary.length?refillSummary.join('、'):'目前沒有補收批次',
+        next?'下一個為 '+shortBatchName(next)+' · '+v96ModeLabel(settings.transitionMode):'未指定下一個實驗 · 達標停收',
+        settings.allowFlexibleResearcherChoice?'允許在儲存前改選施測實驗':'只使用目前實驗'
+      ];
+      const items=v96ManagementPages.map((page,index)=>'<button class="series-settings-item" type="button" data-series-page="'+page.id+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+page.icon+'"/></svg><span>'+page.title+'<small>'+esc(summaries[index])+'</small></span></button>').join('');
+      return '<section class="series-settings-root" id="series-settings-menu" aria-label="管理設定"><section class="series-settings-card" aria-live="polite">'
+        +'<button class="series-settings-link" type="button" data-series-dashboard>‹　系列總覽</button><small>系列實驗　／　管理者</small><h2>管理設定</h2>'
+        +items+'</section></section>';
+    }
+    function v96RenderBatchSettings(batch,settings,data){
+      const metric=batch.metrics||{},current=String(settings.currentBatchId)===String(batch.batchId);
+      const statusAction=batch.status==='running'
+        ?'<button class="btn small" type="button" data-series-status="paused" data-batch="'+esc(batch.batchId)+'">暫停</button>'
+        :batch.status==='preparing'
+          ?'<button class="btn small" type="button" data-series-status="ready" data-batch="'+esc(batch.batchId)+'">標記待執行</button>'
+          :batch.status==='paused'
+            ?'<button class="btn small" type="button" data-series-status="ready" data-batch="'+esc(batch.batchId)+'">恢復為待執行</button>'
+            :batch.status==='completed'?'':'<button class="btn small" type="button" data-series-status="completed" data-batch="'+esc(batch.batchId)+'">結束批次</button>';
+      const switchAction=['ready','paused'].includes(batch.status)&&metric.toolsReady&&Number(metric.remainingCount)>0
+        ?'<button class="btn small primary" type="button" data-series-switch="'+esc(batch.batchId)+'">切換至此批</button>':'';
+      return '<details class="series-advanced series-batch-control"><summary>'+esc(batchName(batch))+' · '+(statusLabels[batch.status]||esc(batch.status))+' · '+Number(metric.totalCompleted||0)+' / '+Number(batch.target||0)+' 位</summary>'
+        +'<article class="series-batch"><div class="series-batch-head"><div><strong>'+esc(batchName(batch))+'</strong><small>占位 '+Number(metric.occupiedCount||0)+' · 剩餘 '+Number(metric.remainingCount||0)+' · 歷史 '+Number(batch.historicalBaseline||0)+'</small></div><div class="series-batch-actions">'+statusAction+switchAction+'</div></div>'
+        +'<form class="series-batch-form" data-series-batch="'+esc(batch.batchId)+'"><div class="series-inline-fields"><label class="series-field"><span>批次目標</span><input name="target" type="number" min="1" max="100000" value="'+Number(batch.target||0)+'" data-original="'+Number(batch.target||0)+'" required></label><label class="series-field"><span>完成數依據</span><select name="countBasis"><option value="actual_completion" '+(batch.countBasis==='actual_completion'?'selected':'')+'>實際完成</option><option value="valid_sample" '+(batch.countBasis==='valid_sample'?'selected':'')+'>有效樣本</option></select></label><label class="series-check"><input name="earlyRecruitment" type="checkbox" '+(batch.earlyRecruitment?'checked':'')+'><span>允許此批提前招募</span></label><label class="series-field"><span>提前名額上限（留白=剩餘量）</span><input name="earlyLimit" type="number" min="0" value="'+esc(batch.earlyLimit||'')+'"></label></div>'
+        +'<details class="series-advanced"><summary>進階設定（歷史基準與編號策略）</summary><div class="series-inline-fields"><label class="series-field"><span>使用系統前已完成人數</span><input name="historicalBaseline" type="number" min="0" max="100000" value="'+Number(batch.historicalBaseline||0)+'" data-original="'+Number(batch.historicalBaseline||0)+'"></label><label class="series-field"><span>編號策略</span><select name="numberStrategy"><option value="manual_entry" '+(batch.numberStrategy==='manual_entry'?'selected':'')+'>手動輸入／保留文字</option><option value="automatic_sequence" '+(batch.numberStrategy==='automatic_sequence'?'selected':'')+'>指定起始值後遞增</option></select></label><label class="series-field"><span>起始編號</span><input name="numberStart" maxlength="100" value="'+esc(batch.numberStart||'')+'"></label></div><label class="series-field"><span>調整原因（變更歷史數必填）</span><input name="reason" maxlength="500" placeholder="記錄核對依據或更正原因"></label></details>'
+        +'<button class="btn small" type="submit">儲存批次設定</button></form></article></details>';
+    }
+    function v96RenderExperimentsPage(data){
+      const experimentId=v96SelectedExperimentId('experiments',data);
+      const experiment=v96Experiments(data).find(item=>String(item.experimentId)===experimentId);
+      const batch=v96PrimaryBatch(experimentId,data),batches=v96Batches(data).filter(item=>String(item.experimentId)===experimentId);
+      if(!experiment)return '<div class="empty">目前沒有可管理的實驗。</div>';
+      let researcherIds=[];try{researcherIds=JSON.parse(experiment.selectableResearcherIdsJson||'[]')}catch(ignore){}
+      const researcherChecks=(data.researchers||[]).map(member=>'<label class="series-check"><input type="checkbox" name="researcher" value="'+esc(member.researcherId)+'" '+(researcherIds.map(String).includes(String(member.researcherId))?'checked':'')+'><span>'+esc(member.name)+'</span></label>').join('');
+      const target=Number(batch?.target)||0,history=Number(batch?.historicalBaseline)||0,completed=Number(batch?.metrics?.totalCompleted)||0;
+      const platformCompleted=Number(batch?.metrics?.platformCompleted??Math.max(0,completed-history))||0;
+      const primary=batch?'<div class="series-settings-pair"><label class="series-settings-field"><span>原定收案人數（不含補收）</span><input name="target" type="number" min="1" max="100000" step="1" value="'+target+'" data-original="'+target+'" required></label>'
+        +'<label class="series-settings-field"><span>使用系統前已完成（位）</span><input name="historicalBaseline" type="number" min="0" max="100000" required step="1" value="'+history+'" data-original="'+history+'"></label></div>'
+        +'<label class="series-settings-field" data-reason-field hidden><span>更正原因（修改使用系統前的人數時必填）</span><input name="reason" maxlength="500" placeholder="記錄核對依據或更正原因"></label>'
+        :'<div class="series-note">目前實驗尚無原始批次；可先在補收管理建立批次。</div>';
+      const batchEditors=batches.map(item=>v96RenderBatchSettings(item,data.settings||{},data)).join('');
+      const notes=data.unclassifiedNotes||[];
+      const noteForms=notes.map(note=>'<form class="series-note-classify" data-series-note="'+esc(note.noteId)+'" data-series-version="'+Number(note.version||0)+'"><div><strong>'+esc(note.date||'未填日期')+'</strong><small>札記 '+esc(note.noteId)+(note.applicationId?' · 案件 '+esc(note.applicationId):'')+'</small></div><select aria-label="札記實驗" name="experimentId"><option value="">系列共用</option>'+v96Experiments(data).map(item=>'<option value="'+esc(item.experimentId)+'">'+esc(item.name)+'</option>').join('')+'</select><select aria-label="札記批次" name="batchId"><option value="">不指定批次</option>'+v96Batches(data).map(item=>'<option value="'+esc(item.batchId)+'" data-experiment="'+esc(item.experimentId)+'">'+esc(batchName(item))+'</option>').join('')+'</select><button class="btn small" type="submit">分類</button></form>').join('');
+      return '<div class="series-settings-fields">'+v96ExperimentSelector('experiments',data)
+        +'<form id="seriesExperimentPageForm" autocomplete="off" data-experiment-id="'+esc(experiment.experimentId)+'" data-batch-id="'+esc(batch?.batchId||'')+'">'
+        +'<div class="series-settings-pair"><label class="series-check"><input type="checkbox" name="toolsReady" '+(experiment.toolsReady?'checked':'')+'><span>實驗已準備完成</span></label></div>'
+        +primary+'<small>此人數代表系統開始記錄前已完成的參與者；調整時需填寫原因。</small>'
+        +'<div class="series-note" data-series-experiment-trial data-platform-completed="'+platformCompleted+'">原定目標還差 '+Math.max(0,target-history-platformCompleted)+' 位。</div>'
+        +'<details class="series-advanced"><summary>進階設定（排序與研究者授權範圍）</summary><div class="series-advanced-fields"><label class="series-settings-field"><span>同順位時的顯示順序（不會改變下一個實驗）</span><input name="priority" type="number" min="1" value="'+(Number(experiment.priority)||1)+'" required></label><fieldset class="series-researchers"><legend>哪些研究者可以選這個實驗</legend><p class="help">留白代表任何本研究已授權且啟用的研究者可選。</p>'+(researcherChecks||'<span class="help">目前沒有可執行研究的成員。</span>')+'</fieldset></div></details>'
+        +'<div class="series-page-form-actions"><button type="button" data-series-cancel>取消</button><button class="btn primary" type="submit">儲存設定</button></div></form>'
+        +'<details class="series-advanced"><summary>各階段收案設定（'+batches.length+' 批）</summary><div class="series-batches">'+(batchEditors||'<div class="empty">目前沒有其他批次控制項。</div>')+'</div></details>'
+        +(notes.length?'<details class="series-advanced"><summary>尚未指定實驗的舊札記（'+notes.length+' 則）</summary><p class="help">未分類舊札記先列出日期與識別碼，不會自動猜測實驗或批次。</p><div class="series-note-list">'+(noteForms||'<div class="empty">目前沒有待分類札記。</div>')+'</div></details>':'')+'</div>';
+    }
+    function v96RenderRefillsPage(data){
+      const experimentId=v96SelectedExperimentId('refills',data),experiment=v96Experiments(data).find(item=>String(item.experimentId)===experimentId);
+      if(!experiment)return '<div class="empty">目前沒有可管理補收的實驗。</div>';
+      const primary=v96PrimaryBatch(experimentId,data),refills=v96Refills(experimentId,data);
+      let selectedId=String(seriesPageSelections.refillBatch||'');
+      if(!selectedId||selectedId==='auto')selectedId=String(refills.find(item=>item.status!=='completed')?.batchId||'new');
+      if(selectedId!=='new'&&!refills.some(item=>String(item.batchId)===selectedId))selectedId='new';
+      const selected=selectedId==='new'?null:refills.find(item=>String(item.batchId)===selectedId);
+      const group=v96Batches(data).filter(item=>String(item.experimentId)===experimentId);
+      const currentTarget=group.reduce((sum,item)=>sum+Number(item.target||0),0);
+      const replacedTarget=selected?currentTarget-Number(selected.target||0):currentTarget;
+      const batchOptions='<option value="new" '+(!selected?'selected':'')+'>建立補收批次</option>'+refills.map(item=>'<option value="'+esc(item.batchId)+'" '+(selected&&String(item.batchId)===String(selected.batchId)?'selected':'')+'>'+esc(item.name)+' · '+Number(item.target||0)+' 位</option>').join('');
+      const summary=primary?'<small>原定目標 '+Number(primary.target)+' 位 · 已完成 '+Number(primary.metrics?.totalCompleted??primary.historicalBaseline??0)+' 位</small>':'';
+      const updateForm=selected
+        ?'<form id="seriesRefillUpdateForm" data-batch-id="'+esc(selected.batchId)+'" data-experiment-id="'+esc(experimentId)+'"><label class="series-settings-field"><span>本次補收目標（更新既有補收）</span><input name="target" type="number" min="1" max="100000" step="1" value="'+Number(selected.target||0)+'" required></label><div class="series-note" data-series-refill-calculation data-base="'+replacedTarget+'">合計目標 '+currentTarget+' 位。</div><details class="series-advanced"><summary>進階補收設定</summary><div class="series-advanced-fields"><label class="series-settings-field"><span>完成數依據</span><select name="countBasis"><option value="actual_completion" '+(selected.countBasis==='actual_completion'?'selected':'')+'>實際完成</option><option value="valid_sample" '+(selected.countBasis==='valid_sample'?'selected':'')+'>有效樣本</option></select></label><label class="series-check"><input name="earlyRecruitment" type="checkbox" '+(selected.earlyRecruitment?'checked':'')+'><span>允許此批提前招募</span></label><label class="series-settings-field"><span>提前名額上限（留白=剩餘量）</span><input name="earlyLimit" type="number" min="0" value="'+esc(selected.earlyLimit||'')+'"></label><label class="series-settings-field"><span>編號策略</span><select name="numberStrategy"><option value="manual_entry" '+(selected.numberStrategy==='manual_entry'?'selected':'')+'>手動輸入／保留文字</option><option value="automatic_sequence" '+(selected.numberStrategy==='automatic_sequence'?'selected':'')+'>指定起始值後遞增</option></select></label><label class="series-settings-field"><span>起始編號</span><input name="numberStart" maxlength="100" value="'+esc(selected.numberStart||'')+'"></label></div></details><div class="series-page-form-actions"><button type="button" data-series-cancel>取消</button><button class="btn primary" type="submit">更新補收目標</button></div></form>'
+        :'<form data-series-refill="'+esc(experimentId)+'" data-series-request="'+esc(seriesRequestId('refill:'+experimentId))+'"><label class="series-settings-field"><span>補收批次名稱</span><input name="name" maxlength="80" required placeholder="例如：第二次補收"></label><label class="series-settings-field"><span>新增補收人數（位）</span><input name="target" type="number" min="1" max="100000" step="1" required></label><div class="series-note" data-series-refill-calculation data-base="'+currentTarget+'">合計目標 '+currentTarget+' 位。</div><details class="series-advanced"><summary>進階補收設定</summary><div class="series-advanced-fields"><label class="series-check"><input name="toolsReady" type="checkbox" '+(experiment.toolsReady?'checked':'')+' '+(experiment.toolsReady?'':'disabled')+'><span>工具已就緒</span></label><label class="series-check"><input name="earlyRecruitment" type="checkbox" '+(experiment.toolsReady?'':'disabled')+'><span>允許此批提前招募</span></label><label class="series-settings-field"><span>提前名額上限（留白=剩餘量）</span><input name="earlyLimit" type="number" min="0"></label><label class="series-settings-field"><span>編號策略</span><select name="numberStrategy"><option value="manual_entry">手動輸入／保留文字編號</option><option value="automatic_sequence">指定起始值後遞增</option></select></label><label class="series-settings-field"><span>起始編號（選填）</span><input name="numberStart" maxlength="100" placeholder="例如 001"></label></div></details><div class="series-page-form-actions"><button type="button" data-series-cancel>取消</button><button class="btn primary" type="submit">建立補收批次</button></div></form>';
+      const editors=refills.map(item=>v96RenderBatchSettings(item,data.settings||{},data)).join('');
+      return '<div class="series-settings-fields">'+v96ExperimentSelector('refills',data)+summary
+        +(refills.length?'<details class="series-advanced" '+(refills.length>1?'open':'')+'><summary>'+(selected?esc(selected.name)+' · 切換或建立補收批次':'新增補收 · 改選既有補收')+'</summary><label class="series-settings-field">補收批次<select name="refillBatch" data-series-refill-mode>'+batchOptions+'</select></label></details>':'')
+        +'<div class="series-settings-panel">'+updateForm+'</div>'
+        +(refills.length?'<details class="series-advanced"><summary>補收各階段收案設定（'+refills.length+' 批）</summary><div class="series-batches">'+editors+'</div></details>':'')
+        +'</div>';
+    }
+    function v96RenderRecruitmentPage(data){
+      const settings=data.settings||{},batches=v96Batches(data),experiments=v96Experiments(data);
+      const experimentById=new Map(experiments.map(item=>[String(item.experimentId),item]));
+      const current=batches.find(batch=>String(batch.batchId)===String(settings.currentBatchId||''));
+      const candidates=batches.filter(batch=>['ready','paused'].includes(batch.status)
+        &&String(batch.batchId)!==String(settings.currentBatchId||'')
+        &&experimentById.get(String(batch.experimentId))?.toolsReady
+        &&Number(batch.metrics?.remainingCount)>0);
+      const next=candidates.find(batch=>String(batch.batchId)===String(settings.nextBatchId||''));
+      const options='<option value="">暫不指定，達標後停收</option>'+candidates.map(batch=>'<option value="'+esc(batch.batchId)+'" '+(next&&String(next.batchId)===String(batch.batchId)?'selected':'')+'>'+esc(batchName(batch))+'　'+(batch.status==='paused'?'暫停，僅手動恢復':'剩 '+Number(batch.metrics?.remainingCount||0)+' 位')+'</option>').join('');
+      const invalidNext=settings.nextBatchId&&!next;
+      const earlyAllowed=Boolean(next&&next.status==='ready'&&String(next.earlyLimit??'').trim()!=='0');
+      const transitionOptions=(data.modeOptions||['manual','semi_automatic','automatic']).map(mode=>'<option value="'+esc(mode)+'" '+(settings.transitionMode===mode?'selected':'')+'>'+v96ModeLabel(mode)+'</option>').join('');
+      const recruitmentOptions=(data.modeOptions||['manual','semi_automatic','automatic']).map(mode=>'<option value="'+esc(mode)+'" '+(settings.recruitmentMode===mode?'selected':'')+'>'+v96RecruitmentLabel(mode)+'</option>').join('');
+      const holdForm=seriesManagementPage==='plan'?'':'<details class="series-advanced"><summary>進階收件設定（人工暫停）</summary><form id="seriesIntakeHoldForm"><label class="series-check"><input type="checkbox" name="manualIntakeHold" '+(settings.manualIntakeHold?'checked':'')+'><span>人工暫停系列收件</span></label><label class="series-settings-field"><span>暫停原因（暫停時必填）</span><input name="intakeHoldReason" maxlength="500" value="'+esc(settings.intakeHoldReason||'')+'" '+(settings.manualIntakeHold?'required':'')+'></label><p class="help">此動作會明確更新表單收件；主設定儲存不會暫停或恢復收件。</p><button class="btn" type="submit">儲存人工暫停狀態</button></form></details>';
+      return '<div class="series-settings-fields">'
+        +(invalidNext?'<div class="alert">目前指定的下一批已不符合待執行條件，請重新安排。</div>':'')
+        +'<form id="seriesSettingsForm"><div class="series-settings-fields">'
+        +'<label class="series-settings-field">達標後要接哪個實驗？<select name="nextBatchId">'+options+'</select></label>'
+        +'<div class="series-settings-fields" data-series-transition-fields '+(next?'':'hidden')+'><label class="series-settings-field">切換方式<select name="transitionMode">'+transitionOptions+'</select></label><label class="series-check"><input type="checkbox" name="nextBatchEarlyRecruitment" '+(earlyAllowed&&next.earlyRecruitment&&settings.earlyRecruitmentEnabled?'checked':'')+' '+(earlyAllowed?'':'disabled')+'><span>允許提前招募下一個實驗</span></label><small class="series-settings-hint">'+(next?(String(next.earlyLimit??'').trim()==='0'?'提前名額上限為 0，請先到補收管理調整。':next.status==='paused'?'暫停中的批次，必須手動恢復後才會收件。':''):'達標後停收，系統不會自行改選其他實驗。')+'</small></div>'
+        +'<label class="series-settings-field" '+(seriesManagementPage==='plan'?'hidden':'')+'>表單收件方式<select name="recruitmentMode">'+recruitmentOptions+'</select><small>管理者手動暫停時，儲存設定不會重開表單。</small></label>'
+        +'<small>若已達標，自動切換會在儲存後生效。</small>'
+        +'<div class="series-page-form-actions"><button type="button" data-series-cancel>取消</button><button class="btn primary" type="submit">儲存安排</button></div></div></form>'+holdForm+'</div>';
+    }
+    function v96RenderPermissionsPage(data){
+      const enabled=Boolean(data.settings?.allowFlexibleResearcherChoice);
+      return '<div class="series-settings-fields"><label class="series-settings-field">研究者填寫紀錄時<select name="allowFlexibleResearcherChoice" form="seriesPermissionForm"><option value="false" '+(enabled?'':'selected')+'>只使用目前實驗</option><option value="true" '+(enabled?'selected':'')+'>允許在儲存前改選施測實驗</option></select></label>'
+        +'<div class="series-note" data-series-permission-summary>'+(enabled?'可改選已授權、開放提前招募且仍有名額的指定下一批。':'研究者填寫紀錄時使用目前實驗，不能自行改選。')+'</div>'
+        +'<p class="help">管理者指定的下一個實驗與執行順序不會因研究者權限而改變。</p>'
+        +'<form id="seriesPermissionForm"><div class="series-page-form-actions"><button type="button" data-series-cancel>取消</button><button class="btn primary" type="submit">儲存設定</button></div></form></div>';
+    }
+    function renderEnabled(data){
+      if(seriesManagementPage==='dashboard')return v96RenderDashboard(data);
+      if(['swap','plan'].includes(seriesManagementPage)){
+        const batches=v96Batches(data),current=batches.find(b=>b.batchId===data.settings.currentBatchId);
+        const options=batches.filter(b=>['ready','paused'].includes(b.status)&&b.metrics?.remainingCount>0&&v96Experiments(data).some(e=>e.experimentId===b.experimentId&&e.toolsReady))
+          .map(b=>'<option value="'+esc(b.batchId)+'">'+esc(batchName(b))+'　剩 '+Number(b.metrics.remainingCount)+' 位</option>').join('');
+        const swap=seriesManagementPage==='swap';
+        const picker='<form class="series-settings-fields" id="seriesSwapForm"><label class="series-settings-field">現在要執行哪個實驗？<select name="choice" required><option value="">請選擇實驗</option>'+options+'</select></label><small>切換後保留「'+esc(current?shortBatchName(current):'原批次')+'」的 '+Number(current?.metrics?.totalCompleted||0)+' 位完成紀錄與原有預約。請在下一步核對名額並填寫原因。</small><div class="series-page-form-actions"><button type="button" data-series-dashboard>取消</button><button class="primary" type="submit" disabled>確認切換</button></div></form>';
+        return '<section id="series-settings-subpage" aria-live="polite"><small>目前實驗　／　'+esc(current?shortBatchName(current):'尚未指定')+'</small><h2>'+(swap?'立即切換實驗':'安排下一個實驗')+'</h2>'+(swap?picker:v96RenderRecruitmentPage(data))+'</section>';
+      }
+      if(seriesManagementPage==='menu')return v96RenderManagementMenu(data);
+      const page=v96ManagementPages.find(item=>item.id===seriesManagementPage);
+      if(!page){seriesManagementPage='dashboard';return v96RenderDashboard(data)}
+      const body=page.id==='experiments'?v96RenderExperimentsPage(data)
+        :page.id==='refills'?v96RenderRefillsPage(data)
+          :page.id==='recruitment'?v96RenderRecruitmentPage(data):v96RenderPermissionsPage(data);
+      return '<section class="series-settings-subpage" id="series-settings-subpage" aria-live="polite"><button class="series-settings-link" type="button" data-series-management-menu>‹　管理設定</button><h2>'+page.title+'</h2>'+body+'</section>';
+    }
+    function v96Context(){
+      if(seriesWorkspaceData?.studyId&&String(seriesWorkspaceData.studyId)!==String(activeStudyId))throw new Error('研究已切換，請重新整理系列資料。');
+      if(!sessionToken||!activeStudyId||!seriesWorkspaceData)throw new Error('系列資料尚未載入，請重新整理後再操作。');
+      return {token:sessionToken,studyId:String(activeStudyId),epoch:studyEpoch,data:seriesWorkspaceData,revision:Number(seriesWorkspaceData.revision)};
+    }
+    function v96ContextCurrent(context){
+      return Boolean(context&&context.token===sessionToken&&context.studyId===String(activeStudyId)&&context.epoch===studyEpoch&&context.data===seriesWorkspaceData);
+    }
+    function v96AssertContext(context){
+      if(!context||context.token!==sessionToken||context.studyId!==String(activeStudyId)||context.epoch!==studyEpoch)
+        throw new Error('目前研究已切換，為避免寫入錯誤研究，請重新載入後再操作。');
+      if(context.data!==seriesWorkspaceData)throw new Error('系列資料已更新，請重新核對後再儲存。');
+    }
+    async function v96AdvanceRevision(context,result){
+      if(context.studyId!==String(activeStudyId)||context.epoch!==studyEpoch||context.token!==sessionToken)
+        throw new Error('目前研究已切換，為避免寫入錯誤研究，請重新載入後再操作。');
+      const revision=Number(result?.revision);
+      if(Number.isSafeInteger(revision)&&revision>=0){v96AssertContext(context);context.revision=revision;return}
+      const fresh=await loadSeriesWorkspace();
+      if(context.studyId!==String(activeStudyId)||context.epoch!==studyEpoch||context.token!==sessionToken)
+        throw new Error('研究已切換，停止後續系列寫入。');
+      const latest=Number(fresh?.revision);
+      if(!fresh||!Number.isSafeInteger(latest)||latest<0)throw new Error('無法取得最新系列版本，已停止後續寫入。');
+      context.data=fresh;context.revision=latest;
+    }
+    async function v96RefreshAfterWrite(context,result,successText){
+      if(context.studyId!==String(activeStudyId)||context.epoch!==studyEpoch||context.token!==sessionToken)return;
+      seriesManagementPage=['dashboard','plan','swap'].includes(seriesManagementPage)?'dashboard':'menu';const fresh=await loadSeriesWorkspace();
+      if(context.studyId!==String(activeStudyId)||context.epoch!==studyEpoch||context.token!==sessionToken)return;
+      if(!fresh){flash(successText+'；資料已儲存，但重新整理失敗，請重新載入確認。');return}
+      if(typeof load==='function')await load();
+      if(context.studyId!==String(activeStudyId)||context.epoch!==studyEpoch||context.token!==sessionToken)return;
+      const syncPending=result?.formSyncStatus&&result.formSyncStatus!=='synced'||fresh.syncPending?.pending;
+      flash(successText+(syncPending?'；設定已儲存，但報名表同步仍待處理。':''));
+    }
+    function v96BindManagement(){
+      if(!v96TimelineResizeBound&&typeof window!=='undefined'&&typeof window.addEventListener==='function'){
+        window.addEventListener('resize',()=>{if(typeof requestAnimationFrame==='function')requestAnimationFrame(v96SyncTimelineLine)},{passive:true});
+        v96TimelineResizeBound=true;
+      }
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(v96SyncTimelineLine);
+      document.querySelectorAll('[data-series-open-management]').forEach(button=>button.addEventListener('click',()=>{v96OpenPage('menu');draw()}));
+      document.querySelectorAll('[data-series-dashboard]').forEach(button=>button.addEventListener('click',()=>{v96OpenPage('dashboard');draw()}));
+      document.querySelectorAll('[data-series-management-menu],[data-series-cancel]').forEach(button=>button.addEventListener('click',()=>{v96OpenPage(seriesManagementPage==='plan'?'dashboard':'menu');draw()}));
+      document.querySelectorAll('[data-series-page]').forEach(button=>button.addEventListener('click',()=>{v96OpenPage(button.dataset.seriesPage);draw()}));
+      document.querySelectorAll('[data-series-selection]').forEach(select=>select.addEventListener('change',()=>{
+        const page=select.dataset.seriesSelection;seriesPageSelections[page]=String(select.value||'');
+        if(page==='refills')seriesPageSelections.refillBatch='auto';
+        draw();
+      }));
+      const dashboardReadyForm=$('#content').querySelector('#seriesDashboardReadyForm');
+      if(dashboardReadyForm){
+        const readySelection=dashboardReadyForm.querySelector('[data-series-dashboard-ready-selection]');
+        const readyCheckbox=dashboardReadyForm.querySelector('[data-series-dashboard-ready]');
+        readySelection?.addEventListener('change',()=>{
+          const selected=v96Experiments(seriesWorkspaceData).find(item=>String(item.experimentId)===String(readySelection.value));
+          if(!selected)return;
+          dashboardReadyForm.dataset.experimentId=String(selected.experimentId);
+          readyCheckbox.checked=Boolean(selected.toolsReady);
+        });
+        readyCheckbox?.addEventListener('change',async event=>{
+          const checkbox=event.currentTarget;
+          let context;try{context=v96Context()}catch(error){checkbox.checked=!checkbox.checked;showError(error);return}
+          const experiment=v96Experiments(context.data).find(item=>String(item.experimentId)===String(readySelection?.value||dashboardReadyForm.dataset.experimentId));
+          if(!experiment){checkbox.checked=false;showError(new Error('找不到所選實驗，請重新整理系列資料。'));return}
+          const nextReady=Boolean(checkbox.checked),wasReady=Boolean(experiment.toolsReady),experimentId=String(experiment.experimentId);
+          if(nextReady===wasReady)return;
+          if(!nextReady&&v96Batches(context.data).some(batch=>String(batch.experimentId)===experimentId&&(batch.status==='running'||String(batch.batchId)===String(context.data.settings?.nextBatchId||'')))){
+            checkbox.checked=wasReady;showError(new Error('請先切換目前實驗或取消下一批指定，再將實驗標記為尚未準備完成。'));return;
+          }
+          const priorSelectionDisabled=Boolean(readySelection?.disabled);checkbox.disabled=true;if(readySelection)readySelection.disabled=true;
+          let saved=false;
+          try{
+            const confirmed=await confirmAction(nextReady?'確認實驗已準備完成':'確認取消實驗準備完成',
+              nextReady?'「'+experiment.name+'」已完成準備。這只會儲存準備狀態，不會自動指定為下一個實驗；可之後再安排。':'將「'+experiment.name+'」標記為尚未準備完成。此操作不會安排其他實驗。',
+              nextReady?'確認標記完成':'確認取消');
+            if(!confirmed){checkbox.checked=wasReady;return}
+            v96AssertContext(context);
+            const result=await api('saveSeriesExperiment',context.token,experimentId,{toolsReady:nextReady},context.revision);
+            saved=true;await v96AdvanceRevision(context,result);
+            await v96RefreshAfterWrite(context,result,nextReady?'實驗已標記為準備完成。':'實驗準備狀態已取消。');
+          }catch(error){if(!saved)checkbox.checked=wasReady;showError(error)}
+          finally{checkbox.disabled=false;if(readySelection)readySelection.disabled=priorSelectionDisabled}
+        });
+      }
+      document.querySelectorAll('[data-series-refill-mode]').forEach(select=>select.addEventListener('change',()=>{seriesPageSelections.refillBatch=String(select.value||'new');draw()}));
+      document.querySelectorAll('[data-series-reload]').forEach(button=>button.addEventListener('click',()=>{seriesMigrationPreview=null;loadSeriesWorkspace()}));
+      document.querySelectorAll('[name="nextBatchId"]').forEach(select=>select.addEventListener('change',()=>{
+        const fields=$('#content').querySelector('[data-series-transition-fields]');if(fields)fields.hidden=!select.value;
+        const checkbox=fields?.querySelector('[name="nextBatchEarlyRecruitment"]'),batch=v96Batches(seriesWorkspaceData).find(item=>String(item.batchId)===String(select.value));
+        const hint=fields?.querySelector('small');
+        if(hint)hint.textContent=batch?.status==='paused'?'暫停中的批次，必須手動恢復後才會收件。':String(batch?.earlyLimit??'').trim()==='0'?'提前名額上限為 0，請先調整。':'';
+        if(checkbox){const allowed=Boolean(batch&&batch.status==='ready'&&String(batch.earlyLimit??'').trim()!=='0');checkbox.disabled=!allowed;checkbox.checked=false}
+      }));
+      const experimentForm=$('#content').querySelector('#seriesExperimentPageForm');
+      if(experimentForm)experimentForm.addEventListener('submit',async event=>{
+        event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type="submit"]'),formData=new FormData(form);
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const target=formData.get('target'),history=formData.get('historicalBaseline'),reason=String(formData.get('reason')||'').trim();
+        const baselineChanged=history!==null&&String(history)!==String(form.elements.historicalBaseline?.dataset.original||'');
+        if(history!==null&&!String(history).trim()){showError(new Error('請填寫使用系統前已完成的人數，若無請填 0。'));return}
+        if(target!==null&&Number(history)>Number(target)){showError(new Error('歷史人數不能高於原始目標。'));return}
+        if(baselineChanged&&!reason){showError(new Error('調整使用系統前已完成的人數時，請填寫核對原因。'));return}
+        const batchPatch={};
+        if(target!==null&&String(target)!==String(form.elements.target.dataset.original))batchPatch.target=Number(target);
+        if(baselineChanged)batchPatch.historicalBaseline=Number(history);
+        if(baselineChanged)batchPatch.reason=reason;
+        const experimentPatch={priority:Number(formData.get('priority')),toolsReady:formData.has('toolsReady'),selectableResearcherIds:formData.getAll('researcher').map(String)};
+        if(!experimentPatch.toolsReady&&v96Batches(context.data).some(b=>String(b.experimentId)===String(form.dataset.experimentId)&&(b.status==='running'||b.batchId===context.data.settings?.nextBatchId))){
+          showError(new Error('請先切換目前實驗或取消下一批指定，再將工具改為準備中。'));return;
+        }
+        const batchChanged=Object.keys(batchPatch).length>0;
+        const experimentChanged=experimentPatch.toolsReady!==Boolean(v96Experiments(context.data).find(item=>String(item.experimentId)===String(form.dataset.experimentId))?.toolsReady)
+          ||experimentPatch.priority!==Number(v96Experiments(context.data).find(item=>String(item.experimentId)===String(form.dataset.experimentId))?.priority)
+          ||JSON.stringify(experimentPatch.selectableResearcherIds)!==String(v96Experiments(context.data).find(item=>String(item.experimentId)===String(form.dataset.experimentId))?.selectableResearcherIdsJson||'[]');
+        if(!batchChanged&&!experimentChanged){flash('設定沒有變更。');return}
+        const selectedExperiment=v96Experiments(context.data).find(item=>String(item.experimentId)===String(form.dataset.experimentId));
+        const readinessChanged=Boolean(selectedExperiment)&&experimentPatch.toolsReady!==Boolean(selectedExperiment.toolsReady);
+        if(readinessChanged){
+          const confirmed=await confirmAction(experimentPatch.toolsReady?'確認實驗已準備完成':'確認取消實驗準備完成',
+            experimentPatch.toolsReady?'將「'+selectedExperiment.name+'」標記為已準備完成；此頁其他有變更的實驗或人數設定也會一併儲存。標記完成不會自動指定為下一個實驗，可之後再安排。':'將「'+selectedExperiment.name+'」標記為尚未準備完成；此頁其他有變更的實驗或人數設定也會一併儲存。',
+            experimentPatch.toolsReady?'確認儲存':'確認取消並儲存');
+          if(!confirmed)return;
+          try{v96AssertContext(context)}catch(error){showError(error);return}
+        }
+        button.disabled=true;let savedBatch=false,savedExperiment=false,lastResult=null;
+        try{
+          v96AssertContext(context);
+          if(batchChanged){
+            lastResult=await api('saveSeriesBatch',context.token,form.dataset.batchId,batchPatch,context.revision);
+            savedBatch=true;await v96AdvanceRevision(context,lastResult);
+          }
+          if(experimentChanged){
+            v96AssertContext(context);
+            lastResult=await api('saveSeriesExperiment',context.token,form.dataset.experimentId,experimentPatch,context.revision);
+            savedExperiment=true;
+            await v96AdvanceRevision(context,lastResult);
+          }
+          await v96RefreshAfterWrite(context,lastResult,'實驗與人數設定已儲存。');
+        }catch(error){
+          button.disabled=false;
+          if(savedBatch){
+            let message=savedExperiment?'人數與實驗設定已送出，但研究資料在確認回應時已切換。請回到原研究確認結果。':'人數設定已儲存；工具或研究者授權未完成儲存。';
+            if(context.studyId===String(activeStudyId)&&context.epoch===studyEpoch&&context.token===sessionToken){
+              seriesManagementPage=['dashboard','plan','swap'].includes(seriesManagementPage)?'dashboard':'menu';const fresh=await loadSeriesWorkspace();
+              if(fresh?.syncPending?.pending)message+=' 報名表同步仍待處理。';
+              if(typeof load==='function')await load();
+            }
+            showError(new Error(message+(error?.message?' '+error.message:'')));
+          }
+          else showError(error);
+        }
+      });
+      const refillUpdateForm=$('#content').querySelector('#seriesRefillUpdateForm');
+      if(refillUpdateForm)refillUpdateForm.addEventListener('submit',async event=>{
+        event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type="submit"]'),data=new FormData(form);
+        const batch=v96Batches(seriesWorkspaceData).find(item=>String(item.batchId)===String(form.dataset.batchId));
+        if(!batch||!v96Refills(form.dataset.experimentId,seriesWorkspaceData).some(item=>String(item.batchId)===String(form.dataset.batchId))){showError(new Error('更新目標不屬於目前實驗的補收批次；原始批次不會由此頁修改。'));return}
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const patch={target:Number(data.get('target')),countBasis:String(data.get('countBasis')||batch.countBasis),earlyRecruitment:data.has('earlyRecruitment'),earlyLimit:String(data.get('earlyLimit')||'').trim(),numberStrategy:String(data.get('numberStrategy')||batch.numberStrategy),numberStart:String(data.get('numberStart')||'').trim()};
+        const oldTotal=v96Batches(context.data).filter(item=>String(item.experimentId)===String(batch.experimentId)).reduce((sum,item)=>sum+Number(item.target||0),0);
+        const nextTotal=oldTotal-Number(batch.target||0)+patch.target;
+        button.disabled=true;
+        try{v96AssertContext(context);const result=await api('saveSeriesBatch',context.token,batch.batchId,patch,context.revision);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,'補收目標已更新，合計目標 '+nextTotal+' 位。')}
+        catch(error){button.disabled=false;showError(error)}
+      });
+      const intakeHoldForm=$('#content').querySelector('#seriesIntakeHoldForm');
+      if(intakeHoldForm){
+        const hold=intakeHoldForm.elements.manualIntakeHold,reason=intakeHoldForm.elements.intakeHoldReason;
+        hold?.addEventListener('change',()=>{if(reason)reason.required=Boolean(hold.checked)});
+        intakeHoldForm.addEventListener('submit',async event=>{
+          event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type="submit"]'),data=new FormData(form);
+          const patch={manualIntakeHold:data.has('manualIntakeHold'),intakeHoldReason:String(data.get('intakeHoldReason')||'').trim()};
+          if(patch.manualIntakeHold&&!patch.intakeHoldReason){showError(new Error('人工暫停收件時請填寫原因。'));return}
+          let context;try{context=v96Context()}catch(error){showError(error);return}
+          if(context.data.settings?.manualIntakeHold&&!patch.manualIntakeHold&&
+              !await confirmAction('解除人工暫停','若有可用名額與時段，報名表可能立即恢復收件。','確認解除'))return;
+          button.disabled=true;
+          try{v96AssertContext(context);const result=await api('saveSeriesSettings',context.token,patch,context.revision);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,patch.manualIntakeHold?'已啟用人工暫停收件。':'已解除人工暫停；表單收件已依管理者確認同步。')}
+          catch(error){button.disabled=false;showError(error)}
+        });
+      }
+      $('#seriesSettingsForm')?.addEventListener('submit',async event=>{
+        event.preventDefault();const form=event.currentTarget,data=new FormData(form),button=form.querySelector('[type="submit"]');
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const nextBatchId=String(data.get('nextBatchId')||'');
+        const patch={recruitmentMode:String(data.get('recruitmentMode')),nextBatchId,
+          nextBatchEarlyRecruitment:Boolean(nextBatchId&&data.has('nextBatchEarlyRecruitment')),
+          earlyRecruitmentEnabled:Boolean(nextBatchId&&data.has('nextBatchEarlyRecruitment'))};
+        if(nextBatchId)patch.transitionMode=String(data.get('transitionMode'));
+        const settings=context.data.settings||{};
+        const chosen=v96Batches(context.data).find(b=>b.batchId===nextBatchId);
+        if(nextBatchId&&nextBatchId===settings.nextBatchId&&chosen&&(chosen.status==='paused'||String(chosen.earlyLimit??'').trim()==='0')){
+          delete patch.nextBatchEarlyRecruitment;delete patch.earlyRecruitmentEnabled;
+        }
+        const current=v96Batches(context.data).find(b=>b.batchId===settings.currentBatchId);
+        const maySwitch=patch.transitionMode==='automatic'&&chosen?.status==='ready'&&current&&(current.status==='completed'||Number(current.metrics?.totalCompleted)>=Number(current.target));
+        const mayOpen=!settings.manualIntakeHold&&patch.recruitmentMode==='automatic'&&(settings.autoIntakeClosed||settings.autoNoSlotsClosed);
+        if((maySwitch||mayOpen)&&!await confirmAction('確認立即生效的設定',[
+          maySwitch?'目前批次已達標，將切換到「'+batchName(chosen)+'」。':'',
+          mayOpen?'有可用名額與時段時，報名表可能立即恢復收件。':''
+        ].join(''),'確認儲存'))return;
+        button.disabled=true;
+        try{v96AssertContext(context);const result=await api('saveSeriesSettings',context.token,patch,context.revision);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,'招募與切換設定已儲存。')}
+        catch(error){button.disabled=false;showError(error)}
+      });
+      $('#seriesPermissionForm')?.addEventListener('submit',async event=>{
+        event.preventDefault();const form=event.currentTarget,select=$('#content').querySelector('[name="allowFlexibleResearcherChoice"]'),button=form.querySelector('[type="submit"]');
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const patch={allowFlexibleResearcherChoice:select?.value==='true'};
+        button.disabled=true;
+        try{v96AssertContext(context);const result=await api('saveSeriesSettings',context.token,patch,context.revision);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,'研究者填寫紀錄權限已更新。')}
+        catch(error){button.disabled=false;showError(error)}
+      });
+      $('#content').querySelector('[name="allowFlexibleResearcherChoice"]')?.addEventListener('change',event=>{
+        const note=$('#content').querySelector('[data-series-permission-summary]');if(note)note.textContent=event.currentTarget.value==='true'?'可改選已授權、開放提前招募且仍有名額的指定下一批。':'研究者填寫紀錄時使用目前實驗，不能自行改選。';
+      });
+      document.querySelectorAll('[data-series-batch]').forEach(form=>form.addEventListener('submit',async event=>{
+        event.preventDefault();const f=form.elements,data=new FormData(form),patch={};
+        if(String(f.target.value)!==String(f.target.dataset.original))patch.target=Number(f.target.value);
+        patch.countBasis=String(data.get('countBasis'));patch.earlyRecruitment=data.has('earlyRecruitment');patch.earlyLimit=String(data.get('earlyLimit')||'').trim();
+        patch.numberStrategy=String(data.get('numberStrategy'));patch.numberStart=String(data.get('numberStart')||'').trim();patch.reason=String(data.get('reason')||'').trim();
+        if(String(f.historicalBaseline.value)!==String(f.historicalBaseline.dataset.original))patch.historicalBaseline=Number(f.historicalBaseline.value);
+        if(patch.historicalBaseline!==undefined&&!patch.reason){showError(new Error('調整使用系統前已完成的人數時，請填寫核對原因。'));return}
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const button=form.querySelector('[type="submit"]');button.disabled=true;
+        try{v96AssertContext(context);const result=await api('saveSeriesBatch',context.token,form.dataset.seriesBatch,patch,context.revision);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,result.overCapacity?'批次設定已存；現有預約超出新容量，請依清單協調。':'批次設定已儲存。')}
+        catch(error){button.disabled=false;showError(error)}
+      }));
+      document.querySelectorAll('[data-series-status]').forEach(button=>button.addEventListener('click',async()=>{
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const status=button.dataset.seriesStatus,batch=v96Batches(context.data).find(item=>String(item.batchId)===String(button.dataset.batch));
+        if(!batch)return;
+        const reserved=Number(context.data.enrollment?.reservedCount)||0;
+        const impact=status==='completed'?'目前 '+reserved+' 筆未分派預約會轉為待協調；批次原分派與紀錄保留。':status==='paused'?'目前 '+reserved+' 筆未分派預約仍保留；此批新分派暫停。':'';
+        if(impact&&!await confirmAction(status==='completed'?'預覽結束影響':'預覽暫停影響',impact,'繼續'))return;
+        if(!v96ContextCurrent(context)){showError(new Error('研究資料已更新，請重新核對批次狀態。'));return}
+        const reason=status==='completed'?await askForReason('結束系列批次','請填寫完成或提早結束原因。'):status==='paused'?await askForReason('暫停系列批次','既有預約與已分派案件會保留；請填寫原因。'):'';
+        if(['completed','paused'].includes(status)&&!reason)return;
+        try{v96AssertContext(context)}catch(error){showError(error);return}
+        button.disabled=true;
+        try{const result=await api('setSeriesBatchStatus',context.token,button.dataset.batch,status,context.revision,reason);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,'批次狀態已更新。')}
+        catch(error){button.disabled=false;showError(error)}
+      }));
+      async function confirmSwitch(button,batchId){
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const target=v96Batches(context.data).find(item=>String(item.batchId)===String(batchId));
+        if(!target)return;
+        const reserved=Number(context.data.enrollment?.reservedCount)||0,targetFree=Number(target.metrics?.remainingCount)||0,over=Math.max(0,reserved-targetFree);
+        const impact='目前有 '+reserved+' 筆未分派預約；「'+batchName(target)+'」可用 '+targetFree+' 位'+(over?'，切換後約 '+over+' 筆需協調':'')+'。只影響尚未分派的新施測，既有預約與已開始案件維持原批次。';
+        if(!await confirmAction('預覽切換影響',impact,'繼續切換'))return;
+        if(!v96ContextCurrent(context)){showError(new Error('研究資料已更新，請重新核對切換影響。'));return}
+        const reason=await askForReason('切換目前實驗','請填寫切換原因。');if(!reason?.trim())return;
+        try{v96AssertContext(context)}catch(error){showError(error);return}
+        button.disabled=true;
+        try{const result=await api('switchSeriesBatch',context.token,target.batchId,context.revision,reason.trim());await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,'目前實驗已切換；原預約、研究者與通知歷程保持原關聯。')}
+        catch(error){button.disabled=false;showError(error)}
+      }
+      document.querySelectorAll('[data-series-switch]').forEach(button=>button.addEventListener('click',()=>confirmSwitch(button,button.dataset.seriesSwitch)));
+      $('#seriesSwapForm')?.addEventListener('change',event=>{
+        const form=event.currentTarget;
+        form.querySelector('[type="submit"]').disabled=!form.elements.choice.value;
+      });
+      $('#seriesSwapForm')?.addEventListener('submit',event=>{
+        event.preventDefault();const form=event.currentTarget;
+        return confirmSwitch(form.querySelector('[type="submit"]'),form.elements.choice.value);
+      });
+      document.querySelectorAll('[data-series-refill]').forEach(form=>form.addEventListener('submit',async event=>{
+        event.preventDefault();const data=new FormData(form),button=form.querySelector('[type="submit"]');
+        let context;try{context=v96Context()}catch(error){showError(error);return}
+        const experimentId=String(form.dataset.seriesRefill),payload={experimentId,name:String(data.get('name')||'').trim(),target:Number(data.get('target')),toolsReady:data.has('toolsReady'),
+          earlyRecruitment:data.has('earlyRecruitment'),earlyLimit:String(data.get('earlyLimit')||'').trim(),numberStrategy:String(data.get('numberStrategy')||'manual_entry'),numberStart:String(data.get('numberStart')||'').trim()};
+        const total=v96Batches(context.data).filter(item=>String(item.experimentId)===experimentId).reduce((sum,item)=>sum+Number(item.target||0),0);
+        button.disabled=true;
+        try{v96AssertContext(context);const result=await api('addSeriesBatch',context.token,payload,form.dataset.seriesRequest,context.revision);await v96AdvanceRevision(context,result);clearSeriesRequestId('refill:'+experimentId);await v96RefreshAfterWrite(context,result,(result.alreadyAdded?'已確認先前建立的補收批次。':'補收批次已建立，原始批次進度保留。')+'合計目標 '+(total+payload.target)+' 位。')}
+        catch(error){button.disabled=false;showError(error)}
+      }));
+      document.querySelectorAll('[data-series-note]').forEach(form=>{
+        const experiment=form.elements.experimentId,batch=form.elements.batchId;
+        const syncBatches=()=>{batch.disabled=!experiment.value;for(const option of Array.from(batch.options))option.hidden=Boolean(option.value&&option.dataset.experiment!==experiment.value);if(batch.disabled||batch.selectedOptions[0]?.hidden)batch.value=''};
+        experiment.addEventListener('change',syncBatches);syncBatches();
+        form.addEventListener('submit',async event=>{event.preventDefault();let context;try{context=v96Context()}catch(error){showError(error);return}
+          const button=form.querySelector('[type="submit"]');button.disabled=true;
+          try{v96AssertContext(context);const result=await api('saveSeriesNoteAssignment',context.token,form.dataset.seriesNote,{experimentId:experiment.value,batchId:batch.value},context.revision,Number(form.dataset.seriesVersion),'管理者核對札記歸屬');await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,'札記歸屬已儲存；札記正文與既有作者維持不變。')}
+          catch(error){button.disabled=false;showError(error)}
+        });
+      });
+      $('#content').querySelector('[data-series-sync]')?.addEventListener('click',async event=>{let context;try{context=v96Context()}catch(error){showError(error);return}const button=event.currentTarget;button.disabled=true;
+        try{v96AssertContext(context);const result=await api('retrySeriesFormSync',context.token);await v96RefreshAfterWrite(context,result,result.message||'系列招募同步已處理。')}
+        catch(error){button.disabled=false;showError(error)}
+      });
+      $('#content').querySelector('[data-series-resume]')?.addEventListener('click',async event=>{let context;try{context=v96Context()}catch(error){showError(error);return}const button=event.currentTarget;
+        if(!await confirmAction('恢復系列收件','目前可新收 '+Number(context.data.enrollment?.availableCount||0)+' 位；系統將重新同步報名表。','確認恢復'))return;
+        try{v96AssertContext(context)}catch(error){showError(error);return}
+        button.disabled=true;
+        try{const result=await api('confirmSeriesIntakeResume',context.token,context.revision);await v96AdvanceRevision(context,result);await v96RefreshAfterWrite(context,result,result.message||'已確認恢復系列收件。')}
+        catch(error){button.disabled=false;showError(error)}
+      });
+      $('#content').querySelectorAll('[data-series-refill-calculation]').forEach(output=>{
+        const form=output.closest('form'),input=form?.querySelector('[name="target"]');
+        const update=()=>{const amount=Math.max(0,Number(input?.value)||0),total=(Number(output.dataset.base)||0)+amount;output.textContent='合計目標 '+total+' 位。'+(form.id==='seriesRefillUpdateForm'?'更新後會取代原本的 '+input.defaultValue+' 位。':'')};
+        input?.addEventListener('input',update);update();
+      });
+      document.querySelectorAll('#seriesExperimentPageForm [name="target"],#seriesExperimentPageForm [name="historicalBaseline"]').forEach(input=>input.addEventListener('input',()=>{
+        const form=input.form,out=form?.querySelector('[data-series-experiment-trial]');
+        if(!out)return;const target=Number(form.elements.target?.value)||0,history=Number(form.elements.historicalBaseline?.value)||0;
+        const reasonField=form.querySelector('[data-reason-field]');
+        if(reasonField)reasonField.hidden=String(form.elements.historicalBaseline.value)===form.elements.historicalBaseline.dataset.original;
+        const platform=Number(out.dataset.platformCompleted)||0;
+        out.textContent='原定目標還差 '+Math.max(0,target-history-platform)+' 位。';
+      }));
+    }
+    async function bindV96(){
+      v96BindManagement();
+      document.querySelectorAll('[data-series-preview]')?.forEach(button=>button.addEventListener('click',async event=>{
+        if(seriesMigrationLoading)return;
+        const current=event.currentTarget,version=studyEpoch,study=String(activeStudyId||''),token=sessionToken;
+        current.disabled=true;seriesMigrationLoading=true;draw();
+        try{
+          const preview=await api('seriesPreviewMigration',token);
+          if(version!==studyEpoch||String(activeStudyId)!==study||String(preview?.studyId||'')!==study)return;
+          preview.draftSelectedApplicationIds=[];
+          preview.draftHistoricalBaselines=migrationBaselineDefaults(preview);
+          preview.draftTransitionMode='automatic';
+          preview.draftReason='';
+          seriesMigrationPreview=preview;
+        }catch(error){if(version===studyEpoch&&String(activeStudyId)===study)showError(error)}
+        finally{if(version===studyEpoch&&String(activeStudyId)===study){seriesMigrationLoading=false;draw();current.disabled=false}}
+      }));
+      const root=$('#content'),preview=seriesMigrationPreview;
+      if(!root||!preview||String(preview.studyId)!==String(activeStudyId))return;
+      const locked=migrationLockedPlan(preview);
+      const selectedFromDom=()=>Array.from(new Set(Array.from(root.querySelectorAll('[name="legacyCompletion"]:checked')).map(input=>String(input.value))));
+      const baselineFromDom=()=>{
+        const values=Object.assign({},preview.draftHistoricalBaselines||migrationBaselineDefaults(preview));
+        (preview.template?.batches||[]).forEach((batch,index)=>{
+          const input=root.querySelector('[data-migration-baseline="'+index+'"]');
+          if(!input)return;
+          const raw=String(input.value??''),value=Number(raw),target=Number(batch.target);
+          if(raw!==''&&Number.isSafeInteger(value)&&value>=0&&value<=target)values[String(batch.batchId||'')]=value;
+        });
+        return values;
+      };
+      const refreshDraftProjection=()=>{
+        if(migrationLockedPlan(preview))return;
+        const selected=selectedFromDom(),historical=baselineFromDom();
+        preview.draftSelectedApplicationIds=selected;
+        preview.draftHistoricalBaselines=historical;
+        updateMigrationProjection(preview,root,selected,historical);
+        const changed=(preview.template?.batches||[]).some((batch,index)=>{
+          const input=root.querySelector('[data-migration-baseline="'+index+'"]');
+          return Boolean(input&&String(input.value)!==String(Number(batch.historicalBaseline||0)));
+        });
+        const reasonField=root.querySelector('[data-migration-reason-field]'),reasonInput=root.querySelector('[name="migrationReason"]');
+        if(reasonField)reasonField.hidden=!changed;
+        if(reasonInput)reasonInput.required=changed;
+      };
+      root.querySelectorAll('[name="legacyCompletion"]').forEach(input=>input.addEventListener('change',refreshDraftProjection));
+      root.querySelector('[data-migration-open-candidates]')?.addEventListener('click',()=>{
+        const details=root.querySelector('[data-migration-candidates]'),summary=root.querySelector('[data-migration-candidates-summary]');
+        if(details)details.open=true;summary?.focus?.();
+      });
+      root.querySelector('[data-migration-select-all]')?.addEventListener('click',()=>{
+        if(migrationLockedPlan(preview))return;
+        root.querySelectorAll('[name="legacyCompletion"]').forEach(input=>{input.checked=true});
+        refreshDraftProjection();
+      });
+      root.querySelector('[data-migration-clear]')?.addEventListener('click',()=>{
+        if(migrationLockedPlan(preview))return;
+        root.querySelectorAll('[name="legacyCompletion"]').forEach(input=>{input.checked=false});
+        refreshDraftProjection();
+      });
+      root.querySelectorAll('[data-migration-baseline]').forEach(input=>input.addEventListener('input',refreshDraftProjection));
+      root.querySelector('[name="migrationReason"]')?.addEventListener('input',event=>{preview.draftReason=String(event.currentTarget.value||'')});
+      root.querySelector('[data-migration-transition]')?.addEventListener('change',event=>{
+        preview.draftTransitionMode=event.currentTarget.value==='semi_automatic'?'semi_automatic':'automatic';
+        updateMigrationProjection(preview,root,selectedFromDom(),baselineFromDom());
+      });
+      root.querySelector('[data-series-apply]')?.addEventListener('click',async event=>{
+        const button=event.currentTarget,currentPreview=seriesMigrationPreview,version=studyEpoch,study=String(activeStudyId||''),token=sessionToken;
+        if(!currentPreview||String(currentPreview.studyId)!==study||version!==studyEpoch)return;
+        const retryPlan=migrationLockedPlan(currentPreview),batches=currentPreview.template?.batches||[];
+        let plan=retryPlan;
+        if(!plan){
+          const testEmptyHistory=currentPreview.historyStatus==='test_empty';
+          if(testEmptyHistory&&!root.querySelector('[data-test-empty-history]')?.checked){
+            showError(new Error('請先確認測試站使用空白名單。正式名單不會變動。'));return;
+          }
+          const selectedApplicationIds=selectedFromDom(),historicalBaselines={};
+          for(let index=0;index<batches.length;index++){
+            const batch=batches[index],input=root.querySelector('[data-migration-baseline="'+index+'"]');
+            const raw=input?String(input.value??''):String((currentPreview.draftHistoricalBaselines||migrationBaselineDefaults(currentPreview))[String(batch.batchId||'')]??'');
+            const value=Number(raw),target=Number(batch.target);
+            if(raw===''||!Number.isSafeInteger(value)||value<0||value>target){showError(new Error('各實驗的使用系統前已完成人數須為整數，且介於 0 到該批目標。'));input?.focus?.();return}
+            historicalBaselines[String(batch.batchId||'')]=value;
+          }
+          const historyChanged=batches.some(batch=>historicalBaselines[String(batch.batchId||'')]!==Number(batch.historicalBaseline||0));
+          const reasonInput=root.querySelector('[name="migrationReason"]'),reason=String(reasonInput?.value??currentPreview.draftReason??'').trim();
+          if(historyChanged&&!reason){showError(new Error('調整使用系統前已完成人數時，請填寫調整原因。'));reasonInput?.focus?.();return}
+          const mode=root.querySelector('[data-migration-transition]')?.value||currentPreview.draftTransitionMode||'automatic';
+          plan={testEmptyHistory,allowFlexibleResearcherChoice:currentPreview.offerResearcherChoice===true,selectedApplicationIds,historicalBaselines,reason,transitionMode:mode==='semi_automatic'?'semi_automatic':'automatic',sourceFingerprint:String(currentPreview.sourceFingerprint||'')};
+        }
+        if(!plan.sourceFingerprint){showError(new Error('預覽資料不完整，請重新產生預覽後再確認。'));return}
+        const projection=migrationProjection(currentPreview,plan.selectedApplicationIds,plan.historicalBaselines,plan.transitionMode);
+        const excluded=Math.max(0,projection.candidateCount-projection.selectedCount);
+        const nextBatch=projection.nextIndex>=0?projection.batches[projection.nextIndex]:null;
+        const nextFull=Boolean(nextBatch&&projection.rows[projection.nextIndex]?.remaining===0);
+        const modeText=migrationTransitionCopy(plan.transitionMode,nextBatch,nextFull);
+        let confirmation=projection.selectedCount?'請明確確認計入 '+projection.selectedCount+' 位已在系統登記出席的受試者。':'這次只採用使用系統前已完成的人數，未計入系統內的出席紀錄。';
+        if(excluded)confirmation+='另有 '+excluded+' 位未計入，這些紀錄不會帶入。';
+        if(plan.reason)confirmation+='歷史人數調整原因：'+plan.reason+'。';
+        if(plan.testEmptyHistory)confirmation+='僅在測試站使用空白名單，仍會檢查站內參與紀錄。';
+        if(plan.allowFlexibleResearcherChoice)confirmation+='研究者可在儲存前改選已授權且開放的實驗。';
+        confirmation+=modeText+'表單收件狀態維持現況，既有預約時段與研究者保留；只有確認後才會寫入。';
+        button.disabled=true;
+        try{
+          const confirmed=await confirmAction('確認啟用系列實驗',confirmation,projection.selectedCount?'確認計入 '+projection.selectedCount+' 人':'確認啟用');
+          if(!confirmed||version!==studyEpoch||String(activeStudyId)!==study||seriesMigrationPreview!==currentPreview)return;
+          plan={testEmptyHistory:plan.testEmptyHistory,allowFlexibleResearcherChoice:plan.allowFlexibleResearcherChoice,selectedApplicationIds:plan.selectedApplicationIds.map(String),historicalBaselines:Object.assign({},plan.historicalBaselines),reason:String(plan.reason||''),transitionMode:plan.transitionMode,sourceFingerprint:plan.sourceFingerprint};
+          if(!retryPlan)currentPreview.approvedPlan=plan;
+          root.querySelectorAll('[name="legacyCompletion"],[data-migration-baseline],[name="migrationReason"],[data-migration-transition],[data-migration-select-all],[data-migration-clear]').forEach(control=>{control.disabled=true});
+          const lockNote=root.querySelector('[data-migration-selection-lock]');
+          if(lockNote){lockNote.hidden=false;lockNote.textContent='已確認的選擇與人數已鎖定；重試會沿用相同內容。'}
+          seriesActivationStudy=study;
+          const result=await api('seriesApplyMigration',token,plan.sourceFingerprint,{
+            selectedApplicationIds:plan.selectedApplicationIds,
+            historicalBaselines:plan.historicalBaselines,
+            reason:plan.reason,
+            transitionMode:plan.transitionMode,
+            ...(plan.testEmptyHistory?{testEmptyHistory:true}:{}),
+            ...(plan.allowFlexibleResearcherChoice?{allowFlexibleResearcherChoice:true}:{})
+          });
+          if(version!==studyEpoch||String(activeStudyId)!==study||seriesMigrationPreview!==currentPreview)return;
+          if(result?.pendingPlan!==undefined&&result.pendingPlan!==null){
+            currentPreview.pendingPlan=result.pendingPlan;
+            draw();
+            flash('系列啟用尚待完成；請以相同核對內容重試。');
+            return;
+          }
+          seriesMigrationPreview=null;
+          const workspace=await loadSeriesWorkspace();
+          if(version!==studyEpoch||String(activeStudyId)!==study||token!==sessionToken)return;
+          if(!workspace?.enabled)await load();
+          if(typeof state!=='undefined'&&state?.series?.enabled===false)return;
+          if(version===studyEpoch&&String(activeStudyId)===study)flash(result?.alreadyApplied?'系列啟用已完成，確認為安全重試。':'系列已啟用；報名表仍沿用原有開關。');
+        }catch(error){if(version===studyEpoch&&String(activeStudyId)===study&&seriesMigrationPreview===currentPreview)showError(error)}
+        finally{
+          if(version===studyEpoch&&String(activeStudyId)===study&&token===sessionToken){
+            seriesActivationStudy='';button.disabled=false;
+            if(typeof activeView!=='undefined'&&(activeView==='sessions'||activeView==='notes'))draw();
+          }
+        }
+      });
+    }
+    return {render,bind:bindV96,openPage:v96OpenPage,resetPage:v96ResetPage};
   })();
 </script>
 
   <script>
     let studyFormBindingEditorData=null;
-    function workspaceViewAllowed(view,admin){return WORKSPACE_VIEWS.has(view)&&(!['experiments','researchers','settings'].includes(view)||admin)&&(!['experiments'].includes(view)||state?.canCreateStudies)}
+    function workspaceViewAllowed(view,admin){return WORKSPACE_VIEWS.has(view)&&(!['experiments','researchers','settings','series'].includes(view)||admin)&&(!['experiments'].includes(view)||state?.canCreateStudies)&&(view!=='series'||Boolean(state?.series?.canManage))}
     function restoreWorkspaceRouteFromLocation(){
       const route=readWorkspaceRoute();
       const requestedStudy=new URLSearchParams(location.search).get('study');
@@ -1246,7 +2833,7 @@
       updateWorkspaceAddress(view,month);
       if(view==='researchers')state.teamMembers=null;
       if(view!=='availability'){clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null}else{calendarSyncPollStartedAt=0;calendarSyncPollMonth='';calendarSyncStatusRequest++;calendarSyncStatusRetryPending=false;calendarSyncPollingExpired=false}
-      draw();if(view==='availability')loadAvailabilityMonth();else if(view==='experiments')loadStudyOnboarding();else if(view==='researchers'||stateRefreshPending)load();
+      draw();if(view==='availability')loadAvailabilityMonth();else if(view==='experiments')loadStudyOnboarding();else if(view==='series')loadSeriesWorkspace();else if(view==='researchers'||stateRefreshPending)load();
     }
     function navigateToWorkspace(view,date='',slotId=''){
       const admin=state?.user?.role==='admin';if(!workspaceViewAllowed(view,admin))return;
@@ -1272,13 +2859,13 @@
     window.addEventListener('popstate',()=>{
       if(!state)return;restoreWorkspaceRouteFromLocation();const admin=state.user.role==='admin';if(!workspaceViewAllowed(activeView,admin))activeView='dashboard';
       const route=readWorkspaceRoute();if(route.month){if(activeView==='availability')availabilityMonth=calendarMonthDate(route.month);if(['appointments','workflow'].includes(activeView))appointmentMonth=calendarMonthDate(route.month)}
-      draw();if(activeView==='availability')loadAvailabilityMonth({force:true}).then(applyWorkspaceRouteFocus);else applyWorkspaceRouteFocus();
+      draw();if(activeView==='availability')loadAvailabilityMonth({force:true}).then(applyWorkspaceRouteFocus);else if(activeView==='series')loadSeriesWorkspace();else applyWorkspaceRouteFocus();
     });
     function draw(){
       const admin=state.user.role==='admin';
-      const nav=admin?[['dashboard','總覽'],...(state.canCreateStudies?[['experiments','實驗管理']]:[]),['availability','研究者班表'],['workflow','審核流程'],['appointments','實驗行程'],['sessions','實驗紀錄'],['notes','整體札記'],['researchers','研究團隊'],['settings','連線設定']]:[['dashboard','我的首頁'],['availability','團隊班表'],['workflow','審核流程'],['appointments','我的實驗行程'],['sessions','實驗紀錄'],['notes','整體札記']];
+      const nav=admin?[['dashboard','總覽'],...(state.canCreateStudies?[['experiments','實驗管理']]:[]),...(state.series?.canManage?[['series','系列實驗']]:[]),['availability','研究者班表'],['workflow','審核流程'],['appointments','實驗行程'],['sessions','實驗紀錄'],['notes','整體札記'],['researchers','研究團隊'],['settings','連線設定']]:[['dashboard','我的首頁'],['availability','團隊班表'],['workflow','審核流程'],['appointments','我的實驗行程'],['sessions','實驗紀錄'],['notes','整體札記']];
       if(!nav.some(x=>x[0]===activeView))activeView='dashboard';
-      const title=({dashboard:admin?'招募總覽':'我的工作台',experiments:'實驗管理',availability:admin?'研究者班表':'團隊班表',workflow:'審核流程',appointments:admin?'實驗行程':'我的實驗行程',sessions:'實驗紀錄',notes:'整體札記',researchers:'研究團隊',settings:'連線設定'})[activeView];
+      const title=({dashboard:admin?'招募總覽':'我的工作台',experiments:'實驗管理',series:'系列實驗',availability:admin?'研究者班表':'團隊班表',workflow:'審核流程',appointments:admin?'實驗行程':'我的實驗行程',sessions:'實驗紀錄',notes:'整體札記',researchers:'研究團隊',settings:'連線設定'})[activeView];
       const testEnvironment=state.testMode||state.deploymentEnvironment==='test';
       const studies=state.availableStudies||[];
       const studyPicker=studies.length>1?`<select class="study-switcher" id="studySwitcher" aria-label="切換實驗">${studies.map(study=>`<option value="${esc(study.studyId)}" ${study.studyId===activeStudyId?'selected':''}>${esc(study.name)}</option>`).join('')}</select>`:'';
@@ -1289,7 +2876,7 @@
       bindView(activeView,admin);
       applyWorkspaceRouteFocus();
     }
-    function subtitleFor(view,admin){return ({dashboard:admin?'招募進度與待處理案件。':'你的待辦與近期場次。',experiments:'建立、檢查與管理各自獨立的實驗。',availability:admin?'管理研究者、班表與名額；受試者改期或取消請到實驗行程。':'查看團隊班表；受試者預約需要調整時，請到實驗行程提出異動。',workflow:admin?'處理資格審核與研究者確認。':'確認指派給你的場次。',appointments:admin?'管理受試者行程、改期與取消；研究者換班請到研究者班表。':'查看受試者行程並提出改期或支援需求。',sessions:'記錄出席、結果需求、黑名單與個別狀況。',notes:admin?'管理者可查看全部；研究者僅查看自己的札記。':'僅顯示你新增的札記。',researchers:'管理研究團隊與排班顏色。',settings:'管理報名表與排班預設。'}[view]||'')}
+    function subtitleFor(view,admin){return ({dashboard:admin?'招募進度與待處理案件。':'你的待辦與近期場次。',experiments:'建立、檢查與管理各自獨立的實驗。',series:'查看實驗進度、安排下一個實驗及調整招募人數。',availability:admin?'管理研究者、班表與名額；受試者改期或取消請到實驗行程。':'查看團隊班表；受試者預約需要調整時，請到實驗行程提出異動。',workflow:admin?'處理資格審核與研究者確認。':'確認指派給你的場次。',appointments:admin?'管理受試者行程、改期與取消；研究者換班請到研究者班表。':'查看受試者行程並提出改期或支援需求。',sessions:'記錄出席、結果需求、黑名單與個別狀況。',notes:admin?'管理者可查看全部；研究者僅查看自己的札記。':'僅顯示你新增的札記。',researchers:'管理研究團隊與排班顏色。',settings:'管理報名表與排班預設。'}[view]||'')}
     function mutationResultMessage(result,fallback='操作已完成。'){
       const messages=[result?.message||fallback];
       if(result?.formSyncPending)messages.push('報名表同步待重試。');
@@ -1303,6 +2890,7 @@
     function renderView(view,admin){
       if(view==='dashboard')return renderDashboard(admin);
       if(view==='experiments'&&state.canCreateStudies)return renderStudyOnboarding();
+      if(view==='series'&&admin&&state.series?.canManage)return SeriesUI.render();
       if(view==='availability')return AvailabilityUI.renderAvailability(admin);
       if(view==='workflow')return renderWorkflow(admin);
       if(view==='appointments')return renderAppointments(admin);
@@ -1312,6 +2900,7 @@
       return renderSettings();
     }
     async function refreshAfterMutation(){
+      if(activeView==='series'){await loadSeriesWorkspace();await load();return;}
       if(activeView==='availability'){
         stateRefreshPending=true;
         await loadAvailabilityMonth({force:true});
@@ -1342,8 +2931,10 @@
         ?`<div class="alert ${effects.needsReview?'error':''}">背景寄送／行事曆作業：待處理 ${effects.pending} 項、執行中 ${effects.inFlight} 項、需檢查 ${effects.needsReview} 項。${effects.needsReview?'系統不會自動重送可能已完成的項目，請檢查 Apps Script 執行記錄後再處理。':''}</div>`:'';
       const formSyncAlert=admin&&state.formSync?.pending?`<div class="alert error">報名表同步尚未完成；目前表單選項可能尚未反映最新班表。${esc(state.formSync.error||'')} <button class="btn small" id="retryFormSync" type="button">立即重試同步</button></div>`:'';
       const progressAlert=admin&&state.summary.progressIssues?`<div class="alert error">有 ${state.summary.progressIssues} 筆案件的出席紀錄與狀態不一致；已完成數依出席紀錄計算，請檢查實驗紀錄。</div>`:'';
+      const series=state.series?.enabled?state.series:null;
+      const seriesPanel=series?`<section class="panel series-dashboard"><div class="panel-head"><div><div class="eyebrow">SERIES PROGRESS</div><h2>目前 ${esc(series.currentLabel||'尚未設定')} · 下一批 ${esc(series.nextLabel||'未指定')}</h2><p class="help">累計完成 ${Number(series.currentProgress?.completed)||0} / ${Number(series.currentProgress?.target)||0} · 已占位 ${Number(series.reservedCount)||0} · 可新收 ${Number(series.availableCount)||0}</p>${series.reason?`<p class="help">${esc(series.reason)}</p>`:''}${series.syncPending?'<span class="tag amber">招募同步待重試</span>':''}</div>${admin?'<button class="btn small" data-view="series">管理系列 →</button>':''}</div><div class="meta">表單開關意圖：${series.formIntakeEnabled?'開放':'暫停'}${series.manualIntakeHold?' · 管理者人工停收':''}</div></section>`:'';
       const noticeHours=Number(state.scheduleDefaults?.minNoticeHours??5);
-      return `${formSyncAlert}${effectsAlert}${mailAlert}${progressAlert}<div class="metrics">${metric('已錄取',state.summary.admitted,'本實驗總計')}${metric('已完成實驗',state.summary.completed,'本實驗總計')}${metric('可報名時段',state.summary.available,'至少提前 '+noticeHours+' 小時')}${metric(admin?'需管理者審核':'等你確認',pending,'處理後會更新')}${metric('待協調',state.summary.coordination,'改期或請求支援')}</div><div class="grid"><section class="panel"><div class="panel-head"><h2>待處理</h2><button class="btn small" data-view="workflow">開啟審核流程 →</button></div>${state.applications.filter(a=>admin?['review','needs_coordination','reschedule_pending'].includes(a.status):['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)).slice(0,5).map(appCard).join('')||'<div class="empty">目前沒有待處理案件</div>'}</section><section class="panel"><div class="panel-head"><h2>接下來的實驗</h2><button class="btn small" data-view="appointments">查看行程 →</button></div>${upcoming.map(({app:a})=>`<div class="slotline" style="--person:${a.researcherColor}"><strong>${esc(a.slot)}</strong><div>${esc(a.name)} · ${esc(a.researcherName)}</div></div>`).join('')||'<div class="empty">近期沒有已確認場次</div>'}</section></div>`;
+      return `${formSyncAlert}${effectsAlert}${mailAlert}${progressAlert}${seriesPanel}<div class="metrics">${series?metric('已錄取',state.summary.admitted,'本系列案件總計'):metric('已錄取',state.summary.admitted,'本實驗總計')}${series?metric('已到場',state.summary.completed,'本系列到場總計'):metric('已完成實驗',state.summary.completed,'本實驗總計')}${metric('可報名時段',state.summary.available,'至少提前 '+noticeHours+' 小時')}${metric(admin?'需管理者審核':'等你確認',pending,'處理後會更新')}${metric('待協調',state.summary.coordination,'改期或請求支援')}</div><div class="grid"><section class="panel"><div class="panel-head"><h2>待處理</h2><button class="btn small" data-view="workflow">開啟審核流程 →</button></div>${state.applications.filter(a=>admin?['review','needs_coordination','reschedule_pending'].includes(a.status):['researcher_pending','reschedule_pending'].includes(a.status)&&(a.assignedResearcherId===state.user.researcherId||a.proposedResearcherId===state.user.researcherId)).slice(0,5).map(appCard).join('')||'<div class="empty">目前沒有待處理案件</div>'}</section><section class="panel"><div class="panel-head"><h2>接下來的實驗</h2><button class="btn small" data-view="appointments">查看行程 →</button></div>${upcoming.map(({app:a})=>`<div class="slotline" style="--person:${a.researcherColor}"><strong>${esc(a.slot)}</strong><div>${esc(a.name)} · ${esc(a.researcherName)}</div></div>`).join('')||'<div class="empty">近期沒有已確認場次</div>'}</section></div>`;
     }
     function appCard(a){return `<article class="card"><div class="card-top"><div><h3>${esc(a.name)} <span class="tag ${a.status==='review'?'amber':a.status==='confirmed'?'green':'red'}">${esc(statusName[a.status]||a.status)}</span>${['confirmed','completed'].includes(a.status)?` <span class="tag ${a.acknowledgedAt?'green':'amber'}">${a.acknowledgedAt?'已確認收到':'等待收到確認'}</span>`:''}</h3><div class="meta">${esc(a.slot)} · ${esc(a.school||'未填學校')} · ${esc(a.age||'')} 歲${a.researcherName?' · '+esc(a.researcherName):''}${a.acknowledgedAt?' · 收到確認 '+esc(a.acknowledgedAt):''}</div></div></div>${a.flags?`<div class="flags">系統提醒：${esc(a.flags)}</div>`:''}${a.status==='reschedule_pending'?`<div class="notice">改期新時段：${esc(a.proposedSlot)} · ${esc(a.proposedResearcherName)}</div>`:''}</article>`}
     function calendarDate(year,monthIndex,day){return `${year}-${String(monthIndex+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`}
@@ -1423,7 +3014,8 @@
       const lifecycleActions=lifecycleStatus==='active'?'<button class="btn danger" type="button" data-study-status="paused">暫停實驗</button>':lifecycleStatus==='paused'?'<button class="btn primary" type="button" data-study-status="active">恢復實驗</button><button class="btn danger" type="button" data-study-status="archived">封存實驗</button>':'';
       const lifecycle=state.study?.lifecycleManaged?`<section class="panel"><h2>實驗狀態</h2><p class="help">目前：${esc(({active:'進行中',paused:'已暫停',archived:'已封存'})[lifecycleStatus]||lifecycleStatus)}。暫停會關閉報名表；恢復後仍需由管理者另行開放收件。封存前必須結清案件與背景工作。</p><div class="actions">${lifecycleActions||'<span class="meta">目前狀態無可用操作。</span>'}</div></section>`:'';
       const targetValue=state.target===null||state.target===undefined?'':String(state.target);
-      const recruitmentLimit=state.study?.lifecycleManaged?`<section class="panel"><h2>總招募人數上限（選填）</h2><p class="help">${targetValue?'目前上限 '+esc(targetValue)+' 人。':'目前不設總人數上限。'}留白代表不限制總人數；每場名額、資格條件與報名表開關仍會生效。</p><div class="capacity-default-row"><label for="recruitmentTarget">上限人數</label><input id="recruitmentTarget" type="number" min="1" max="100000" step="1" inputmode="numeric" value="${esc(targetValue)}" placeholder="不設上限"><button class="btn primary" id="saveRecruitmentTarget" type="button">儲存上限</button></div><p class="help">儲存後會同步表單時段；若新上限已達或沒有可報名時段，系統會暫停表單收件。</p></section>`:'';
+      const seriesTargetManaged=Boolean(state.series?.enabled);
+      const recruitmentLimit=state.study?.lifecycleManaged?`<section class="panel"><h2>總招募人數上限（選填）</h2><p class="help">${seriesTargetManaged?'系列實驗已啟用，舊總招募上限調整已停用；請至「系列實驗」管理批次目標與可新收名額。':targetValue?'目前上限 '+esc(targetValue)+' 人。留白代表不限制總人數；每場名額、資格條件與報名表開關仍會生效。':'目前不設總人數上限。留白代表不限制總人數；每場名額、資格條件與報名表開關仍會生效。'}</p><div class="capacity-default-row"><label for="recruitmentTarget">上限人數</label><input id="recruitmentTarget" type="number" min="1" max="100000" step="1" inputmode="numeric" value="${seriesTargetManaged?'':esc(targetValue)}" placeholder="${seriesTargetManaged?'由系列批次管理':'不設上限'}" ${seriesTargetManaged?'disabled':''}><button class="btn primary" id="saveRecruitmentTarget" type="button" ${seriesTargetManaged?'disabled':''}>儲存上限</button></div>${seriesTargetManaged?'':'<p class="help">儲存後會同步表單時段；若新上限已達或沒有可報名時段，系統會暫停表單收件。</p>'}</section>`:'';
       const rows=template.map((s,i)=>`<div class="template-row"><strong>時段 ${i+1}</strong><label class="field"><span>開始</span><input type="text" inputmode="numeric" maxlength="5" placeholder="HH:mm" data-time-24h data-template-start="${i}" value="${esc(s[0])}"></label><span class="template-end">結束：${esc(AvailabilityUI.addMinutesLabel(s[0],60))}</span><button class="btn small danger" type="button" data-template-remove="${i}">移除</button></div>`).join('');
       const testMode=state.testMode||state.deploymentEnvironment==='test';
       const resources=`<section class="panel"><h2>${testMode?'測試資源':'招募資源'}</h2>${testMode?'<div class="notice">通知會轉寄至管理者設定的測試信箱；請勿在此環境收取真實報名。</div>':''}<div class="actions"><a class="btn" target="_blank" href="${esc(state.formUrl)}">${testMode?'開啟測試表單':'開啟報名表'}</a><a class="btn" target="_blank" href="${esc(state.databaseUrl)}">${testMode?'開啟測試工作流程資料庫':'開啟工作流程資料庫'}</a><button class="btn" id="syncForm">更新報名時段</button><button class="btn primary" id="openForm">開放收件</button><button class="btn danger" id="pauseForm">暫停收件</button><button class="btn" id="prepareResearchCalendars">準備研究日曆</button></div><p class="help">發布月份班表時會同步報名時段；儲存班表後，系統會在背景更新研究日曆。研究者確認場次後，原預留事件會更新為正式場次。</p><p class="help">Lin 的主要 Google 日曆會自動檢查衝突；其他研究者可同時檢視主要與研究日曆。</p></section>`;
@@ -1822,6 +3414,7 @@
     }
     function bindView(view,admin){
       if(view==='experiments'&&state.canCreateStudies)bindStudyOnboardingView();
+      if(view==='series'&&admin)SeriesUI.bind();
       if(view==='sessions'||view==='notes')RecordsUI.bind(view);
       if(view==='availability'){
         document.querySelectorAll('[data-calendar-nav^="availability:"]').forEach(b=>b.addEventListener('click',()=>{routeFocus=null;routeFocusPending=false;availabilityMonth=shiftCalendarMonth(availabilityMonth,Number(b.dataset.calendarNav.split(':')[1]));updateWorkspaceAddress('availability',calendarMonthKey(availabilityMonth));loadAvailabilityMonth().catch(showError)}));
@@ -1994,7 +3587,7 @@
     const MODE = query.get('action') || 'login';
     const LINK_TOKEN = query.get('t') || '';
     const STUDY_PARAM = query.get('study') || '';
-    const WORKSPACE_VIEWS = new Set(['dashboard','experiments','availability','workflow','appointments','sessions','notes','researchers','settings']);
+    const WORKSPACE_VIEWS = new Set(['dashboard','experiments','series','availability','workflow','appointments','sessions','notes','researchers','settings']);
     function validMonthParam(value){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(value||''))}
     function validDateParam(value){const text=String(value||'');if(!/^\d{4}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(text))return false;const date=new Date(text+'T00:00:00Z');return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===text}
     function validSlotParam(value){return /^[A-Za-z0-9_-]{1,120}$/.test(String(value||''))}
@@ -2014,6 +3607,8 @@
     let onboardingWizard=null;
     function resetSessionState(){
       authEpoch++;studyEpoch++;authFlowSequence++;bootstrapRequestSequence++;availabilityRequestSequence++;
+      clearSeriesWorkspaceState();
+      RecordsUI.clearStudyState();
       lastWriteOutcome=null;clearTimeout(writeOutcomeClearTimer);writeOutcomeClearTimer=null;
       clearSessionToken();saveStudyId('');activeStudyId='';availableStudies=[];canCreateStudies=false;onboardingData=null;onboardingWizard=null;clearTimeout(initialLoadHintTimer);initialLoadHintTimer=null;
       clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null;calendarSyncPollStartedAt=0;calendarSyncPollMonth='';calendarSyncStatusRequest=0;calendarSyncStatusRetryPending=false;calendarSyncPollingExpired=false;
@@ -2121,6 +3716,8 @@
       clearTimeout(calendarSyncPollTimer);calendarSyncPollTimer=null;calendarSyncPollStartedAt=0;calendarSyncPollMonth='';calendarSyncStatusRequest++;calendarSyncStatusRetryPending=false;calendarSyncPollingExpired=false;
       studyEpoch++;bootstrapRequestSequence++;availabilityRequestSequence++;
       activeStudyId=studyId;saveStudyId(studyId);state=null;availabilityPlan=null;availabilityCalendarSync=null;availabilityCalendarSyncMonth='';
+      clearSeriesWorkspaceState();
+      RecordsUI.clearStudyState();
       availabilityMonth=null;availabilityMonthCache=new Map();availabilityLoading=false;availabilityLoadError='';activeView='dashboard';routeFocus=null;routeFocusPending=false;stateRefreshPending=false;updateWorkspaceAddress('dashboard','',null,true);
       renderStudyLoading(studyId);
       load();
@@ -2159,6 +3756,7 @@
         if(!availabilityMonth)availabilityMonth=calendarMonthDate(state.scheduleCycle?.currentMonth||calendarMonthKey(new Date()));
         draw();
         if(activeView==='availability')await loadAvailabilityMonth({force:true});
+        if(activeView==='series'&&state.series?.canManage&&!seriesWorkspaceData&&!seriesWorkspaceLoading)await loadSeriesWorkspace();
         if(state.user.role==='admin')loadAdminMailRelaySummary(token,state,epoch);
       }catch(error){
         if(requestId!==bootstrapRequestSequence||epoch!==authEpoch||studyVersion!==studyEpoch||studyId!==activeStudyId||token!==sessionToken)return;
