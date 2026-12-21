@@ -1691,7 +1691,7 @@
         const visibleAttendanceOptions=attendanceOptions.filter(value=>!hasStarted||value!=='未到');
         const canSelectSeriesBatch=state.series?.enabled===true&&!dispatch&&((app.status==='confirmed'&&!attendance)||(app.status==='no_show'&&attendance==='未到'));
         const selectableBatches=Array.isArray(state.series?.selectableBatches)?state.series.selectableBatches:[];
-        const homonymReviewButton=admin&&app.status==='confirmed'&&!dispatch?`<button class="btn small" type="button" data-series-homonym-review="${esc(app.applicationId)}">重新核對同名資格</button>`:'';
+        const homonymReviewButton=admin&&app.status==='confirmed'&&!dispatch?`<button class="btn small" type="button" data-series-homonym-review="${esc(app.applicationId)}">身分覆核（選用）</button>`:'';
         const seriesFields=state.series?.enabled?(dispatch
           ?`<div class="series-record-box"><div><strong>原施測實驗</strong><span class="meta">${esc(batchLabel)}</span></div>${admin?`<button class="btn small" type="button" data-series-correct="${esc(app.applicationId)}">管理者更正歸屬</button>`:''}</div>`
           :canSelectSeriesBatch
@@ -1824,15 +1824,16 @@
           const applicationId=button.dataset.seriesHomonymReview;button.disabled=true;
           try{
             const preview=await api('getSeriesHomonymReviewPreview',sessionToken,applicationId);
-            if(preview.alreadyApproved){await load();flash(preview.message||'目前同名覆核證據仍與既有核准相符。');return}
-            if(!preview.requiresApproval||!preview.evidence)throw new Error('目前沒有可供管理者核准的同名不同證件結果。');
-            modal(`<h2>重新核對同名資格</h2><p class="help">${preview.cleared?'先前的同名比對已解除。請確認原案件的身分資料正確，再核准最新結果。':'目前重查結果僅為姓名相同、證件不同。請依原始資料人工確認為不同個人後，再明確核准。'}系統只保存資格覆核指紋，不會顯示或保存於此操作的證號、姓名或來源識別碼。</p><div class="actions"><button class="btn" type="button" id="cancelSeriesHomonymReview">返回</button><button class="btn primary" type="button" id="approveSeriesHomonymReview">${preview.cleared?'已核對最新資格，核准':'已確認是不同人，核准'}</button></div>`);
+            if(preview.alreadyApproved){flash(preview.message||'目前同名覆核證據仍與既有核准相符。');return}
+            if(!(preview.approvalOptional||preview.requiresApproval)||!preview.evidence)throw new Error('目前沒有需要核准的身分資料。');
+            const explanation=preview.approvalOptional?preview.message:preview.cleared?'原同名比對已解除，請核對最新資料。':'請依原始資料確認是否為同名不同人。';
+            modal(`<h2>身分覆核（選用）</h2><p class="help">${esc(explanation)} 覆核不會更改證號、預約或出席紀錄。</p><div class="actions"><button class="btn" type="button" id="cancelSeriesHomonymReview">返回</button><button class="btn primary" type="button" id="approveSeriesHomonymReview">${preview.identityReview?'已核對身分，核准':preview.cleared?'已核對最新資格，核准':'已確認是不同人，核准'}</button></div>`);
             $('#cancelSeriesHomonymReview')?.addEventListener('click',()=>{closeModal();button.disabled=false});
             $('#approveSeriesHomonymReview')?.addEventListener('click',async event=>{
               const confirm=event.currentTarget;confirm.disabled=true;
               try{
-                const result=await api('approveSeriesHomonymReview',sessionToken,applicationId,preview.evidence);
-                closeModal();await load();flash(result.message||'同名覆核已核准。');
+                const result=await api('approveSeriesHomonymReview',sessionToken,applicationId,preview.identityReview?{...preview.evidence,identityReview:true}:preview.evidence);
+                closeModal();flash(result.message||'身分資格已核准。');
               }catch(error){confirm.disabled=false;showError(error)}
               finally{button.disabled=false}
             });
