@@ -1364,7 +1364,7 @@
     let bridgeFrame=null,bridgeSource=null,bridgeChannel='',bridgeReady=null,bridgeOrigin='',bridgeReadyResolve=null,bridgeReadyReject=null,bridgeReadyTimer=null,bridgeStartedAt=0,bridgeFrameLoadCount=0;
     const BRIDGE_READY_TIMEOUT_MS=15000,BRIDGE_READY_MAX_ATTEMPTS=2;
     const bridgeRequests=new Map();
-    const WRITE_METHODS=new Set(["acknowledgeParticipant","addAvailability","addOverallNote","addResearcher","adminReview","assignUnassignedSlot","logout","requestLoginCode","requestOriginalResearcherAgain","requestParticipantReschedule","requestSupport","respondResearcher","respondResearcherInApp","prepareResearchCalendars","retryResearchCalendarSync","processCalendarSyncTargets","saveAvailabilityDay","cancelConfirmedApplication","updatePublishedScheduleDay","respondPublishedSlotSupport","submitMonthAvailability","setFormIntakeForAdmin","setScheduleSupportResponse","publishMonthSchedule","updateScheduleDefaults","removeResearcher","updateResearcher","reactivateResearcher","retryResearcherCalendarAccess","requestSessionChange","respondSessionChange","resolveScheduleChange","setSlotCapacityForAdmin","setDefaultSlotCapacityForAdmin","syncFormChoicesForAdmin","updateAttendance","updateExperimentRecord","verifyLoginCode","requestAdminReschedule","cancelApplicationForAdmin","reassignPublishedSlotForAdmin","resumeAdminSlotReassignment","setPreAdmissionMoveEnabled","executePreAdmissionMove","resumePreAdmissionMove","resolvePreAdmissionMoveNotificationReview","saveStudyDraft","activateStudyDraft","setStudyLifecycleStatus","previewStudyHistoryImport","updateStudyFormBinding","updateStudyRecruitmentTarget","seriesApplyMigration","approveSeriesHomonymReview","saveSeriesSettings","saveSeriesExperiment","saveSeriesBatch","addSeriesBatch","setSeriesBatchStatus","switchSeriesBatch","startSeriesSession","updateSeriesDispatch","correctSeriesAssignment","saveSeriesNoteAssignment","retrySeriesFormSync","confirmSeriesIntakeResume"]);
+    const WRITE_METHODS=new Set(["applyNoShowBackfill","acknowledgeParticipant","addAvailability","addOverallNote","addResearcher","adminReview","assignUnassignedSlot","logout","requestLoginCode","requestOriginalResearcherAgain","requestParticipantReschedule","requestSupport","respondResearcher","respondResearcherInApp","prepareResearchCalendars","retryResearchCalendarSync","processCalendarSyncTargets","saveAvailabilityDay","cancelConfirmedApplication","updatePublishedScheduleDay","respondPublishedSlotSupport","submitMonthAvailability","setFormIntakeForAdmin","setScheduleSupportResponse","publishMonthSchedule","updateScheduleDefaults","removeResearcher","updateResearcher","reactivateResearcher","retryResearcherCalendarAccess","requestSessionChange","respondSessionChange","resolveScheduleChange","setSlotCapacityForAdmin","setDefaultSlotCapacityForAdmin","syncFormChoicesForAdmin","updateAttendance","updateExperimentRecord","verifyLoginCode","requestAdminReschedule","cancelApplicationForAdmin","reassignPublishedSlotForAdmin","resumeAdminSlotReassignment","setPreAdmissionMoveEnabled","executePreAdmissionMove","resumePreAdmissionMove","resolvePreAdmissionMoveNotificationReview","saveStudyDraft","activateStudyDraft","setStudyLifecycleStatus","previewStudyHistoryImport","updateStudyFormBinding","updateStudyRecruitmentTarget","seriesApplyMigration","approveSeriesHomonymReview","saveSeriesSettings","saveSeriesExperiment","saveSeriesBatch","addSeriesBatch","setSeriesBatchStatus","switchSeriesBatch","startSeriesSession","updateSeriesDispatch","correctSeriesAssignment","saveSeriesNoteAssignment","retrySeriesFormSync","confirmSeriesIntakeResume"]);
     const WRITE_MESSAGES={requestLoginCode:'正在寄送驗證碼…',verifyLoginCode:'正在驗證並登入…',acknowledgeParticipant:'正在記錄你的確認…',requestParticipantReschedule:'正在送出改期申請…',adminReview:'正在儲存審核結果…',respondResearcher:'正在送出研究者回覆…',respondResearcherInApp:'正在送出研究者回覆…',saveAvailabilityDay:'正在儲存當日班表…',addAvailability:'正在新增可收時段…',assignUnassignedSlot:'正在指派研究者…',publishMonthSchedule:'正在發布班表並同步報名表…',submitMonthAvailability:'正在送出班表進度…',syncFormChoicesForAdmin:'正在同步報名表時段…',setFormIntakeForAdmin:'正在更新報名表收件狀態…',prepareResearchCalendars:'正在準備研究日曆…',retryResearchCalendarSync:'正在重新排入日曆同步…',retryResearcherCalendarAccess:'正在重試日曆權限…',updatePublishedScheduleDay:'正在更新已發布班表與報名表…',updateScheduleDefaults:'正在儲存預設時段…',updateAttendance:'正在儲存實驗紀錄…',addOverallNote:'正在儲存觀察札記…',removeResearcher:'正在停用研究者…',updateResearcher:'正在更新研究者角色…',reactivateResearcher:'正在恢復研究者…',requestSessionChange:'正在送出異動請求…',respondSessionChange:'正在記錄異動回覆…',resolveScheduleChange:'正在處理場次異動…'};
     Object.assign(WRITE_MESSAGES,{saveStudyDraft:'正在檢查並儲存實驗草稿…',activateStudyDraft:'正在檢查並啟用實驗…',setStudyLifecycleStatus:'正在更新實驗狀態…',previewStudyHistoryImport:'正在讀取並檢查歷史資料…',updateStudyFormBinding:'正在檢查並儲存欄位版本…'});
     Object.assign(WRITE_MESSAGES,{seriesApplyMigration:'正在套用已確認的系列預覽…',approveSeriesHomonymReview:'正在儲存資格覆核…',saveSeriesSettings:'正在儲存招募與切換設定…',saveSeriesExperiment:'正在儲存實驗準備範圍…',saveSeriesBatch:'正在儲存批次名額與進度…',addSeriesBatch:'正在建立補收批次…',setSeriesBatchStatus:'正在更新批次狀態…',switchSeriesBatch:'正在切換目前實驗…',startSeriesSession:'正在核對並分派施測批次…',updateSeriesDispatch:'正在儲存系列施測紀錄…',correctSeriesAssignment:'正在更正系列批次歸屬…',saveSeriesNoteAssignment:'正在儲存札記歸屬…',retrySeriesFormSync:'正在重試系列招募同步…',confirmSeriesIntakeResume:'正在確認恢復系列收件…'});
@@ -1533,29 +1533,30 @@
     const startedConductStatuses = new Set(['started', 'attended', 'completed', 'interrupted']);
     const recordSubmissions = new WeakSet();
     let seriesFilterStudyId = '',lastCurrentExperiment = '';
-    let seriesSessionFilters = {experimentId:'',batchId:'',assignment:'all'};
+    let seriesSessionFilters = {experimentId:'',batchId:'',attendance:''};
     function recordFlagEnabled(value) { return value === true || String(value || '').trim().toUpperCase() === 'TRUE'; }
 
     function resetStudyState() {
       seriesFilterStudyId = '';lastCurrentExperiment='';
-      seriesSessionFilters = {experimentId:'',batchId:'',assignment:'all'};
+      seriesSessionFilters = {experimentId:'',batchId:'',attendance:''};
     }
 
-    function prepareSeriesSessionFilters() {
+    function prepareSeriesSessionFilters(admin) {
       const series = state.series || {};
       const allBatches = Array.isArray(series.batchLabels) ? series.batchLabels : [];
       const currentBatch = allBatches.find(batch => String(batch.batchId) === String(series.currentBatchId || ''));
       const currentExperimentId = String(currentBatch?.experimentId || '');
       if (seriesFilterStudyId !== String(activeStudyId || '')) {
         seriesFilterStudyId = String(activeStudyId || '');
-        seriesSessionFilters = {experimentId:currentExperimentId,batchId:'',assignment:'all'};
+        seriesSessionFilters = {experimentId:currentExperimentId,batchId:'',attendance:''};
       }
       if(lastCurrentExperiment && seriesSessionFilters.experimentId===lastCurrentExperiment && !seriesSessionFilters.batchId)
         seriesSessionFilters.experimentId=currentExperimentId;
       lastCurrentExperiment=currentExperimentId;
       const allowedBatchIds = new Set([
         ...(series.selectableBatches || []).map(batch => String(batch.batchId)),
-        ...(state.seriesDispatches || []).map(dispatch => String(dispatch.batchId))
+        ...(state.seriesDispatches || []).map(dispatch => String(dispatch.batchId)),
+        ...(state.seriesPlannedAssignments || []).map(plan => String(plan.batchId))
       ]);
       const batches = series.canManage ? allBatches : allBatches.filter(batch =>
         allowedBatchIds.has(String(batch.batchId)) || String(batch.batchId) === String(series.currentBatchId || '')
@@ -1563,6 +1564,7 @@
       const experiments = Array.from(new Map(batches.map(batch => [String(batch.experimentId), {
         experimentId:String(batch.experimentId),name:String(batch.experimentName || '')
       }])).values());
+      if (admin) experiments.push({experimentId:'__pending',name:'待確認實驗歸屬'});
       if (seriesSessionFilters.experimentId && !experiments.some(item => item.experimentId === seriesSessionFilters.experimentId)) {
         seriesSessionFilters.experimentId = currentExperimentId;
         seriesSessionFilters.batchId = '';
@@ -1654,32 +1656,38 @@
         state.slots || []
       );
       const seriesEnabled = state.series?.enabled === true;
-      const filterOptions = seriesEnabled ? prepareSeriesSessionFilters() : {batches:[],experiments:[]};
+      const filterOptions = seriesEnabled ? prepareSeriesSessionFilters(admin) : {batches:[],experiments:[]};
+      const byApplication = rows => new Map((rows || []).map(row => [String(row.applicationId),row]));
+      const records = byApplication(state.records);
+      const dispatches = byApplication(state.seriesDispatches);
+      const plans = byApplication(state.seriesPlannedAssignments);
+      const attendanceOf = app => records.get(String(app.applicationId))?.attendance || (app.status==='no_show'?'未到':'尚未紀錄');
+      const {experimentId,batchId,attendance:attendanceFilter} = seriesSessionFilters;
       const apps = seriesEnabled ? allApps.filter(app => {
-        const dispatch = (state.seriesDispatches || []).find(item => String(item.applicationId) === String(app.applicationId));
-        if (seriesSessionFilters.assignment === 'unassigned') return !dispatch;
-        if (!dispatch) {
-          if (seriesSessionFilters.assignment === 'assigned') return false;
-          const current = filterOptions.batches.find(item => item.batchId === state.series.currentBatchId);
-          // Keep unassigned appointments visible for attendance corrections.
-          if (seriesSessionFilters.experimentId && !seriesSessionFilters.batchId)
-            return ['confirmed','no_show'].includes(app.status) && current?.experimentId === seriesSessionFilters.experimentId;
-        }
-        if (seriesSessionFilters.experimentId && String(dispatch?.experimentId || '') !== seriesSessionFilters.experimentId) return false;
-        if (seriesSessionFilters.batchId && String(dispatch?.batchId || '') !== seriesSessionFilters.batchId) return false;
-        return true;
+        if (attendanceFilter && attendanceOf(app)!==attendanceFilter) return false;
+        const id = String(app.applicationId);
+        const attribution = dispatches.get(id) || (app.status==='no_show' && plans.get(id));
+        if (experimentId==='__pending') return admin && app.status==='no_show' && !attribution;
+        if (!attribution && app.status==='confirmed' && experimentId && !batchId)
+          return filterOptions.batches.some(batch => batch.batchId===state.series.currentBatchId && batch.experimentId===experimentId);
+        return (!experimentId || String(attribution?.experimentId || '')===experimentId) &&
+          (!batchId || String(attribution?.batchId || '')===batchId);
       }) : allApps;
-      const unassignedOnly=seriesSessionFilters.assignment==='unassigned';
       const seriesFilters = seriesEnabled ? `<div class="series-session-filters" role="group" aria-label="系列實驗紀錄篩選">
-        <label class="records-field"><span>實驗</span><select data-series-session-filter="experiment" ${unassignedOnly?'disabled':''}><option value="">全部實驗</option>${filterOptions.experiments.map(item => `<option value="${esc(item.experimentId)}" ${seriesSessionFilters.experimentId === item.experimentId ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select></label>
-        <details class="series-advanced" ${seriesSessionFilters.batchId||seriesSessionFilters.assignment!=='all'?'open':''}><summary>進階篩選</summary><label class="records-field"><span>收案階段</span><select data-series-session-filter="batch" ${unassignedOnly?'disabled':''}><option value="">所有收案階段</option>${filterOptions.batches.filter(batch => !seriesSessionFilters.experimentId || String(batch.experimentId) === seriesSessionFilters.experimentId).map(batch => `<option value="${esc(batch.batchId)}" ${seriesSessionFilters.batchId === String(batch.batchId) ? 'selected' : ''}>${esc(batch.experimentName)} · ${esc(batch.name==='原始'?'原定收案':batch.name)}</option>`).join('')}</select></label>
-        <label class="records-field"><span>是否已指定實驗</span><select data-series-session-filter="assignment"><option value="all" ${seriesSessionFilters.assignment === 'all' ? 'selected' : ''}>全部案件</option><option value="assigned" ${seriesSessionFilters.assignment === 'assigned' ? 'selected' : ''}>已指定</option><option value="unassigned" ${seriesSessionFilters.assignment === 'unassigned' ? 'selected' : ''}>尚未指定</option></select></label></details>
+        <label class="records-field"><span>實驗</span><select data-series-session-filter="experiment"><option value="">全部實驗</option>${filterOptions.experiments.map(item => `<option value="${esc(item.experimentId)}" ${seriesSessionFilters.experimentId === item.experimentId ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select></label>
+        <label class="records-field"><span>出席狀況</span><select data-series-session-filter="attendance"><option value="">全部狀況</option>${['尚未紀錄',...attendanceOptions].map(value=>`<option value="${value}" ${attendanceFilter===value?'selected':''}>${value}</option>`).join('')}</select></label>
+        <details class="series-advanced" ${seriesSessionFilters.batchId?'open':''}><summary>進階篩選</summary><label class="records-field"><span>收案階段</span><select data-series-session-filter="batch" ${experimentId==='__pending'?'disabled':''}><option value="">所有收案階段</option>${filterOptions.batches.filter(batch => !seriesSessionFilters.experimentId || String(batch.experimentId) === seriesSessionFilters.experimentId).map(batch => `<option value="${esc(batch.batchId)}" ${seriesSessionFilters.batchId === String(batch.batchId) ? 'selected' : ''}>${esc(batch.experimentName)} · ${esc(batch.name==='原始'?'原定收案':batch.name)}</option>`).join('')}</select></label></details>
+        ${admin && allApps.some(app=>app.status==='no_show'&&!dispatches.has(String(app.applicationId))&&!plans.has(String(app.applicationId)))?'<button class="btn small" type="button" data-preview-no-show>預覽未到補登</button>':''}
       </div>` : '';
       const rows = apps.map(app => {
-        const record = (state.records || []).find(item => item.applicationId === app.applicationId) || {};
-        const dispatch=(state.seriesDispatches||[]).find(item=>item.applicationId===app.applicationId)||null;
+        const id=String(app.applicationId);
+        const record=records.get(id)||{};
+        const dispatch=dispatches.get(id)||null;
+        const plan=seriesEnabled&&!dispatch&&app.status==='no_show'?plans.get(id):null;
+        const plannedBatch=plan && filterOptions.batches.find(batch=>String(batch.batchId)===String(plan.batchId));
+        const planLabel=plannedBatch?`原定實驗 · ${plannedBatch.experimentName} · ${plannedBatch.name==='原始'?'原定收案':plannedBatch.name}`:'待確認實驗歸屬';
         const attendance = record.attendance || '';
-        const attendanceLabel = attendance || '尚未紀錄';
+        const attendanceLabel = attendanceOf(app);
         const requestedResult=recordFlagEnabled(record.requestedResult),blacklisted=recordFlagEnabled(record.blacklist);
         const participantSequence=record.participantSequence ?? '',participantGroup=record.participantGroup ?? '';
         const codingFields=state.recordCodingEnabled===true?`<div class="records-coding-fields">
@@ -1695,11 +1703,11 @@
         const seriesFields=state.series?.enabled?(dispatch
           ?`<div class="series-record-box"><div><strong>原施測實驗</strong><span class="meta">${esc(batchLabel)}</span></div>${admin?`<button class="btn small" type="button" data-series-correct="${esc(app.applicationId)}">管理者更正歸屬</button>`:''}</div>`
           :canSelectSeriesBatch
-            ?`<div class="series-record-box"><label class="records-field"><span>施測實驗</span><select name="selectedBatchId"><option value="">請選擇施測實驗</option>${selectableBatches.map(batch=>`<option value="${esc(batch.batchId)}" ${batch.isCurrent===true?'selected':''}>${esc(batch.experimentName)} · ${esc(batch.name==='原始'?'原定收案':batch.name)}${batch.isCurrent===true?'（目前實驗）':''}</option>`).join('')}</select></label>${homonymReviewButton}</div>`
+            ?`<div class="series-record-box"><div><label class="records-field"><span>施測實驗</span><select name="selectedBatchId"><option value="">請選擇施測實驗</option>${selectableBatches.map(batch=>`<option value="${esc(batch.batchId)}" ${app.status==='confirmed'&&batch.isCurrent===true?'selected':''}>${esc(batch.experimentName)} · ${esc(batch.name==='原始'?'原定收案':batch.name)}${batch.isCurrent===true?'（目前實驗）':''}</option>`).join('')}</select></label>${app.status==='no_show'?'<span class="meta">僅改記出席或遲到時才需選擇實際施測的實驗。</span>':''}</div>${homonymReviewButton}</div>`
             :homonymReviewButton?`<div class="series-record-box">${homonymReviewButton}</div>`:'') : '';
         return `<details class="records-entry">
           <summary class="records-summary">
-            <span class="records-summary-main"><strong>${esc(app.name)}</strong><span class="records-meta">${esc(app.slot)} <span aria-hidden="true">·</span> ${esc(app.researcherName)}</span></span>
+            <span class="records-summary-main"><strong>${esc(app.name)}</strong><span class="records-meta">${esc(app.slot)} <span aria-hidden="true">·</span> ${esc(app.researcherName)}${seriesEnabled&&!dispatch&&app.status==='no_show'?` <span aria-hidden="true">·</span> ${esc(planLabel)}`:''}</span></span>
             <span class="records-summary-end"><span class="records-status ${attendance ? 'has-value' : ''}">${esc(attendanceLabel)}</span><span class="records-expand">編輯 <span aria-hidden="true">⌄</span></span></span>
           </summary>
           <form class="records-editor" data-session="${esc(app.applicationId)}" data-study="${esc(activeStudyId||state.study?.studyId||'')}" data-study-epoch="${Number(studyEpoch)||0}">
@@ -1718,7 +1726,7 @@
       const progress=state.summary||{};
       const issueNotice=admin&&progress.progressIssues?`<div class="alert error">有 ${progress.progressIssues} 筆案件的出席紀錄與狀態不一致；已完成數依出席紀錄計算，請檢查實驗紀錄。</div>`:'';
       const scopeNote=seriesEnabled?'全系列平台紀錄，依出席與遲到統計':admin?'本實驗總計':'本實驗總計；下方僅列你負責的案件。';
-      return `<section class="records-view"><div class="records-progress" aria-label="${scopeNote}"><article class="records-progress-card"><small>已錄取</small><strong>${Number(progress.admitted)||0}</strong><span>人</span></article>${seriesEnabled?'<article class="records-progress-card"><small>全系列已到場</small>':'<article class="records-progress-card"><small>已完成實驗</small>'}<strong>${Number(progress.completed)||0}</strong><span>人</span></article></div>${admin?'':`<div class="records-count">${esc(scopeNote)}</div>`}${issueNotice}${seriesFilters}<div class="records-count">${apps.length} 筆可記錄案件</div>${rows || '<div class="empty">目前沒有可記錄的場次</div>'}</section>`;
+      return `<section class="records-view"><div class="records-progress" aria-label="${scopeNote}"><article class="records-progress-card"><small>已錄取</small><strong>${Number(progress.admitted)||0}</strong><span>人</span></article>${seriesEnabled?'<article class="records-progress-card"><small>全系列已到場</small>':'<article class="records-progress-card"><small>已完成實驗</small>'}<strong>${Number(progress.completed)||0}</strong><span>人</span></article></div>${admin?'':`<div class="records-count">${esc(scopeNote)}</div>`}${issueNotice}${seriesFilters}<div class="records-count">${apps.length} 筆可記錄案件${seriesEnabled&&!attendanceFilter?` · 未到 ${apps.filter(app=>attendanceOf(app)==='未到').length} 筆`:''}</div>${rows || '<div class="empty">目前沒有可記錄的場次</div>'}</section>`;
     }
 
     function todayInTaipei() {
@@ -1772,17 +1780,31 @@
             seriesSessionFilters.experimentId = String(event.currentTarget.value || '');
             seriesSessionFilters.batchId = '';
           } else if (filter === 'batch') seriesSessionFilters.batchId = String(event.currentTarget.value || '');
-          else if (filter === 'assignment') {
-            seriesSessionFilters.assignment = String(event.currentTarget.value || 'all');
-            if (seriesSessionFilters.assignment === 'unassigned') {
-              seriesSessionFilters.experimentId = '';
-              seriesSessionFilters.batchId = '';
-            } else if (!seriesSessionFilters.experimentId) {
-              const current = (state.series?.batchLabels || []).find(batch => String(batch.batchId) === String(state.series?.currentBatchId || ''));
-              seriesSessionFilters.experimentId = String(current?.experimentId || '');
-            }
-          }
+          else if (filter === 'attendance') seriesSessionFilters.attendance = event.currentTarget.value;
           draw();
+        }));
+        document.querySelectorAll('[data-preview-no-show]').forEach(button=>button.addEventListener('click',async()=>{
+          const study=activeStudyId,token=sessionToken,epoch=studyEpoch;
+          const current=()=>study===activeStudyId&&token===sessionToken&&epoch===studyEpoch;
+          button.disabled=true;
+          try {
+            const preview=await api('previewNoShowBackfill',token);
+            if(!current())return;
+            if(!preview.count){flash(`沒有可補登的未到紀錄，略過 ${preview.skippedCount} 筆。`);return}
+            modal(`<h2>補登未到紀錄的原定實驗</h2><p>將場次日期在 ${esc(preview.cutoffExclusive)} 之前的 ${esc(preview.count)} 筆未到紀錄歸入「${esc(preview.experimentName)} · ${esc(preview.batchName==='原始'?'原定收案':preview.batchName)}」，略過 ${esc(preview.skippedCount)} 筆。</p><p>請先確認這些場次都屬於上述實驗。補登會保留原出席紀錄，不計入有效樣本。</p><div class="actions"><button class="btn" id="cancelNoShowPlan">取消</button><button class="btn primary" id="applyNoShowPlan">確認補登</button></div>`);
+            $('#cancelNoShowPlan')?.addEventListener('click',()=>closeModal());
+            $('#applyNoShowPlan')?.addEventListener('click',async event=>{
+              if(!current())return;
+              event.currentTarget.disabled=true;
+              closeModal();
+              try {
+                const result=await api('applyNoShowBackfill',token,preview.fingerprint);
+                if(!current())return;
+                await load();if(current())flash(result.message||`已補登 ${result.count} 筆未到紀錄。`);
+              } catch(error){if(current())showError(error)}
+            });
+          } catch(error){if(current())showError(error)}
+          finally {button.disabled=false}
         }));
         document.querySelectorAll('.records-editor').forEach(form => form.addEventListener('submit', event => {
           event.preventDefault();
@@ -1815,10 +1837,11 @@
             if(!selectedBatchId||!selectable){showError(new Error('請明確選擇目前可用的施測實驗。'));return}
             return saveRecordForm(form,'updateSeriesDispatch',[appId,{...patch,selectedBatchId,...(correctNoShow?{correctNoShow:true}:{})},state.series.revision,0,''],'系列施測紀錄已儲存。');
           }
+          const savedMessage=state.series?.enabled===true&&patch.attendance==='未到'?'已儲存未到紀錄，可在「全部實驗」篩選「未到」查閱。':'實驗紀錄已儲存。';
           if(state.recordCodingEnabled!==true){
-            return saveRecordForm(form,'updateAttendance',[appId,attendance.value,results.checked,blacklist.checked,note.value],'實驗紀錄已儲存。');
+            return saveRecordForm(form,'updateAttendance',[appId,attendance.value,results.checked,blacklist.checked,note.value],savedMessage);
           }
-          return saveRecordForm(form,'updateExperimentRecord',[appId,patch],'實驗紀錄已儲存。');
+          return saveRecordForm(form,'updateExperimentRecord',[appId,patch],savedMessage);
         }));
         document.querySelectorAll('[data-series-homonym-review]').forEach(button=>button.addEventListener('click',async()=>{
           const applicationId=button.dataset.seriesHomonymReview;button.disabled=true;
